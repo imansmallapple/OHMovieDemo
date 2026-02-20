@@ -1323,7 +1323,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[3], "./app.json").name, function () {
     return _F8DemoApp.default;
   });
-},0,[1,2,518,523],"index.js");
+},0,[1,2,518,524],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {
@@ -127022,305 +127022,912 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
   var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
+  var _F8Header = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./common/F8Header"));
+  var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./common/F8Colors"));
+  var _F8Button = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./common/F8Button"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime");
   var _this = this,
     _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\F8DemoApp.tsx";
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  // Mock SafeAreaProvider if native part is missing
+  var SafeAreaProvider = function SafeAreaProvider(_ref) {
+    var children = _ref.children;
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+      style: {
+        flex: 1
+      },
+      children: children
+    });
+  };
   var SESSIONS = [{
     id: '1',
     title: 'React Native for OpenHarmony',
-    description: 'Deep dive into the architecture of RNOH and how it bridges the gap between React and ArkUI.',
-    time: '10:00 AM - 11:00 AM',
-    location: 'Hall A'
+    time: '10:00 AM',
+    location: 'Hall A',
+    topic: 'Architecture'
   }, {
     id: '2',
     title: 'Building High-Performance UIs',
-    description: 'Best practices for optimizing your React Native components for smooth 60 FPS performance on smart devices.',
-    time: '11:30 AM - 12:30 PM',
-    location: 'Hall B'
+    time: '11:30 AM',
+    location: 'Hall B',
+    topic: 'Optimization'
   }, {
     id: '3',
     title: 'The Future of Oniro',
-    description: 'An overview of the Oniro project and its roadmap for the next two years.',
-    time: '2:00 PM - 3:00 PM',
-    location: 'Main Stage'
-  }, {
-    id: '4',
-    title: 'Cross-Platform State Management',
-    description: 'Comparing Redux, MobX, and Jotai for large-scale cross-platform applications.',
-    time: '3:30 PM - 4:30 PM',
-    location: 'Workshop Room 1'
+    time: '2:00 PM',
+    location: 'Main Stage',
+    topic: 'Roadmap'
   }];
-  var F8DemoApp = function F8DemoApp() {
-    var _useState = (0, _react.useState)('Schedule'),
+  var F8DemoAppContent = function F8DemoAppContent() {
+    var _useState = (0, _react.useState)('schedule'),
       _useState2 = (0, _slicedToArray2.default)(_useState, 2),
       activeTab = _useState2[0],
       setActiveTab = _useState2[1];
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.SafeAreaView, {
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
       style: styles.container,
       children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.StatusBar, {
         barStyle: "light-content",
-        backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG
-      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[6], "./components/ExpensifyHeader").ExpensifyHeader, {
-        title: "F8 - OpenHarmony 2026"
+        translucent: true,
+        backgroundColor: "transparent"
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_F8Header.default, {
+        title: "F8 OPENHARMONY",
+        rightItem: {
+          title: "Filter",
+          onPress: function onPress() {
+            return console.log('Filter pressed');
+          }
+        }
       }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
         style: styles.tabBar,
-        children: ['Schedule', 'My F8', 'Maps', 'Info'].map(function (tab) {
+        children: [{
+          id: 'schedule',
+          label: 'Schedule'
+        }, {
+          id: 'my-f8',
+          label: 'My F8'
+        }, {
+          id: 'map',
+          label: 'Maps'
+        }, {
+          id: 'info',
+          label: 'Info'
+        }].map(function (tab) {
           return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.TouchableOpacity, {
             onPress: function onPress() {
-              return setActiveTab(tab);
+              return setActiveTab(tab.id);
             },
-            style: [styles.tabItem, activeTab === tab && styles.activeTabItem],
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
-              style: [styles.tabText, activeTab === tab && styles.activeTabText],
-              supporting: activeTab !== tab,
-              children: tab
+            style: [styles.tabItem, activeTab === tab.id && styles.activeTabItem],
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Text, {
+              style: [styles.tabText, activeTab === tab.id && styles.activeTabText],
+              children: tab.label.toUpperCase()
             })
-          }, tab);
+          }, tab.id);
         })
       }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.ScrollView, {
         contentContainerStyle: styles.scrollContent,
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Heading2, {
           style: styles.sectionTitle,
-          children: activeTab === 'Schedule' ? 'Friday, Feb 20' : activeTab
-        }), activeTab === 'Schedule' ? SESSIONS.map(function (session) {
-          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./components/ExpensifyCard").ExpensifyCard, {
-            title: session.title,
-            description: `${session.time} • ${session.location}
-
-${session.description}`,
-            onPress: function onPress() {
-              return console.log('Pressed session', session.id);
-            }
+          children: activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : activeTab.toUpperCase()
+        }), activeTab === 'schedule' ? SESSIONS.map(function (session, index) {
+          return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+            style: styles.sessionRow,
+            children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+              style: styles.timeColumn,
+              children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Text, {
+                style: styles.timeText,
+                children: session.time
+              }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+                style: [styles.topicDot, {
+                  backgroundColor: _F8Colors.default.colorForTopic(3, index)
+                }]
+              })]
+            }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+              style: styles.contentColumn,
+              children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Heading3, {
+                style: styles.sessionTitle,
+                children: session.title
+              }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Text, {
+                style: styles.locationText,
+                children: [session.location.toUpperCase(), " \u2022 ", session.topic.toUpperCase()]
+              })]
+            })]
           }, session.id);
-        }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        }) : /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
           style: styles.emptyState,
-          children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
-            supporting: true,
-            children: ["This is a demo of the ", activeTab, " screen."]
-          })
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./common/F8Text").Paragraph, {
+            style: {
+              textAlign: 'center'
+            },
+            children: "This screen uses the newly refactored F8 common components."
+          }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_F8Button.default, {
+            style: {
+              marginTop: 20
+            },
+            caption: "Back to Schedule",
+            onPress: function onPress() {
+              return setActiveTab('schedule');
+            }
+          })]
         })]
-      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-        style: styles.bottomNav,
-        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
-          style: styles.footerText,
-          children: "Reproducing F8 Demo for RNOH"
-        })
       })]
+    });
+  };
+  var F8DemoApp = function F8DemoApp() {
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(SafeAreaProvider, {
+      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(F8DemoAppContent, {})
     });
   };
   var styles = _reactNative.StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.appBG
+      backgroundColor: _F8Colors.default.white
     },
     tabBar: {
       flexDirection: 'row',
-      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG,
-      borderBottomWidth: 1,
-      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.border
+      backgroundColor: _F8Colors.default.blue,
+      paddingHorizontal: 8
     },
     tabItem: {
       flex: 1,
       paddingVertical: 12,
-      alignItems: 'center'
+      alignItems: 'center',
+      borderBottomWidth: 3,
+      borderBottomColor: 'transparent'
     },
     activeTabItem: {
-      borderBottomWidth: 2,
-      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.link
+      borderBottomColor: _F8Colors.default.yellow
     },
     tabText: {
-      fontSize: 14,
-      fontWeight: '600'
+      fontSize: 12,
+      fontWeight: 'bold',
+      color: _F8Colors.default.colorWithAlpha('white', 0.7)
     },
     activeTabText: {
-      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.link
+      color: _F8Colors.default.white
     },
     scrollContent: {
       padding: 20
     },
     sectionTitle: {
-      fontSize: 22,
-      fontWeight: 'bold',
-      marginBottom: 20,
-      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.text
+      marginBottom: 24,
+      color: _F8Colors.default.sapphire
+    },
+    sessionRow: {
+      flexDirection: 'row',
+      marginBottom: 32
+    },
+    timeColumn: {
+      width: 70,
+      alignItems: 'center'
+    },
+    timeText: {
+      fontSize: 14,
+      color: _F8Colors.default.lightText,
+      marginBottom: 8
+    },
+    topicDot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5
+    },
+    contentColumn: {
+      flex: 1,
+      paddingLeft: 10
+    },
+    sessionTitle: {
+      marginBottom: 4
+    },
+    locationText: {
+      fontSize: 12,
+      color: _F8Colors.default.lightText,
+      fontWeight: 'bold'
     },
     emptyState: {
       padding: 40,
-      alignItems: 'center',
-      justifyContent: 'center'
-    },
-    bottomNav: {
-      padding: 16,
-      borderTopWidth: 1,
-      borderTopColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.border,
-      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG,
       alignItems: 'center'
-    },
-    footerText: {
-      fontSize: 12,
-      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.textSupporting
     }
   });
   var _default = exports.default = F8DemoApp;
-},518,[1,24,41,2,88,519,520,521,522],"app\\F8DemoApp.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.theme = exports.colors = void 0;
-  var colors = exports.colors = {
-    dark: {
-      appBG: '#061B2B',
-      highlightBG: '#07273F',
-      border: '#1A3D5D',
-      text: '#E6EBEF',
-      textSupporting: '#AFBCC9',
-      link: '#54A1DB',
-      buttonPressed: '#0D4B71',
-      danger: '#F25730',
-      success: '#03D47C'
-    },
-    light: {
-      appBG: '#F9FAFB',
-      highlightBG: '#FFFFFF',
-      border: '#E1E4E8',
-      text: '#001F40',
-      textSupporting: '#6A737D',
-      link: '#0070E0',
-      buttonPressed: '#E1E4E8',
-      danger: '#D73A49',
-      success: '#28A745'
-    }
-  };
-  var theme = exports.theme = colors.dark; // Defaulting to dark theme like Expensify
-},519,[],"app\\theme.ts");
+},518,[1,24,41,2,519,520,523,88,521],"app\\F8DemoApp.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.ExpensifyHeader = void 0;
+  exports.default = void 0;
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyHeader.tsx";
-  var ExpensifyHeader = exports.ExpensifyHeader = function ExpensifyHeader(_ref) {
-    var title = _ref.title;
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-      style: styles.header,
-      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
-        style: styles.title,
-        children: title
-      })
-    });
-  };
-  var styles = _reactNative.StyleSheet.create({
-    header: {
-      height: 80,
-      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.highlightBG,
-      paddingHorizontal: 20,
-      justifyContent: 'center',
-      borderBottomWidth: 1,
-      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.border,
-      paddingTop: 20
-    },
-    title: {
-      fontSize: 20,
-      fontWeight: 'bold'
-    }
-  });
-},520,[1,41,2,88,521,519],"app\\components\\ExpensifyHeader.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.ExpensifyText = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./F8Colors"));
   var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
-  var _excluded = ["style", "supporting", "children"];
   var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyText.tsx";
-  var ExpensifyText = exports.ExpensifyText = function ExpensifyText(_ref) {
-    var style = _ref.style,
-      supporting = _ref.supporting,
-      children = _ref.children,
-      props = (0, _objectWithoutProperties2.default)(_ref, _excluded);
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
-      style: [styles.base, {
-        color: supporting ? _$$_REQUIRE(_dependencyMap[5], "../theme").theme.textSupporting : _$$_REQUIRE(_dependencyMap[5], "../theme").theme.text
-      }, style]
-    }, props, {
-      children: children
-    }));
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\common\\F8Header.tsx";
+  // Mock safe area insets if native part is missing
+  var useSafeAreaInsets = function useSafeAreaInsets() {
+    return {
+      top: 25,
+      bottom: 0,
+      left: 0,
+      right: 0
+    };
   };
-  var styles = _reactNative.StyleSheet.create({
-    base: {
-      fontSize: 16,
-      fontFamily: 'System' // Standard for Harmony
-    }
-  });
-},521,[1,150,41,2,88,519],"app\\components\\ExpensifyText.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.ExpensifyCard = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyCard.tsx";
-  var ExpensifyCard = exports.ExpensifyCard = function ExpensifyCard(_ref) {
+  var F8Header = function F8Header(_ref) {
     var title = _ref.title,
-      description = _ref.description,
-      onPress = _ref.onPress;
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.TouchableOpacity, {
-      style: styles.card,
-      onPress: onPress,
-      disabled: !onPress,
-      activeOpacity: 0.8,
-      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
-        style: styles.title,
-        children: title
-      }), description && /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
-        supporting: true,
-        style: styles.description,
-        children: description
+      leftItem = _ref.leftItem,
+      rightItem = _ref.rightItem,
+      navItem = _ref.navItem,
+      _ref$backgroundColor = _ref.backgroundColor,
+      backgroundColor = _ref$backgroundColor === void 0 ? _F8Colors.default.blue : _ref$backgroundColor,
+      _ref$titleColor = _ref.titleColor,
+      titleColor = _ref$titleColor === void 0 ? _F8Colors.default.yellow : _ref$titleColor,
+      _ref$itemsColor = _ref.itemsColor,
+      itemsColor = _ref$itemsColor === void 0 ? _F8Colors.default.white : _ref$itemsColor,
+      style = _ref.style,
+      children = _ref.children;
+    var insets = useSafeAreaInsets();
+    var renderItem = function renderItem(item) {
+      var side = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "left";
+      if (!item) return null;
+      var itemTitle = item.title,
+        icon = item.icon,
+        layout = item.layout,
+        onPress = item.onPress;
+      var content;
+      if (layout !== "icon" && itemTitle) {
+        content = /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "./F8Text").Text, {
+          style: [styles.itemText, {
+            color: itemsColor
+          }],
+          children: itemTitle.toUpperCase()
+        });
+      } else if (icon) {
+        content = /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
+          source: icon,
+          style: {
+            tintColor: itemsColor
+          }
+        });
+      }
+      return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.TouchableOpacity, {
+        onPress: onPress,
+        style: [styles.itemWrapper, side === "left" ? {
+          alignItems: "flex-start"
+        } : {
+          alignItems: "flex-end"
+        }],
+        children: content
+      });
+    };
+
+    // Handle navItem (back button logic)
+    var finalLeftItem = leftItem;
+    if (navItem) {
+      if (navItem.back) {
+        // Placeholder for back icon - in a real app, you'd use an actual asset
+        finalLeftItem = Object.assign({}, navItem, {
+          layout: "icon"
+        });
+      } else {
+        finalLeftItem = navItem;
+      }
+    }
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+      style: [styles.header, {
+        backgroundColor: backgroundColor,
+        paddingTop: insets.top,
+        height: 56 + insets.top // Standard material header height
+      }, style],
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.leftItem,
+        children: renderItem(finalLeftItem, "left")
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.centerItem,
+        children: children ? children : /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "./F8Text").HeaderTitle, {
+          numberOfLines: 1,
+          style: {
+            color: titleColor
+          },
+          children: title
+        })
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.rightItem,
+        children: renderItem(rightItem, "right")
       })]
     });
   };
   var styles = _reactNative.StyleSheet.create({
-    card: {
-      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.highlightBG,
-      padding: 20,
-      borderRadius: 12,
-      marginBottom: 16,
-      borderWidth: 1,
-      borderColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.border,
-      width: '100%'
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      width: "100%",
+      elevation: 4,
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 2
+      },
+      shadowOpacity: 0.2,
+      shadowRadius: 2
     },
-    title: {
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 4
+    leftItem: {
+      flex: 1
     },
-    description: {
-      fontSize: 14
+    centerItem: {
+      flex: 3,
+      alignItems: "center"
+    },
+    rightItem: {
+      flex: 1
+    },
+    itemWrapper: {
+      padding: 16,
+      justifyContent: "center"
+    },
+    itemText: {
+      fontSize: 13,
+      fontWeight: "bold"
     }
   });
-},522,[1,41,2,88,521,519],"app\\components\\ExpensifyCard.tsx");
+  var _default = exports.default = F8Header;
+},519,[1,41,2,520,88,521],"app\\common\\F8Header.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = exports.THEME_COLORS = exports.NAMED_COLORS = void 0;
+  /* Color Definitions
+  ============================================================================= */
+
+  var NAMED_COLORS = exports.NAMED_COLORS = {
+    // grayscale (light to dark)
+    white: "rgba(255, 255, 255, 1)",
+    bianca: "rgba(251, 249, 240, 1)",
+    timberwolf: "rgba(218, 216, 210, 1)",
+    magnesium: "rgba(178, 178, 178, 1)",
+    black: "rgba(3, 3, 3, 1)",
+    // blues (light to dark)
+    iceberg: "rgba(216, 240, 246, 1)",
+    coolGray: "rgba(136, 145, 181, 1)",
+    blueBayoux: "rgba(101, 113, 135, 1)",
+    facebookBlue: "rgba(66, 103, 178, 1)",
+    blue: "rgba(29, 86, 251, 1)",
+    palatinateBlue: "rgba(24, 76, 223, 1)",
+    persianBlue: "rgba(23, 68, 200, 1)",
+    sapphire: "rgba(10, 42, 102, 1)",
+    sapphire2: "rgba(18, 36, 108, 1)",
+    tangaroa: "rgba(1, 23, 65, 1)",
+    blueCharcoal: "rgba(1, 10, 28, 1)",
+    // the rest
+    yellow: "rgba(246, 253, 55, 1)",
+    green: "rgba(106, 246, 162, 1)",
+    turquoise: "rgba(0, 205, 223, 1)",
+    purple: "rgba(144, 63, 199, 1)",
+    pink: "rgba(245, 64, 199, 1)",
+    darkPink: "rgba(200, 40, 159, 1)",
+    orange: "rgba(247, 144, 77, 1)",
+    salmon: "rgba(243, 91, 89, 1)"
+  };
+  var THEME_COLORS = exports.THEME_COLORS = Object.assign({}, NAMED_COLORS, {
+    actionText: NAMED_COLORS.blue,
+    lightBackground: NAMED_COLORS.bianca,
+    darkBackground: NAMED_COLORS.blueCharcoal,
+    darkText: NAMED_COLORS.blueCharcoal,
+    cellBorder: NAMED_COLORS.blueCharcoal,
+    lightText: NAMED_COLORS.blueBayoux,
+    inactiveText: "#9B9B9B"
+  });
+  var LOCATION_COLORS = {
+    "220A": NAMED_COLORS.sapphire2,
+    "220B": NAMED_COLORS.purple,
+    "220C": NAMED_COLORS.blue,
+    "210F": NAMED_COLORS.turquoise,
+    "210G": NAMED_COLORS.turquoise,
+    LL20: NAMED_COLORS.green,
+    REGISTRATION: NAMED_COLORS.tangaroa,
+    REGISTRATIONDESK: NAMED_COLORS.tangaroa,
+    FESTIVALHALL: NAMED_COLORS.sapphire2,
+    CITYNATIONALCIVIC: NAMED_COLORS.pink,
+    A: NAMED_COLORS.sapphire2,
+    B: NAMED_COLORS.purple,
+    C: NAMED_COLORS.blue,
+    F: NAMED_COLORS.turquoise,
+    G: NAMED_COLORS.turquoise,
+    LL: NAMED_COLORS.green
+  };
+  var _default = exports.default = Object.assign({}, THEME_COLORS, {
+    colorWithAlpha: function colorWithAlpha() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "blue";
+      var opacity = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
+      if (!THEME_COLORS[name]) {
+        name = "blue";
+      }
+      return THEME_COLORS[name].split(", 1)").join(`, ${opacity})`);
+    },
+    colorForLocation: function colorForLocation(location) {
+      if (!location) {
+        return NAMED_COLORS.tangaroa;
+      }
+      var color = LOCATION_COLORS[location.replace(/ /g, "").toUpperCase()];
+      if (!color) {
+        color = NAMED_COLORS.tangaroa;
+      }
+      return color;
+    },
+    colorForTopic: function colorForTopic(count, index) {
+      var hue = Math.round(360 * index / (count + 1));
+      return `hsl(${hue}, 74%, 65%)`;
+    }
+  });
+},520,[],"app\\common\\F8Colors.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.Text = exports.Paragraph = exports.HorizontalRule = exports.Heading5 = exports.Heading4 = exports.Heading3 = exports.Heading2 = exports.Heading1 = exports.HeaderTitle = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./F8Colors"));
+  var _F8Fonts = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./F8Fonts"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime");
+  var _excluded = ["style"],
+    _excluded2 = ["style"],
+    _excluded3 = ["style"],
+    _excluded4 = ["style"],
+    _excluded5 = ["style"],
+    _excluded6 = ["style"],
+    _excluded7 = ["style"],
+    _excluded8 = ["style"],
+    _excluded9 = ["style"];
+  var _this = this,
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\common\\F8Text.tsx";
+  var Text = exports.Text = function Text(_ref) {
+    var style = _ref.style,
+      props = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.text, style]
+    }, props));
+  };
+  var Heading1 = exports.Heading1 = function Heading1(_ref2) {
+    var style = _ref2.style,
+      props = (0, _objectWithoutProperties2.default)(_ref2, _excluded2);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.h1, style]
+    }, props));
+  };
+  var Heading2 = exports.Heading2 = function Heading2(_ref3) {
+    var style = _ref3.style,
+      props = (0, _objectWithoutProperties2.default)(_ref3, _excluded3);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.h2, style]
+    }, props));
+  };
+  var Heading3 = exports.Heading3 = function Heading3(_ref4) {
+    var style = _ref4.style,
+      props = (0, _objectWithoutProperties2.default)(_ref4, _excluded4);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.h3, style]
+    }, props));
+  };
+  var Heading4 = exports.Heading4 = function Heading4(_ref5) {
+    var style = _ref5.style,
+      props = (0, _objectWithoutProperties2.default)(_ref5, _excluded5);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.h4, style]
+    }, props));
+  };
+  var Heading5 = exports.Heading5 = function Heading5(_ref6) {
+    var style = _ref6.style,
+      props = (0, _objectWithoutProperties2.default)(_ref6, _excluded6);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.h5, style]
+    }, props));
+  };
+  var Paragraph = exports.Paragraph = function Paragraph(_ref7) {
+    var style = _ref7.style,
+      props = (0, _objectWithoutProperties2.default)(_ref7, _excluded7);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.p, style]
+    }, props));
+  };
+  var HeaderTitle = exports.HeaderTitle = function HeaderTitle(_ref8) {
+    var style = _ref8.style,
+      props = (0, _objectWithoutProperties2.default)(_ref8, _excluded8);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.headerTitle, style]
+    }, props));
+  };
+  var HorizontalRule = exports.HorizontalRule = function HorizontalRule(_ref9) {
+    var style = _ref9.style,
+      props = (0, _objectWithoutProperties2.default)(_ref9, _excluded9);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+      style: [styles.hr, style]
+    }, props));
+  };
+  var styles = _reactNative.StyleSheet.create({
+    text: {
+      fontFamily: _F8Fonts.default.default,
+      color: _F8Colors.default.darkText
+    },
+    h1: {
+      fontFamily: _F8Fonts.default.h1,
+      fontSize: _F8Fonts.default.normalize(30),
+      lineHeight: _F8Fonts.default.lineHeight(37),
+      color: _F8Colors.default.blue,
+      fontWeight: 'bold'
+    },
+    h2: {
+      fontFamily: _F8Fonts.default.h2,
+      fontSize: _F8Fonts.default.normalize(23),
+      lineHeight: _F8Fonts.default.lineHeight(27),
+      color: _F8Colors.default.tangaroa,
+      letterSpacing: -0.24,
+      fontWeight: '600'
+    },
+    h3: {
+      fontFamily: _F8Fonts.default.h3,
+      fontSize: _F8Fonts.default.normalize(17),
+      lineHeight: _F8Fonts.default.lineHeight(20),
+      color: _F8Colors.default.sapphire,
+      letterSpacing: -0.11,
+      fontWeight: '600'
+    },
+    h4: {
+      fontFamily: _F8Fonts.default.h4,
+      fontSize: _F8Fonts.default.normalize(13),
+      lineHeight: _F8Fonts.default.lineHeight(22),
+      color: _F8Colors.default.tangaroa
+    },
+    h5: {
+      fontFamily: _F8Fonts.default.default,
+      fontSize: _F8Fonts.default.normalize(13),
+      lineHeight: _F8Fonts.default.lineHeight(22),
+      color: _F8Colors.default.tangaroa
+    },
+    p: {
+      fontFamily: _F8Fonts.default.p,
+      fontSize: _F8Fonts.default.normalize(17),
+      lineHeight: _F8Fonts.default.lineHeight(25),
+      color: _F8Colors.default.tangaroa
+    },
+    hr: {
+      height: 1,
+      backgroundColor: _F8Colors.default.colorWithAlpha("black", 0.1)
+    },
+    headerTitle: {
+      fontFamily: _F8Fonts.default.default,
+      fontSize: _reactNative.Platform.select({
+        ios: 17,
+        android: 20,
+        default: 20
+      }),
+      fontWeight: '600',
+      color: _F8Colors.default.white
+    }
+  });
+},521,[1,150,41,2,520,522,88],"app\\common\\F8Text.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  exports.fontWithWeight = fontWithWeight;
+  exports.lineHeight = lineHeight;
+  exports.normalize = normalize;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  var DEVICE_SCALE = _reactNative.Dimensions.get("window").width / 375;
+  var DEFAULT_FONT = "System"; // Optimized for OpenHarmony
+  var SECONDARY_FONT = "System";
+
+  /* utils ==================================================================== */
+
+  function fontWithWeight() {
+    var family = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : DEFAULT_FONT;
+    var weight = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "regular";
+    // In modern RN, weight is handled via style properties like fontWeight
+    return family;
+  }
+  function normalize(size) {
+    return Math.round(DEVICE_SCALE * size);
+  }
+  function lineHeight() {
+    var val = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+    var scale = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
+    var normalized = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+    var adjusted = normalized ? normalize(val) : val;
+    return Math.round(_reactNative.Platform.OS === "android" ? adjusted * scale : adjusted);
+  }
+
+  /* export =================================================================== */
+  var _default = exports.default = {
+    default: DEFAULT_FONT,
+    helvetica: DEFAULT_FONT,
+    basis: SECONDARY_FONT,
+    h1: DEFAULT_FONT,
+    h2: DEFAULT_FONT,
+    h3: DEFAULT_FONT,
+    h4: DEFAULT_FONT,
+    p: DEFAULT_FONT,
+    button: DEFAULT_FONT,
+    fontWithWeight: fontWithWeight,
+    lineHeight: lineHeight,
+    normalize: normalize
+  };
+},522,[2],"app\\common\\F8Fonts.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./F8Colors"));
+  var _F8Fonts = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./F8Fonts"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\common\\F8Button.tsx";
+  var BUTTON_HEIGHT = 52;
+  var BUTTON_HEIGHT_SM = 32;
+  var F8Button = function F8Button(_ref) {
+    var _ref$theme = _ref.theme,
+      theme = _ref$theme === void 0 ? "pink" : _ref$theme,
+      _ref$type = _ref.type,
+      type = _ref$type === void 0 ? "default" : _ref$type,
+      _ref$opacity = _ref.opacity,
+      opacity = _ref$opacity === void 0 ? 1 : _ref$opacity,
+      icon = _ref.icon,
+      caption = _ref.caption,
+      style = _ref.style,
+      fontSize = _ref.fontSize,
+      onPress = _ref.onPress;
+    var _getThemeStyles = getThemeStyles(theme),
+      buttonTheme = _getThemeStyles.buttonTheme,
+      iconTheme = _getThemeStyles.iconTheme,
+      captionTheme = _getThemeStyles.captionTheme;
+    var _getTypeStyles = getTypeStyles(type),
+      containerType = _getTypeStyles.containerType,
+      buttonType = _getTypeStyles.buttonType,
+      iconType = _getTypeStyles.iconType,
+      captionType = _getTypeStyles.captionType;
+    var formattedCaption = caption ? caption.toUpperCase() : "";
+    var content = /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+      style: [styles.button, buttonTheme, buttonType, {
+        opacity: opacity
+      }],
+      children: [icon && /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
+        source: icon,
+        style: [styles.icon, iconTheme, iconType]
+      }), caption && /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[6], "./F8Text").Text, {
+        style: [styles.caption, captionTheme, captionType, fontSize ? {
+          fontSize: fontSize
+        } : null],
+        children: formattedCaption
+      })]
+    });
+    if (onPress) {
+      return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.TouchableOpacity, {
+        onPress: onPress,
+        activeOpacity: 0.5,
+        style: [styles.container, containerType, style],
+        children: content
+      });
+    }
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+      style: [styles.container, containerType, style],
+      children: content
+    });
+  };
+  var getThemeStyles = function getThemeStyles(theme) {
+    var buttonTheme = {};
+    var iconTheme = {};
+    var captionTheme = {};
+    switch (theme) {
+      case "yellow":
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.yellow
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.pink
+        };
+        captionTheme = {
+          color: _F8Colors.default.pink
+        };
+        break;
+      case "blue":
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.blue
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.white
+        };
+        captionTheme = {
+          color: _F8Colors.default.white
+        };
+        break;
+      case "fb":
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.facebookBlue
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.white
+        };
+        captionTheme = {
+          color: _F8Colors.default.white
+        };
+        break;
+      case "white":
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.white
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.pink
+        };
+        captionTheme = {
+          color: _F8Colors.default.pink
+        };
+        break;
+      case "bordered":
+        buttonTheme = {
+          backgroundColor: "transparent",
+          borderWidth: 1,
+          borderColor: _F8Colors.default.tangaroa
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.tangaroa
+        };
+        captionTheme = {
+          color: _F8Colors.default.tangaroa
+        };
+        break;
+      case "bordered-pink":
+        buttonTheme = {
+          backgroundColor: "transparent",
+          borderWidth: 1,
+          borderColor: _F8Colors.default.pink
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.pink
+        };
+        captionTheme = {
+          color: _F8Colors.default.pink
+        };
+        break;
+      case "maps":
+        buttonTheme = {
+          backgroundColor: "transparent",
+          borderWidth: 1,
+          borderColor: _F8Colors.default.purple
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.tangaroa
+        };
+        captionTheme = {
+          color: _F8Colors.default.tangaroa
+        };
+        break;
+      case "mapsInactive":
+        buttonTheme = {
+          backgroundColor: "transparent",
+          borderWidth: 1,
+          borderColor: "transparent"
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.tangaroa
+        };
+        captionTheme = {
+          color: _F8Colors.default.tangaroa
+        };
+        break;
+      case "disabled":
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.blueBayoux
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.white,
+          opacity: 0.5
+        };
+        captionTheme = {
+          color: _F8Colors.default.white,
+          opacity: 0.5
+        };
+        break;
+      case "transparent":
+        buttonTheme = {
+          backgroundColor: "transparent"
+        };
+        iconTheme = {
+          tintColor: _F8Colors.default.tangaroa
+        };
+        captionTheme = {
+          color: _F8Colors.default.tangaroa
+        };
+        break;
+      default:
+        buttonTheme = {
+          backgroundColor: _F8Colors.default.pink
+        };
+        iconTheme = {
+          tintColor: "white"
+        };
+        captionTheme = {
+          color: "white"
+        };
+    }
+    return {
+      buttonTheme: buttonTheme,
+      iconTheme: iconTheme,
+      captionTheme: captionTheme
+    };
+  };
+  var getTypeStyles = function getTypeStyles(type) {
+    var containerType = {};
+    var buttonType = {};
+    var iconType = {};
+    var captionType = {};
+    if (type === "round") {
+      buttonType = {
+        width: BUTTON_HEIGHT,
+        paddingHorizontal: 0
+      };
+      iconType = {
+        marginRight: 0
+      };
+      captionType = {
+        fontSize: 13
+      };
+    } else if (type === "small") {
+      containerType = {
+        height: BUTTON_HEIGHT_SM
+      };
+      buttonType = {
+        paddingHorizontal: 15
+      };
+      iconType = {
+        marginRight: 0
+      };
+      captionType = {
+        fontSize: 13
+      };
+    }
+    return {
+      containerType: containerType,
+      buttonType: buttonType,
+      iconType: iconType,
+      captionType: captionType
+    };
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      height: BUTTON_HEIGHT
+    },
+    button: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 30,
+      borderRadius: BUTTON_HEIGHT / 2
+    },
+    icon: {
+      marginRight: 12
+    },
+    caption: {
+      fontFamily: _F8Fonts.default.button,
+      fontSize: 15,
+      textAlign: "center",
+      fontWeight: 'bold'
+    }
+  });
+  var _default = exports.default = F8Button;
+},523,[1,41,2,520,522,88,521],"app\\common\\F8Button.tsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "AwesomeProject",
   "displayName": "AwesomeProject"
 }
 ;
-},523,[],"app.json");
+},524,[],"app.json");
 __r(45);
 __r(0);
