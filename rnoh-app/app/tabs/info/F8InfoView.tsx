@@ -16,6 +16,9 @@ import F8Colors from "../../common/F8Colors";
 import { HorizontalRule } from "../../common/F8Text";
 import AboutLocation from "./AboutLocation";
 import NotificationCell from "./NotificationCell";
+import WiFiDetails from "./WiFiDetails";
+import CommonQuestions from "./CommonQuestions";
+import LinksList from "./LinksList";
 import { RootState } from "../../store";
 
 const PADDING_HORIZONTAL = 18;
@@ -27,6 +30,8 @@ const F8InfoView = () => {
     ...state.notifications.server,
     ...state.notifications.push
   ]).sort((a, b) => b.time - a.time);
+
+  const config = useSelector((state: RootState) => state.config);
 
   const imageW = WINDOW_WIDTH - PADDING_HORIZONTAL * 2;
   const imageH = imageW / (375 / 115);
@@ -48,7 +53,34 @@ const F8InfoView = () => {
         venue="San Jose Convention Center"
         address={`150 West San Carlos Street\nSan Jose, CA 95113`}
       />
+      
       <HorizontalRule style={styles.hr} />
+      
+      <WiFiDetails 
+        network="F8-2017" 
+        password="facebookmessenger" 
+      />
+
+      <HorizontalRule style={styles.hr} />
+
+      <CommonQuestions 
+        title="Frequently Asked Questions"
+        faqs={[
+          { question: "Where can I find the schedule?", answer: "The full schedule is available in the Schedule tab." },
+          { question: "Is there child care available?", answer: "Yes, child care is provided at the Fairmont hotel." }
+        ]}
+        style={{ paddingHorizontal: PADDING_HORIZONTAL }}
+      />
+
+      <HorizontalRule style={styles.hr} />
+
+      <LinksList 
+        title="Resources"
+        links={[
+          { title: "Developer Documentation", url: "https://developers.facebook.com/docs" },
+          { title: "Facebook Open Source", url: "https://opensource.facebook.com" }
+        ]}
+      />
     </ScrollView>
   );
 

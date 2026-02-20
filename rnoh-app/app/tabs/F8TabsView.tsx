@@ -41,7 +41,15 @@ const F8TabsView = (props: Props) => {
       case 'schedule':
         return <GeneralScheduleView onSelectSession={props.onSelectSession} onFilterPress={props.onFilterPress} />;
       case 'my-f8':
-        return <MyScheduleView onSelectSession={props.onSelectSession} onJumpToSchedule={() => onTabSelect('schedule')} />;
+        return (
+          <MyScheduleView 
+            onSelectSession={props.onSelectSession} 
+            onSelectFriend={(f) => console.log('Friend selected:', f)} // To be implemented
+            onJumpToSchedule={() => onTabSelect('schedule')} 
+            onLoginPress={() => dispatch({ type: 'LOGGED_OUT' })}
+            onSettingsPress={props.onSettingsPress}
+          />
+        );
       case 'videos':
         return <F8VideosView onSelectVideo={props.onSelectVideo} />;
       case 'map':

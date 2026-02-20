@@ -14,24 +14,35 @@ import { RootState } from '../../store';
 import ListContainer from '../../common/ListContainer';
 import PureListView from '../../common/PureListView';
 import { SessionCell } from './SessionCell';
+import FriendsListView from './FriendsListView';
 import EmptySchedule from './EmptySchedule';
 import F8Colors from '../../common/F8Colors';
 import F8Button from '../../common/F8Button';
 import { Session } from '../../store/reducers/sessions';
+import { FriendsSchedule } from '../../store/reducers/friendsSchedules';
 
 interface Props {
   onSelectSession: (session: Session) => void;
+  onSelectFriend: (friend: FriendsSchedule) => void;
   onJumpToSchedule: () => void;
+  onLoginPress: () => void;
+  onSettingsPress: () => void;
 }
 
-const MyScheduleView = ({ onSelectSession, onJumpToSchedule }: Props) => {
+const MyScheduleView = ({ 
+  onSelectSession, 
+  onSelectFriend, 
+  onJumpToSchedule, 
+  onLoginPress,
+  onSettingsPress 
+}: Props) => {
   const sessions = useSelector((state: RootState) => state.sessions);
   const schedule = useSelector((state: RootState) => state.schedule);
   const user = useSelector((state: RootState) => state.user);
   const navigation = useSelector((state: RootState) => state.navigation);
   const dispatch = useDispatch();
 
-  const renderContent = (day: number) => {
+  const renderSessions = (day: number) => {
     const bookmarkedSessions = sessions.filter(s => s.day === day && schedule[s.id]);
 
     return (
@@ -51,7 +62,7 @@ const MyScheduleView = ({ onSelectSession, onJumpToSchedule }: Props) => {
               title="Log in to make a schedule."
               text="You’ll be able to save sessions to your schedule to view later."
             >
-              <F8Button caption="Log in with Facebook" onPress={() => {}} />
+              <F8Button caption="Log in with Facebook" onPress={onLoginPress} />
             </EmptySchedule>
           ) : (
             <EmptySchedule 
@@ -76,13 +87,18 @@ const MyScheduleView = ({ onSelectSession, onJumpToSchedule }: Props) => {
       headerBackgroundColor={F8Colors.pink}
       selectedSegment={navigation.day - 1}
       onSegmentChange={(idx) => dispatch({ type: 'SWITCH_DAY', day: idx + 1 })}
-      rightItem={{
+      rightItem={user.isLoggedIn ? {
         title: "Settings",
-        onPress: () => { /* Handled via parent */ }
-      }}
+        onPress: onSettingsPress
+      } : undefined}
     >
-      {renderContent(1)}
-      {renderContent(2)}
+      {renderSessions(1)}
+      {renderSessions(2)}
+      <FriendsListView 
+        title="Friends" 
+        onSelectFriend={onSelectFriend} 
+        onLoginPress={onLoginPress}
+      />
     </ListContainer>
   );
 };
