@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import {
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     View,
     StatusBar,
     TouchableOpacity,
 } from 'react-native';
-// Mock SafeAreaProvider if native part is missing
-const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
+import { Provider, useSelector, useDispatch } from 'react-redux';
+import { store } from './store/index'; // Explicitly target index.ts
 import F8Header from './common/F8Header';
 import F8Colors from './common/F8Colors';
 import { Text, Heading2, Paragraph, Heading3 } from './common/F8Text';
 import F8Button from './common/F8Button';
+import LoginScreen from './screens/LoginScreen';
+import { logOut } from './store/actions/login';
+
+// PROPER MOCK for SafeAreaProvider to avoid native module errors
+const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
 
 const SESSIONS = [
     {
@@ -38,8 +42,10 @@ const SESSIONS = [
     },
 ];
 
-const F8DemoAppContent = () => {
+const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
+    const user = useSelector((state: any) => state.user);
+    const dispatch = useDispatch();
 
     return (
         <View style={styles.container}>
@@ -48,8 +54,8 @@ const F8DemoAppContent = () => {
             <F8Header 
                 title="F8 OPENHARMONY"
                 rightItem={{
-                    title: "Filter",
-                    onPress: () => console.log('Filter pressed')
+                    title: "Log Out",
+                    onPress: () => dispatch(logOut())
                 }}
             />
             
@@ -93,7 +99,7 @@ const F8DemoAppContent = () => {
                 ) : (
                     <View style={styles.emptyState}>
                         <Paragraph style={{ textAlign: 'center' }}>
-                            This screen uses the newly refactored F8 common components.
+                            Welcome {user.name || 'Visitor'}! This is the {activeTab} screen.
                         </Paragraph>
                         <F8Button 
                             style={{ marginTop: 20 }}
@@ -107,10 +113,22 @@ const F8DemoAppContent = () => {
     );
 };
 
+const AppNavigator = () => {
+    const user = useSelector((state: any) => state.user);
+    
+    if (!user.isLoggedIn && !user.hasSkippedLogin) {
+        return <LoginScreen />;
+    }
+
+    return <MainContent />;
+};
+
 const F8DemoApp = () => (
-    <SafeAreaProvider>
-        <F8DemoAppContent />
-    </SafeAreaProvider>
+    <Provider store={store}>
+        <SafeAreaProvider>
+            <AppNavigator />
+        </SafeAreaProvider>
+    </Provider>
 );
 
 const styles = StyleSheet.create({
