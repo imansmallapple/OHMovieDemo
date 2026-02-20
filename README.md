@@ -63,7 +63,10 @@ This project is currently under active refactoring. Each phase requires verifica
 
 ## License and Attribution
 
-This project is a refactor and port of the original [F8 App 2017](https://github.com/fbsamples/f8app) developed by **Facebook, Inc.**
+This project is licensed under the **Apache License 2.0**.
+
+### Original Project Attribution:
+This repository is a refactor and port of the original [F8 App 2017](https://github.com/fbsamples/f8app) developed by **Facebook, Inc.**
 
 ### Original Copyright Notice:
 ```text
@@ -73,12 +76,9 @@ You are hereby granted a non-exclusive, worldwide, royalty-free license to
 use, copy, modify, and distribute this software in source code or binary
 form for use in connection with the web services and APIs provided by
 Facebook.
-
-As with any software that integrates with the Facebook platform, your use
-of this software is subject to the Facebook Developer Principles and
-Policies [http://developers.facebook.com/policy/]. This copyright notice
-shall be included in all copies or substantial portions of the software.
+...
 ```
 
-The refactored code in this repository remains subject to the original license terms. All branding and original logic are property of Facebook, Inc. and its contributors.
+The refactored code and adaptations for OpenHarmony in this repository are provided under the Apache License 2.0, while the original logic and branding remain subject to the original Facebook license terms.
+
 

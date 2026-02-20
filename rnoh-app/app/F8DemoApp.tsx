@@ -1,4 +1,13 @@
-import React, { useState } from 'react';
+/**
+ * Copyright 2016 Facebook, Inc.
+ *
+ * You are hereby granted a non-exclusive, worldwide, royalty-free license to
+ * use, copy, modify, and distribute this software in source code or binary
+ * form for use in connection with the web services and APIs provided by
+ * Facebook.
+ */
+
+import React, { useState, useEffect } from 'react';
 import {
     ScrollView,
     StyleSheet,
@@ -7,45 +16,30 @@ import {
     TouchableOpacity,
 } from 'react-native';
 import { Provider, useSelector, useDispatch } from 'react-redux';
-import { store } from './store/index'; // Explicitly target index.ts
+import { store, RootState, AppDispatch } from './store/index';
 import F8Header from './common/F8Header';
 import F8Colors from './common/F8Colors';
-import { Text, Heading2, Paragraph, Heading3 } from './common/F8Text';
+import { Text, Heading2, Paragraph } from './common/F8Text';
 import F8Button from './common/F8Button';
 import LoginScreen from './screens/LoginScreen';
 import { logOut } from './store/actions/login';
+import { loadSessions } from './store/actions/sessions';
+import { SessionCell } from './tabs/schedule/SessionCell';
 
 // PROPER MOCK for SafeAreaProvider to avoid native module errors
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
 
-const SESSIONS = [
-    {
-        id: '1',
-        title: 'React Native for OpenHarmony',
-        time: '10:00 AM',
-        location: 'Hall A',
-        topic: 'Architecture',
-    },
-    {
-        id: '2',
-        title: 'Building High-Performance UIs',
-        time: '11:30 AM',
-        location: 'Hall B',
-        topic: 'Optimization',
-    },
-    {
-        id: '3',
-        title: 'The Future of Oniro',
-        time: '2:00 PM',
-        location: 'Main Stage',
-        topic: 'Roadmap',
-    },
-];
-
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
-    const user = useSelector((state: any) => state.user);
-    const dispatch = useDispatch();
+    const user = useSelector((state: RootState) => state.user);
+    const sessions = useSelector((state: RootState) => state.sessions);
+    const dispatch = useDispatch<AppDispatch>();
+
+    useEffect(() => {
+        dispatch(loadSessions());
+    }, [dispatch]);
+
+    const filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
 
     return (
         <View style={styles.container}>
@@ -84,18 +78,19 @@ const MainContent = () => {
                 </Heading2>
 
                 {activeTab === 'schedule' ? (
-                    SESSIONS.map((session, index) => (
-                        <View key={session.id} style={styles.sessionRow}>
-                            <View style={styles.timeColumn}>
-                                <Text style={styles.timeText}>{session.time}</Text>
-                                <View style={[styles.topicDot, { backgroundColor: F8Colors.colorForTopic(3, index) }]} />
-                            </View>
-                            <View style={styles.contentColumn}>
-                                <Heading3 style={styles.sessionTitle}>{session.title}</Heading3>
-                                <Text style={styles.locationText}>{session.location.toUpperCase()} • {session.topic.toUpperCase()}</Text>
-                            </View>
+                    filteredSessions.length > 0 ? (
+                        filteredSessions.map((session) => (
+                            <SessionCell 
+                                key={session.id}
+                                session={session}
+                                onPress={() => console.log('Session pressed', session.id)}
+                            />
+                        ))
+                    ) : (
+                        <View style={styles.emptyState}>
+                            <Paragraph>No sessions found for this day.</Paragraph>
                         </View>
-                    ))
+                    )
                 ) : (
                     <View style={styles.emptyState}>
                         <Paragraph style={{ textAlign: 'center' }}>
@@ -114,7 +109,7 @@ const MainContent = () => {
 };
 
 const AppNavigator = () => {
-    const user = useSelector((state: any) => state.user);
+    const user = useSelector((state: RootState) => state.user);
     
     if (!user.isLoggedIn && !user.hasSkippedLogin) {
         return <LoginScreen />;
@@ -160,41 +155,12 @@ const styles = StyleSheet.create({
         color: F8Colors.white,
     },
     scrollContent: {
-        padding: 20,
+        paddingVertical: 20,
     },
     sectionTitle: {
+        paddingHorizontal: 20,
         marginBottom: 24,
         color: F8Colors.sapphire,
-    },
-    sessionRow: {
-        flexDirection: 'row',
-        marginBottom: 32,
-    },
-    timeColumn: {
-        width: 70,
-        alignItems: 'center',
-    },
-    timeText: {
-        fontSize: 14,
-        color: F8Colors.lightText,
-        marginBottom: 8,
-    },
-    topicDot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-    },
-    contentColumn: {
-        flex: 1,
-        paddingLeft: 10,
-    },
-    sessionTitle: {
-        marginBottom: 4,
-    },
-    locationText: {
-        fontSize: 12,
-        color: F8Colors.lightText,
-        fontWeight: 'bold',
     },
     emptyState: {
         padding: 40,
