@@ -1315,15 +1315,15 @@ var __BUNDLE_START_TIME__=globalThis.nativePerformanceNow?nativePerformanceNow()
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
-  var _App = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./app/App"));
+  var _F8DemoApp = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./app/F8DemoApp"));
   /**
    * @format
    */
 
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[3], "./app.json").name, function () {
-    return _App.default;
+    return _F8DemoApp.default;
   });
-},0,[1,2,518,529],"index.js");
+},0,[1,2,518,523],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {
@@ -127014,489 +127014,313 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = _reactNative.TurboModuleRegistry.get("RegisterPageName");
 },517,[2],"node_modules\\@react-native-oh\\react-native-harmony\\Libraries\\RegisterPageName\\RegisterPageName.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
   exports.default = void 0;
-  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[2], "react/jsx-runtime");
-  var _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\App.tsx";
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-
-  // Use asset:// URIs instead of require() for RNOH compatibility
-  var logoRN = {
-    uri: 'asset://app/images/reactnative-logo.png'
-  };
-  var logoOniro = {
-    uri: 'asset://app/images/oniro-logo.png'
-  };
-  var logoOH = {
-    uri: 'asset://app/images/openharmony-logo.png'
-  };
-
-  /**
-   * Main application component.
-   * Displays a welcome screen with animated logos and a carousel of screens.
-   * @returns {JSX.Element} The rendered App component.
-   */
-  function App() {
-    // Animated value for sliding animation of the logo container
-    var slideAnim = (0, _react.useRef)(new _reactNative.Animated.Value(screenWidth)).current;
-
-    // Reference to the ScrollView used for the carousel
-    var carouselRef = (0, _react.useRef)(null);
-
-    /**
-     * useEffect hook to start the sliding animation when the component mounts.
-     */
-    (0, _react.useEffect)(function () {
-      _reactNative.Animated.timing(slideAnim, {
-        toValue: 0,
-        // Slide to the initial position
-        duration: 200,
-        // Animation duration in milliseconds
-        useNativeDriver: true // Use native driver for better performance
-      }).start();
-    }, [slideAnim]);
-
-    /**
-     * Handles the press event on a logo.
-     * Scrolls the carousel to the corresponding page based on the logo pressed.
-     * @param {string} logoName - The name of the logo pressed.
-     */
-    var handleLogoPress = function handleLogoPress(logoName) {
-      var _carouselRef$current;
-      var pageIndex = 0;
-
-      // Determine the page index based on the logo name
-      if (logoName === "react-native") {
-        pageIndex = 0;
-      } else if (logoName === "oniro") {
-        pageIndex = 1;
-      } else if (logoName === "open-harmony") {
-        pageIndex = 2;
-      }
-
-      // Scroll the carousel to the selected page
-      (_carouselRef$current = carouselRef.current) == null ? void 0 : _carouselRef$current.scrollTo({
-        x: pageIndex * screenWidth,
-        animated: true
-      });
-      console.log(`${logoName} pressed, scrolling to page ${pageIndex}`);
-    };
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.SafeAreaView, {
-      style: _$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.safeArea,
-      children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.topContainer,
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Text, {
-          style: _$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.titleText,
-          children: ["Welcome to React Native", "\n", "for Open Harmony"]
-        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-          pointerEvents: "box-none",
-          style: [_$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.logoContainer, {
-            transform: [{
-              translateX: slideAnim
-            }]
-          }],
-          children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-            style: _$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.logoContainer,
-            children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./components/LogoBox").LogoBox, {
-              source: logoRN,
-              name: "react-native",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 210,
-                height: 55,
-                tintColor: 'rgb(5 , 165, 209)'
-              }
-            }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./components/LogoBox").LogoBox, {
-              source: logoOniro,
-              name: "oniro",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 160,
-                height: 55
-              }
-            }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./components/LogoBox").LogoBox, {
-              source: logoOH,
-              name: "open-harmony",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 330,
-                height: 55
-              }
-            })]
-          })
-        })]
-      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[3], "./App.styles").appStyles.bottomContainer,
-        children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[5], "./components/Carousel").Carousel, {
-          carouselRef: carouselRef,
-          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[6], "./screens/Screen1").Screen1, {}), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./screens/Screen2").Screen2, {}), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./screens/Screen3").Screen3, {})]
-        })
-      })]
-    });
-  }
-  var _default = exports.default = App;
-},518,[41,2,88,519,520,522,524,527,528],"app\\App.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.linearGradientColors = exports.appStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var linearGradientColors = exports.linearGradientColors = ['rgb(255,255,255)', 'rgb(43, 148, 177)'];
-  var appStyles = exports.appStyles = _reactNative.StyleSheet.create({
-    linearGradient: {
-      flex: 1
-    },
-    safeArea: {
-      flex: 1,
-      backgroundColor: 'rgb(43, 133, 158)'
-    },
-    topContainer: {
-      paddingHorizontal: 32,
-      paddingTop: 32
-    },
-    bottomContainer: {
-      flex: 1
-    },
-    logoContainer: {
-      flexDirection: 'column'
-    },
-    titleText: {
-      fontSize: 24,
-      fontWeight: 'bold',
-      color: '#fff',
-      textAlign: 'center',
-      marginBottom: 24,
-      textShadowColor: 'rgba(0, 0, 0, 0.5)',
-      textShadowOffset: {
-        width: 1,
-        height: 1
-      },
-      textShadowRadius: 1
-    }
-  });
-},519,[2],"app\\App.styles.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.LogoBox = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\LogoBox.tsx";
-  var LogoBox = exports.LogoBox = function LogoBox(_ref) {
-    var source = _ref.source,
-      name = _ref.name,
-      onPress = _ref.onPress,
-      imageStyle = _ref.imageStyle;
-    var handlePress = function handlePress(event) {
-      onPress(name);
-    };
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Pressable, {
-      style: function style(_ref2) {
-        var pressed = _ref2.pressed;
-        return [_$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.container, pressed && _$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.containerPressed, pressed && _$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.containerPressedTransform];
-      },
-      onPress: handlePress,
-      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
-        style: [_$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.image, imageStyle],
-        source: source
-      })
-    });
-  };
-},520,[1,41,2,88,521],"app\\components\\LogoBox.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.logoBoxStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var logoBoxStyles = exports.logoBoxStyles = _reactNative.StyleSheet.create({
-    container: {
-      backgroundColor: 'rgb(230, 248, 253)',
-      width: '100%',
-      height: 80,
-      overflow: 'hidden',
-      marginBottom: 16,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 16,
-      // Shadow for iOS
-      shadowColor: '#000',
-      shadowOpacity: 0.25,
-      shadowOffset: {
-        width: 0,
-        height: 2
-      },
-      shadowRadius: 3.84,
-      // Shadow for Android
-      elevation: 5
-    },
-    containerPressed: {
-      backgroundColor: 'white',
-      shadowOpacity: 0.1,
-      shadowOffset: {
-        width: 0,
-        height: 1
-      },
-      shadowRadius: 2,
-      elevation: 2
-    },
-    containerPressedTransform: {
-      transform: [{
-        scale: 0.98
-      }]
-    },
-    image: {
-      resizeMode: 'contain',
-      backgroundColor: 'transparent'
-    }
-  });
-},521,[2],"app\\components\\LogoBox.styles.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Carousel = void 0;
   var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
   var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
   var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
   var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\Carousel.tsx";
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\F8DemoApp.tsx";
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-
-  /**
-   * Props for the Carousel component.
-   */
-
-  /**
-   * A horizontal carousel component with pagination dots.
-   * 
-   * @param {CarouselProps} props - The props for the Carousel component.
-   * @returns {JSX.Element} The rendered Carousel component.
-   */
-  var Carousel = exports.Carousel = function Carousel(_ref) {
-    var carouselRef = _ref.carouselRef,
-      children = _ref.children;
-    // State to track the currently active page in the carousel.
-    var _useState = (0, _react.useState)(0),
+  var SESSIONS = [{
+    id: '1',
+    title: 'React Native for OpenHarmony',
+    description: 'Deep dive into the architecture of RNOH and how it bridges the gap between React and ArkUI.',
+    time: '10:00 AM - 11:00 AM',
+    location: 'Hall A'
+  }, {
+    id: '2',
+    title: 'Building High-Performance UIs',
+    description: 'Best practices for optimizing your React Native components for smooth 60 FPS performance on smart devices.',
+    time: '11:30 AM - 12:30 PM',
+    location: 'Hall B'
+  }, {
+    id: '3',
+    title: 'The Future of Oniro',
+    description: 'An overview of the Oniro project and its roadmap for the next two years.',
+    time: '2:00 PM - 3:00 PM',
+    location: 'Main Stage'
+  }, {
+    id: '4',
+    title: 'Cross-Platform State Management',
+    description: 'Comparing Redux, MobX, and Jotai for large-scale cross-platform applications.',
+    time: '3:30 PM - 4:30 PM',
+    location: 'Workshop Room 1'
+  }];
+  var F8DemoApp = function F8DemoApp() {
+    var _useState = (0, _react.useState)('Schedule'),
       _useState2 = (0, _slicedToArray2.default)(_useState, 2),
-      activePage = _useState2[0],
-      setActivePage = _useState2[1];
-
-    /**
-     * Handles the scroll event of the carousel and updates the active page.
-     * 
-     * @param {NativeSyntheticEvent<NativeScrollEvent>} event - The scroll event.
-     */
-    var handleCarouselScroll = function handleCarouselScroll(event) {
-      var x = event.nativeEvent.contentOffset.x; // Get the horizontal scroll position.
-      var currentPage = Math.round(x / screenWidth); // Calculate the current page based on scroll position.
-      setActivePage(currentPage); // Update the active page state.
-    };
-
-    // Calculate the total number of pages based on the number of children.
-    var numPages = _react.default.Children.count(children);
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-      style: _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.container,
-      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.ScrollView, {
-        ref: carouselRef,
-        horizontal: true,
-        pagingEnabled: true,
-        onScroll: handleCarouselScroll,
-        scrollEventThrottle: 16,
-        showsHorizontalScrollIndicator: false,
-        children: children
+      activeTab = _useState2[0],
+      setActiveTab = _useState2[1];
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.SafeAreaView, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.StatusBar, {
+        barStyle: "light-content",
+        backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[6], "./components/ExpensifyHeader").ExpensifyHeader, {
+        title: "F8 - OpenHarmony 2026"
       }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.dotContainer,
-        children: Array.from({
-          length: numPages
-        }).map(function (_, index) {
-          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-            style: [_$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.dot, activePage === index && _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.activeDot // Highlight the active dot.
-            ]
-          }, index);
+        style: styles.tabBar,
+        children: ['Schedule', 'My F8', 'Maps', 'Info'].map(function (tab) {
+          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.TouchableOpacity, {
+            onPress: function onPress() {
+              return setActiveTab(tab);
+            },
+            style: [styles.tabItem, activeTab === tab && styles.activeTabItem],
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
+              style: [styles.tabText, activeTab === tab && styles.activeTabText],
+              supporting: activeTab !== tab,
+              children: tab
+            })
+          }, tab);
+        })
+      }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.ScrollView, {
+        contentContainerStyle: styles.scrollContent,
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
+          style: styles.sectionTitle,
+          children: activeTab === 'Schedule' ? 'Friday, Feb 20' : activeTab
+        }), activeTab === 'Schedule' ? SESSIONS.map(function (session) {
+          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "./components/ExpensifyCard").ExpensifyCard, {
+            title: session.title,
+            description: `${session.time} • ${session.location}
+
+${session.description}`,
+            onPress: function onPress() {
+              return console.log('Pressed session', session.id);
+            }
+          }, session.id);
+        }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+          style: styles.emptyState,
+          children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
+            supporting: true,
+            children: ["This is a demo of the ", activeTab, " screen."]
+          })
+        })]
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.bottomNav,
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[7], "./components/ExpensifyText").ExpensifyText, {
+          style: styles.footerText,
+          children: "Reproducing F8 Demo for RNOH"
         })
       })]
     });
   };
-},522,[1,24,41,2,88,523],"app\\components\\Carousel.tsx");
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.appBG
+    },
+    tabBar: {
+      flexDirection: 'row',
+      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG,
+      borderBottomWidth: 1,
+      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.border
+    },
+    tabItem: {
+      flex: 1,
+      paddingVertical: 12,
+      alignItems: 'center'
+    },
+    activeTabItem: {
+      borderBottomWidth: 2,
+      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.link
+    },
+    tabText: {
+      fontSize: 14,
+      fontWeight: '600'
+    },
+    activeTabText: {
+      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.link
+    },
+    scrollContent: {
+      padding: 20
+    },
+    sectionTitle: {
+      fontSize: 22,
+      fontWeight: 'bold',
+      marginBottom: 20,
+      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.text
+    },
+    emptyState: {
+      padding: 40,
+      alignItems: 'center',
+      justifyContent: 'center'
+    },
+    bottomNav: {
+      padding: 16,
+      borderTopWidth: 1,
+      borderTopColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.border,
+      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.highlightBG,
+      alignItems: 'center'
+    },
+    footerText: {
+      fontSize: 12,
+      color: _$$_REQUIRE(_dependencyMap[5], "./theme").theme.textSupporting
+    }
+  });
+  var _default = exports.default = F8DemoApp;
+},518,[1,24,41,2,88,519,520,521,522],"app\\F8DemoApp.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.carouselStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var carouselStyles = exports.carouselStyles = _reactNative.StyleSheet.create({
-    container: {
-      flex: 1,
-      marginTop: 16
+  exports.theme = exports.colors = void 0;
+  var colors = exports.colors = {
+    dark: {
+      appBG: '#061B2B',
+      highlightBG: '#07273F',
+      border: '#1A3D5D',
+      text: '#E6EBEF',
+      textSupporting: '#AFBCC9',
+      link: '#54A1DB',
+      buttonPressed: '#0D4B71',
+      danger: '#F25730',
+      success: '#03D47C'
     },
-    dotContainer: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      marginVertical: 16
-    },
-    dot: {
-      width: 10,
-      height: 10,
-      borderRadius: 5,
-      marginHorizontal: 4,
-      backgroundColor: 'rgb(207, 237, 245)'
-    },
-    activeDot: {
-      backgroundColor: 'rgb(21, 99, 121)'
+    light: {
+      appBG: '#F9FAFB',
+      highlightBG: '#FFFFFF',
+      border: '#E1E4E8',
+      text: '#001F40',
+      textSupporting: '#6A737D',
+      link: '#0070E0',
+      buttonPressed: '#E1E4E8',
+      danger: '#D73A49',
+      success: '#28A745'
     }
-  });
-},523,[2],"app\\components\\Carousel.styles.ts");
+  };
+  var theme = exports.theme = colors.dark; // Defaulting to dark theme like Expensify
+},519,[],"app\\theme.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Screen1 = void 0;
+  exports.ExpensifyHeader = void 0;
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
   var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
   var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\screens\\Screen1.tsx"; // screens/Screen1.tsx
-  var Screen1 = exports.Screen1 = function Screen1() {
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(214, 244, 252)",
-      title: "React Native",
-      children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Text, {
-        children: ["React Native is an open-source framework developed by Facebook that allows developers to build mobile applications using JavaScript and React. It provides a native look and feel by rendering components with native APIs, resulting in high performance and a smooth user experience across both iOS and Android devices.", "\n\n", "One of the key benefits of React Native is its ability to share code between platforms. Developers can write a single codebase that works on multiple mobile operating systems, significantly reducing development time and maintenance costs. This cross-platform approach fosters faster innovation and easier updates for mobile apps."]
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyHeader.tsx";
+  var ExpensifyHeader = exports.ExpensifyHeader = function ExpensifyHeader(_ref) {
+    var title = _ref.title;
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+      style: styles.header,
+      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
+        style: styles.title,
+        children: title
       })
     });
   };
-},524,[1,41,2,88,525],"app\\screens\\Screen1.tsx");
+  var styles = _reactNative.StyleSheet.create({
+    header: {
+      height: 80,
+      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.highlightBG,
+      paddingHorizontal: 20,
+      justifyContent: 'center',
+      borderBottomWidth: 1,
+      borderBottomColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.border,
+      paddingTop: 20
+    },
+    title: {
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  });
+},520,[1,41,2,88,521,519],"app\\components\\ExpensifyHeader.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Screen = void 0;
+  exports.ExpensifyText = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
+  var _excluded = ["style", "supporting", "children"];
+  var _this = this,
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyText.tsx";
+  var ExpensifyText = exports.ExpensifyText = function ExpensifyText(_ref) {
+    var style = _ref.style,
+      supporting = _ref.supporting,
+      children = _ref.children,
+      props = (0, _objectWithoutProperties2.default)(_ref, _excluded);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, Object.assign({
+      style: [styles.base, {
+        color: supporting ? _$$_REQUIRE(_dependencyMap[5], "../theme").theme.textSupporting : _$$_REQUIRE(_dependencyMap[5], "../theme").theme.text
+      }, style]
+    }, props, {
+      children: children
+    }));
+  };
+  var styles = _reactNative.StyleSheet.create({
+    base: {
+      fontSize: 16,
+      fontFamily: 'System' // Standard for Harmony
+    }
+  });
+},521,[1,150,41,2,88,519],"app\\components\\ExpensifyText.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.ExpensifyCard = void 0;
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
   var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
   var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\Screen.tsx";
-  /**
-   * Props for the Screen component.
-   * @property {string} backgroundColor - The background color of the screen.
-   * @property {string} title - The title text displayed at the top of the screen.
-   * @property {React.ReactNode} children - The content to be displayed within the screen.
-   */
-  /**
-   * A reusable Screen component that provides a styled container with a title and content.
-   * @param {ScreenProps} props - The props for the Screen component.
-   * @returns {JSX.Element} The rendered Screen component.
-   */
-  var Screen = exports.Screen = function Screen(_ref) {
-    var backgroundColor = _ref.backgroundColor,
-      title = _ref.title,
-      children = _ref.children;
-    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-      style: [_$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.screen, {
-        backgroundColor: backgroundColor
-      }],
-      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, {
-        style: _$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.titleText,
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\components\\ExpensifyCard.tsx";
+  var ExpensifyCard = exports.ExpensifyCard = function ExpensifyCard(_ref) {
+    var title = _ref.title,
+      description = _ref.description,
+      onPress = _ref.onPress;
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.TouchableOpacity, {
+      style: styles.card,
+      onPress: onPress,
+      disabled: !onPress,
+      activeOpacity: 0.8,
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
+        style: styles.title,
         children: title
-      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Text, {
-        style: _$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.contentText,
-        children: children
+      }), description && /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "./ExpensifyText").ExpensifyText, {
+        supporting: true,
+        style: styles.description,
+        children: description
       })]
     });
   };
-},525,[1,41,2,88,526],"app\\components\\Screen.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.styles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-  var styles = exports.styles = _reactNative.StyleSheet.create({
-    screen: {
-      width: screenWidth,
-      flex: 1,
-      padding: 16
+  var styles = _reactNative.StyleSheet.create({
+    card: {
+      backgroundColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.highlightBG,
+      padding: 20,
+      borderRadius: 12,
+      marginBottom: 16,
+      borderWidth: 1,
+      borderColor: _$$_REQUIRE(_dependencyMap[5], "../theme").theme.border,
+      width: '100%'
     },
-    screenContent: {
-      flex: 1
-    },
-    titleText: {
-      fontSize: 20,
+    title: {
+      fontSize: 18,
       fontWeight: 'bold',
-      color: '#000',
-      marginBottom: 8
+      marginBottom: 4
     },
-    contentText: {
-      fontSize: 14,
-      color: '#444'
+    description: {
+      fontSize: 14
     }
   });
-},526,[2],"app\\components\\Screen.styles.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Screen2 = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\screens\\Screen2.tsx";
-  var Screen2 = exports.Screen2 = function Screen2() {
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(253, 252, 237)",
-      title: "Oniro",
-      children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Text, {
-        children: ["Oniro is an Eclipse Foundation Project dedicated to the development of an open source vendor-neutral Operating System (OS) platform. The Oniro Project was established through a collaboration between two global open source foundations: The Eclipse Foundation and The OpenAtom Foundation.", "\n\n", "Leveraging the solid foundation of OpenHarmony, an open source project operated by the OpenAtom Foundation, Oniro builds upon an operating system platform known for its versatility across a wide range of smart devices."]
-      })
-    });
-  };
-},527,[1,41,2,88,525],"app\\screens\\Screen2.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Screen3 = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\screens\\Screen3.tsx";
-  var Screen3 = exports.Screen3 = function Screen3() {
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(226, 253, 240)",
-      title: "Open Harmony",
-      children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Text, {
-        children: ["OpenHarmony is an innovative open-source distributed operating system that enables seamless connectivity and intelligent collaboration across a wide range of devices. Developed under the guidance of key industry players and the OpenAtom Foundation, it is designed to support everything from smartphones and smart wearables to IoT devices and appliances.", "\n\n", "Its robust architecture facilitates a unified user experience, regardless of the device type, making it a versatile platform for modern smart ecosystems."]
-      })
-    });
-  };
-},528,[1,41,2,88,525],"app\\screens\\Screen3.tsx");
+},522,[1,41,2,88,521,519],"app\\components\\ExpensifyCard.tsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "AwesomeProject",
   "displayName": "AwesomeProject"
 }
 ;
-},529,[],"app.json");
+},523,[],"app.json");
 __r(45);
 __r(0);
