@@ -8,62 +8,78 @@
  */
 
 import React from "react";
-import {
-  ScrollView,
-  View,
-  Image,
-  Dimensions,
-  StyleSheet,
-} from "react-native";
-import F8Header from "../../common/F8Header";
+import { ScrollView, StyleSheet, Dimensions, Image, View } from "react-native";
+import { useSelector } from "react-redux";
+import ListContainer from "../../common/ListContainer";
+import PureListView from "../../common/PureListView";
 import F8Colors from "../../common/F8Colors";
 import { HorizontalRule } from "../../common/F8Text";
 import AboutLocation from "./AboutLocation";
-import F8NotificationsView from "./F8NotificationsView";
+import NotificationCell from "./NotificationCell";
+import { RootState } from "../../store";
 
 const PADDING_HORIZONTAL = 18;
 const WINDOW_WIDTH = Dimensions.get("window").width;
-
-// Use require for better Metro compatibility
 const helloWorldLogo = require('../../images/hello-world.png');
 
 const F8InfoView = () => {
+  const notifications = useSelector((state: RootState) => [
+    ...state.notifications.server,
+    ...state.notifications.push
+  ]).sort((a, b) => b.time - a.time);
+
   const imageW = WINDOW_WIDTH - PADDING_HORIZONTAL * 2;
   const imageH = imageW / (375 / 115);
 
+  const renderAbout = () => (
+    <ScrollView 
+      title="About"
+      style={styles.scroll}
+      contentContainerStyle={styles.scrollContent}
+    >
+      <Image
+        source={helloWorldLogo}
+        style={[styles.headerImage, { width: imageW, height: imageH }]}
+      />
+      <AboutLocation
+        style={{ paddingHorizontal: PADDING_HORIZONTAL }}
+        title="Facebook Developer Conference"
+        date="April 18 + 19, 2017"
+        venue="San Jose Convention Center"
+        address={`150 West San Carlos Street\nSan Jose, CA 95113`}
+      />
+      <HorizontalRule style={styles.hr} />
+    </ScrollView>
+  );
+
+  const renderNotifications = () => (
+    <PureListView
+      title="Notifications"
+      data={notifications}
+      renderItem={({ item, index }) => (
+        <NotificationCell
+          notification={item}
+          isFirst={index === 0}
+        />
+      )}
+    />
+  );
+
   return (
-    <View style={styles.container}>
-      <ScrollView 
-        contentContainerStyle={styles.scrollContent}
-        style={{ flex: 1, backgroundColor: '#FFFFFF' }}
-      >
-        <Image
-          source={helloWorldLogo}
-          style={[styles.headerImage, { width: imageW, height: imageH }]}
-        />
-
-        <AboutLocation
-          style={{ paddingHorizontal: PADDING_HORIZONTAL }}
-          title="Facebook Developer Conference"
-          date="April 18 + 19, 2017"
-          venue="San Jose Convention Center"
-          address={`150 West San Carlos Street\nSan Jose, CA 95113`}
-        />
-
-        <HorizontalRule
-          style={styles.hr}
-        />
-        
-        <F8NotificationsView />
-      </ScrollView>
-    </View>
+    <ListContainer
+      title="INFORMATION"
+      headerBackgroundColor={F8Colors.salmon}
+    >
+      {renderAbout()}
+      {renderNotifications()}
+    </ListContainer>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  scroll: {
     flex: 1,
-    backgroundColor: F8Colors.white,
+    backgroundColor: 'white',
   },
   scrollContent: {
     paddingBottom: 80,

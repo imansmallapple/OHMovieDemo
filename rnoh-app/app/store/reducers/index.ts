@@ -7,6 +7,7 @@ import sessions from "./sessions";
 import notifications from "./notifications";
 import filter from "./filter";
 import videos from "./videos";
+import navigation from "./navigation";
 
 export default combineReducers({
   user,
@@ -17,5 +18,6 @@ export default combineReducers({
   notifications,
   filter,
   videos,
+  navigation,
   // We will add more reducers here as we progress
 });
