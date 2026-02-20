@@ -26,6 +26,7 @@ import { logOut } from './store/actions/login';
 import { loadSessions } from './store/actions/sessions';
 import { SessionCell } from './tabs/schedule/SessionCell';
 import SessionDetails from './tabs/schedule/SessionDetails';
+import EmptySchedule from './tabs/schedule/EmptySchedule';
 import F8InfoView from './tabs/info/F8InfoView';
 import F8MapView from './tabs/maps/F8MapView';
 import { Session } from './store/reducers/sessions';
@@ -38,13 +39,21 @@ const MainContent = () => {
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
     const user = useSelector((state: RootState) => state.user);
     const sessions = useSelector((state: RootState) => state.sessions);
+    const schedule = useSelector((state: RootState) => state.schedule);
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(loadSessions());
     }, [dispatch]);
 
-    const filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
+    const isScheduleTab = activeTab === 'schedule' || activeTab === 'my-f8';
+    const day = (activeTab === 'schedule' || activeTab === 'my-f8') ? 1 : 2; // Simple toggle logic for now
+
+    let filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
+    
+    if (activeTab === 'my-f8') {
+        filteredSessions = sessions.filter(s => schedule[s.id]);
+    }
 
     // Simple routing within MainContent
     if (selectedSession) {
@@ -141,7 +150,7 @@ const MainContent = () => {
 
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <Heading2 style={styles.sectionTitle}>
-                    {activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : activeTab.toUpperCase()}
+                    {activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : activeTab === 'my-f8' ? 'MY F8' : activeTab.toUpperCase()}
                 </Heading2>
 
                 {activeTab === 'schedule' ? (
@@ -157,6 +166,36 @@ const MainContent = () => {
                         <View style={styles.emptyState}>
                             <Paragraph>No sessions found for this day.</Paragraph>
                         </View>
+                    )
+                ) : activeTab === 'my-f8' ? (
+                    !user.isLoggedIn ? (
+                        <EmptySchedule 
+                            title="Log in to make a schedule."
+                            text="You’ll be able to save sessions to your schedule to view later."
+                        >
+                            <F8Button 
+                                caption="Log in with Facebook" 
+                                onPress={() => { /* Navigation to login is handled by AppNavigator */ }}
+                            />
+                        </EmptySchedule>
+                    ) : filteredSessions.length > 0 ? (
+                        filteredSessions.map((session) => (
+                            <SessionCell 
+                                key={session.id}
+                                session={session}
+                                onPress={() => setSelectedSession(session)}
+                            />
+                        ))
+                    ) : (
+                        <EmptySchedule 
+                            text={`You haven’t added\nany sessions yet.`}
+                        >
+                            <F8Button 
+                                theme="bordered"
+                                caption="See the schedule" 
+                                onPress={() => setActiveTab('schedule')}
+                            />
+                        </EmptySchedule>
                     )
                 ) : (
                     <View style={styles.emptyState}>

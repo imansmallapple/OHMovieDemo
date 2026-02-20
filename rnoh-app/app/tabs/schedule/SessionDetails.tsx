@@ -29,9 +29,7 @@ interface SessionDetailsProps {
 
 const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
   const dispatch = useDispatch();
-  const isAdded = useSelector((state: any) => 
-    state.sessions.find((s: Session) => s.id === session.id)?.onMySchedule
-  );
+  const isAdded = useSelector((state: any) => !!state.schedule[session.id]);
 
   const toggleSchedule = () => {
     if (isAdded) {
