@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "module description"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "description"
+      "value": "F8 OpenHarmony Entry Module"
     },
     {
       "name": "EntryAbility_label",
-      "value": "RNOH Example"
+      "value": "F8 OpenHarmony"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Facebook F8 2017 ported to OpenHarmony"
     }
   ]
 }
