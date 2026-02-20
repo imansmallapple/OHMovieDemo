@@ -29,6 +29,7 @@ import SessionDetails from './tabs/schedule/SessionDetails';
 import EmptySchedule from './tabs/schedule/EmptySchedule';
 import F8InfoView from './tabs/info/F8InfoView';
 import F8MapView from './tabs/maps/F8MapView';
+import FilterScreen from './screens/FilterScreen';
 import { Session } from './store/reducers/sessions';
 
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
@@ -36,16 +37,23 @@ const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{child
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
+    const [isFilterVisible, setIsFilterVisible] = useState(false);
     const user = useSelector((state: RootState) => state.user);
     const sessions = useSelector((state: RootState) => state.sessions) || [];
     const schedule = useSelector((state: RootState) => state.schedule) || {};
+    const filter = useSelector((state: RootState) => state.filter) || {};
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(loadSessions());
     }, [dispatch]);
 
-    let filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
+    let filteredSessions = sessions.filter(s => {
+        const matchesDay = s.day === (activeTab === 'schedule' ? 1 : 2);
+        const matchesTopic = filter[s.topic] !== false; // Default to true if topic not in filter list
+        return matchesDay && matchesTopic;
+    });
+
     if (activeTab === 'my-f8') {
         filteredSessions = sessions.filter(s => schedule[s.id]);
     }
@@ -79,8 +87,8 @@ const MainContent = () => {
                 title={title}
                 backgroundColor={bgColor}
                 rightItem={activeTab === 'schedule' ? {
-                    title: "Log Out",
-                    onPress: () => dispatch(logOut())
+                    title: "Filter",
+                    onPress: () => setIsFilterVisible(true)
                 } : undefined}
             />
         );
@@ -172,6 +180,10 @@ const MainContent = () => {
             <View style={{ flex: 1 }}>
                 {renderTabContent()}
             </View>
+            <FilterScreen 
+                visible={isFilterVisible} 
+                onClose={() => setIsFilterVisible(false)} 
+            />
         </View>
     );
 };
