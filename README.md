@@ -1,4 +1,4 @@
-# F8 OpenHarmony
+# F8 2017 OpenHarmony
 
 A comprehensive refactor and port of the classic **Facebook F8 2017** application to **OpenHarmony (RNOH)**.
 

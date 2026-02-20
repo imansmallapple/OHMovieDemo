@@ -66,7 +66,7 @@ const LoginScreen = () => {
         <View style={styles.mainHeadingSection}>
           <Animated.View style={fadeIn(500, 5)}>
             <Heading1 style={styles.h1}>
-              F8 OpenHarmony
+              F8 2017
             </Heading1>
           </Animated.View>
           <Animated.Text

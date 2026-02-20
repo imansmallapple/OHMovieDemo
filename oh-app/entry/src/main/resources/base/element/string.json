@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "F8 OpenHarmony Entry Module"
+      "value": "F8 2017 Entry Module"
     },
     {
       "name": "EntryAbility_label",
-      "value": "F8 OpenHarmony"
+      "value": "F8 2017"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "Facebook F8 2017 ported to OpenHarmony"
+      "value": "Classic Facebook F8 2017 app on OpenHarmony"
     }
   ]
 }
