@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.facebook.f8.openharmony",
+    "bundleName": "org.oniroproject.rnohexample",
     "vendor": "example",
     "versionCode": 1000000,
     "versionName": "1.0.0",
