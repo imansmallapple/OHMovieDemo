@@ -19,12 +19,13 @@ import F8Header from "../../common/F8Header";
 import F8Colors from "../../common/F8Colors";
 import { HorizontalRule } from "../../common/F8Text";
 import AboutLocation from "./AboutLocation";
+import F8NotificationsView from "./F8NotificationsView";
 
 const PADDING_HORIZONTAL = 18;
 const WINDOW_WIDTH = Dimensions.get("window").width;
 
-// Use asset:// URIs for RNOH compatibility
-const helloWorldLogo = { uri: 'asset://app/images/hello-world.png' };
+// Use require for better Metro compatibility
+const helloWorldLogo = require('../../images/hello-world.png');
 
 const F8InfoView = () => {
   const imageW = WINDOW_WIDTH - PADDING_HORIZONTAL * 2;
@@ -32,11 +33,10 @@ const F8InfoView = () => {
 
   return (
     <View style={styles.container}>
-      <F8Header
-        title="Information"
-        backgroundColor={F8Colors.salmon}
-      />
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContent}
+        style={{ flex: 1, backgroundColor: '#FFFFFF' }}
+      >
         <Image
           source={helloWorldLogo}
           style={[styles.headerImage, { width: imageW, height: imageH }]}
@@ -47,15 +47,14 @@ const F8InfoView = () => {
           title="Facebook Developer Conference"
           date="April 18 + 19, 2017"
           venue="San Jose Convention Center"
-          address={"150 West San Carlos Street
-San Jose, CA 95113"}
+          address={`150 West San Carlos Street\nSan Jose, CA 95113`}
         />
 
         <HorizontalRule
           style={styles.hr}
         />
         
-        {/* Placeholder for other sections like WiFi, FAQ etc. */}
+        <F8NotificationsView />
       </ScrollView>
     </View>
   );

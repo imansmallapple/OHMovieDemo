@@ -28,8 +28,7 @@ const AboutLocation = ({ title, date, venue, address, style }: Props) => {
       {date && <Paragraph>{date}</Paragraph>}
       {venue && <Paragraph>{venue}</Paragraph>}
       {address && (
-        <DirectionsLink address={address.replace("
-", " ")}>
+        <DirectionsLink address={address.replace("\n", " ")}>
           <Paragraph style={styles.address}>
             {address}
           </Paragraph>

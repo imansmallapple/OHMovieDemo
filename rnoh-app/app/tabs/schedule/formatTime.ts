@@ -7,13 +7,24 @@
  * Facebook.
  */
 
-import moment from "moment-timezone";
-
-// Mocking timezone for now, original used env.js
-const timezone = "UTC"; 
-
+// Basic replacement for moment-timezone/Intl to ensure compatibility with all RNOH environments
 export function formatTime(unix: number, hideAMPM: boolean = false): string {
-  return moment.tz(unix, timezone).format(hideAMPM ? "h:mm" : "h:mma");
+  const date = new Date(unix);
+  
+  // Note: Original code used UTC. We'll stick to that using getUTC* methods.
+  let hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
+  const ampm = hours >= 12 ? 'pm' : 'am';
+  
+  hours = hours % 12;
+  hours = hours ? hours : 12; // the hour '0' should be '12'
+  const minutesStr = minutes < 10 ? '0' + minutes : minutes;
+
+  if (hideAMPM) {
+    return `${hours}:${minutesStr}`;
+  }
+  
+  return `${hours}:${minutesStr}${ampm}`;
 }
 
 export function formatDuration(start: number, end: number): string {

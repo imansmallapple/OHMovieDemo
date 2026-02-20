@@ -10,7 +10,7 @@
 export type Map = {
   id: string;
   name: string;
-  url: string;
+  url: string; // Changed back to string
   width: number;
   height: number;
 };
