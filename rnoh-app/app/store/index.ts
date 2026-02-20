@@ -1,13 +1,13 @@
 import { createStore, applyMiddleware, Store } from 'redux';
 import thunk from 'redux-thunk';
 import { persistStore, persistReducer } from 'redux-persist';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import memoryStorage from './memoryStorage';
 import rootReducer from './reducers';
 
 const persistConfig = {
   key: 'root',
-  storage: AsyncStorage,
-  whitelist: ['user', 'schedule', 'filter', 'notifications'] // Persist these reducers
+  storage: memoryStorage,
+  whitelist: ['user', 'schedule', 'filter', 'notifications', 'navigation', 'friendsSchedules']
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
