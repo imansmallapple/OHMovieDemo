@@ -18,6 +18,8 @@ import {
   StyleSheet,
   ImageStyle,
   ViewStyle,
+  Linking,
+  Alert,
 } from "react-native";
 import { useDispatch } from "react-redux";
 import { skipLogin, logIn } from "../store/actions/login";
@@ -26,14 +28,37 @@ import F8Fonts from "../common/F8Fonts";
 import { Text, Heading1 } from "../common/F8Text";
 import F8Button from "../common/F8Button";
 
-const WINDOW_WIDTH = Dimensions.get("window").width;
-const WINDOW_HEIGHT = Dimensions.get("window").height;
-const VERTICAL_BREAKPOINT = WINDOW_HEIGHT <= 600;
-const HEADER_HEIGHT = VERTICAL_BREAKPOINT ? 220 : 285;
+const FB_APP_ID = 'YOUR_FB_APP_ID'; // 用户需替换为真实的 App ID
+const REDIRECT_URI = 'f8://login-success';
 
 const LoginScreen = () => {
   const dispatch = useDispatch();
   const anim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    // Listen for the redirect back to the app
+    const subscription = Linking.addEventListener('url', (event) => {
+      if (event.url.startsWith(REDIRECT_URI)) {
+        // Parse token from URL (e.g., f8://login-success?access_token=...)
+        console.log('Login Success Redirect:', event.url);
+        dispatch(logIn("fb-real-user", "Facebook User"));
+      }
+    });
+
+    return () => subscription.remove();
+  }, [dispatch]);
+
+  const handleFBLogin = () => {
+    const authUrl = `https://www.facebook.com/v12.0/dialog/oauth?client_id=${FB_APP_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token`;
+    
+    Linking.canOpenURL(authUrl).then(supported => {
+      if (supported) {
+        Linking.openURL(authUrl);
+      } else {
+        Alert.alert("Error", "Cannot open Facebook login page");
+      }
+    });
+  };
 
   useEffect(() => {
     Animated.timing(anim, {
@@ -91,7 +116,7 @@ const LoginScreen = () => {
           <F8Button 
             theme="fb"
             caption="Log in with Facebook"
-            onPress={() => dispatch(logIn("fb-123", "F8 Visitor"))}
+            onPress={handleFBLogin}
           />
 
           <TouchableOpacity
