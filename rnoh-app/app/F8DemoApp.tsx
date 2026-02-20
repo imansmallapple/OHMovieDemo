@@ -40,6 +40,7 @@ const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{child
 
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
+    const [selectedDay, setSelectedDay] = useState(1);
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
     const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
     const [isFilterVisible, setIsFilterVisible] = useState(false);
@@ -55,7 +56,7 @@ const MainContent = () => {
     }, [dispatch]);
 
     let filteredSessions = sessions.filter(s => {
-        const matchesDay = s.day === (activeTab === 'schedule' ? 1 : 2);
+        const matchesDay = s.day === (activeTab === 'schedule' ? selectedDay : 2);
         const matchesTopic = filter[s.topic] !== false; // Default to true if topic not in filter list
         return matchesDay && matchesTopic;
     });
@@ -128,8 +129,27 @@ const MainContent = () => {
 
         return (
             <ScrollView contentContainerStyle={styles.scrollContent}>
+                {activeTab === 'schedule' && (
+                    <View style={styles.dayPicker}>
+                        {[
+                            { id: 1, label: 'Day 1' },
+                            { id: 2, label: 'Day 2' }
+                        ].map((day) => (
+                            <TouchableOpacity 
+                                key={day.id} 
+                                onPress={() => setSelectedDay(day.id)}
+                                style={[styles.dayItem, selectedDay === day.id && styles.activeDayItem]}
+                            >
+                                <Text style={[styles.dayText, selectedDay === day.id && styles.activeDayText]}>
+                                    {day.label.toUpperCase()}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                )}
+
                 <Heading2 style={styles.sectionTitle}>
-                    {activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : 'MY F8'}
+                    {activeTab === 'schedule' ? (selectedDay === 1 ? 'FRIDAY, FEBRUARY 20' : 'SATURDAY, FEBRUARY 21') : 'MY F8'}
                 </Heading2>
 
                 {activeTab === 'schedule' ? (
@@ -272,6 +292,36 @@ const styles = StyleSheet.create({
     emptyState: {
         padding: 40,
         alignItems: 'center',
+    },
+    dayPicker: {
+        flexDirection: 'row',
+        backgroundColor: '#F4F4F4',
+        marginHorizontal: 20,
+        marginVertical: 15,
+        borderRadius: 8,
+        padding: 4,
+    },
+    dayItem: {
+        flex: 1,
+        paddingVertical: 10,
+        alignItems: 'center',
+        borderRadius: 6,
+    },
+    activeDayItem: {
+        backgroundColor: 'white',
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    dayText: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        color: F8Colors.lightText,
+    },
+    activeDayText: {
+        color: F8Colors.blue,
     },
 });
 
