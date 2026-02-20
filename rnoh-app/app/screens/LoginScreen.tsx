@@ -16,91 +16,103 @@ import {
   View,
   TouchableOpacity,
   StyleSheet,
-  ImageStyle,
-  ViewStyle,
+  TextInput,
+  ActivityIndicator,
+  Alert,
 } from "react-native";
 import { useDispatch } from "react-redux";
 import { skipLogin, logIn } from "../store/actions/login";
 import F8Colors from "../common/F8Colors";
-import F8Fonts from "../common/F8Fonts";
 import { Text, Heading1 } from "../common/F8Text";
 import F8Button from "../common/F8Button";
 
-const WINDOW_WIDTH = Dimensions.get("window").width;
 const WINDOW_HEIGHT = Dimensions.get("window").height;
-const VERTICAL_BREAKPOINT = WINDOW_HEIGHT <= 600;
-const HEADER_HEIGHT = VERTICAL_BREAKPOINT ? 220 : 285;
+const HEADER_HEIGHT = WINDOW_HEIGHT <= 600 ? 180 : 240;
 
 const LoginScreen = () => {
   const dispatch = useDispatch();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const anim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Animated.timing(anim, {
-      toValue: 3000,
-      duration: 3000,
+      toValue: 1,
+      duration: 1000,
       useNativeDriver: true,
     }).start();
   }, [anim]);
 
-  const fadeIn = (delay: number, from = 0) => {
-    return {
-      opacity: anim.interpolate({
-        inputRange: [delay, Math.min(delay + 500, 3000)],
-        outputRange: [0, 1],
-        extrapolate: "clamp",
-      }),
-      transform: [
-        {
-          translateY: anim.interpolate({
-            inputRange: [delay, Math.min(delay + 500, 3000)],
-            outputRange: [from, 0],
-            extrapolate: "clamp",
-          }),
-        },
-      ],
-    };
+  const handleLogin = async () => {
+    if (!username || !password) {
+      Alert.alert("Error", "Please enter both username and password.");
+      return;
+    }
+
+    setIsLoading(true);
+    
+    // Simulate a real network delay
+    setTimeout(() => {
+      setIsLoading(false);
+      // In a real app, you would validate credentials against a server here
+      dispatch(logIn("user-123", username));
+    }, 1500);
   };
+
+  const fadeIn = (delay: number) => ({
+    opacity: anim.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+    }),
+    transform: [{
+      translateY: anim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [20, 0],
+      })
+    }]
+  });
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
-        {/* Placeholder for patterns if assets are missing */}
-        <View style={[styles.headerPattern, { backgroundColor: F8Colors.iceberg, opacity: 0.2 }]} />
-        <View style={styles.mainHeadingSection}>
-          <Animated.View style={fadeIn(500, 5)}>
-            <Heading1 style={styles.h1}>
-              F8 OpenHarmony
-            </Heading1>
-          </Animated.View>
-          <Animated.Text
-            style={[styles.whenWhereText, fadeIn(1200, 10)] as any}
-          >
-            FEBRUARY 20 / SHENZHEN, CHINA
-          </Animated.Text>
-        </View>
+        <Heading1 style={styles.h1}>F8 OpenHarmony</Heading1>
+        <Text style={styles.subtitle}>Welcome back!</Text>
       </View>
 
-      <View style={styles.content}>
-        <Animated.View style={[styles.loginSection, fadeIn(1900, 20)]}>
-          <Text style={styles.loginComment}>
-            Experience the original F8 2017 UI on HarmonyOS.
-          </Text>
-          
+      <View style={styles.form}>
+        <TextInput
+          style={styles.input}
+          placeholder="Username"
+          value={username}
+          onChangeText={setUsername}
+          autoCapitalize="none"
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
+
+        {isLoading ? (
+          <ActivityIndicator size="large" color={F8Colors.blue} style={{ marginVertical: 20 }} />
+        ) : (
           <F8Button 
             theme="fb"
-            caption="Log in with Facebook"
-            onPress={() => dispatch(logIn("fb-123", "F8 Visitor"))}
+            caption="Log In"
+            onPress={handleLogin}
           />
+        )}
 
-          <TouchableOpacity
-            onPress={() => dispatch(skipLogin())}
-            style={styles.skipButton}
-          >
-            <Text style={styles.skipText}>SKIP FOR NOW</Text>
-          </TouchableOpacity>
-        </Animated.View>
+        <TouchableOpacity
+          onPress={() => dispatch(skipLogin())}
+          style={styles.skipButton}
+        >
+          <Text style={styles.skipText}>SKIP FOR NOW</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -109,58 +121,42 @@ const LoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: F8Colors.bianca,
+    backgroundColor: 'white',
   },
   header: {
     height: HEADER_HEIGHT,
     alignItems: "center",
     justifyContent: "center",
-  },
-  headerPattern: {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    right: 0,
-    bottom: 0,
-  },
-  mainHeadingSection: {
-    paddingTop: 40,
-  },
-  content: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: 20,
+    backgroundColor: F8Colors.blue,
   },
   h1: {
-    textAlign: "center",
+    color: 'white',
   },
-  whenWhereText: {
-    marginTop: 12,
-    textAlign: "center",
-    color: F8Colors.tangaroa,
-    fontSize: 14,
-    fontWeight: 'bold',
+  subtitle: {
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 10,
   },
-  loginSection: {
-    alignItems: "center",
-    paddingHorizontal: 20,
+  form: {
+    flex: 1,
+    padding: 30,
+    marginTop: -20,
+    backgroundColor: 'white',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
   },
-  loginComment: {
-    textAlign: "center",
-    fontSize: 15,
-    color: F8Colors.pink,
-    fontWeight: "600",
-    marginBottom: 23,
+  input: {
+    height: 50,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EEEEEE',
+    marginBottom: 20,
+    fontSize: 16,
   },
   skipButton: {
-    marginTop: 20,
-    height: 44,
-    alignSelf: "stretch",
+    marginTop: 30,
     alignItems: "center",
-    justifyContent: "center",
   },
   skipText: {
-    color: F8Colors.colorWithAlpha("tangaroa", 0.5),
+    color: F8Colors.lightText,
     fontWeight: 'bold',
   },
 });
