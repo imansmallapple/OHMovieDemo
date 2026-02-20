@@ -16,7 +16,8 @@ import {
     TouchableOpacity,
 } from 'react-native';
 import { Provider, useSelector, useDispatch } from 'react-redux';
-import { store, RootState, AppDispatch } from './store/index';
+import { PersistGate } from 'redux-persist/integration/react';
+import { store, persistor, RootState, AppDispatch } from './store/index';
 import F8Header from './common/F8Header';
 import F8Colors from './common/F8Colors';
 import { Text, Heading2, Paragraph } from './common/F8Text';
@@ -247,9 +248,11 @@ const AppNavigator = () => {
 
 const F8DemoApp = () => (
     <Provider store={store}>
-        <SafeAreaProvider>
-            <AppNavigator />
-        </SafeAreaProvider>
+        <PersistGate loading={null} persistor={persistor}>
+            <SafeAreaProvider>
+                <AppNavigator />
+            </SafeAreaProvider>
+        </PersistGate>
     </Provider>
 );
 
