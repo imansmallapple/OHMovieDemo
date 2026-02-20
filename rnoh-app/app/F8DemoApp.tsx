@@ -30,6 +30,7 @@ import EmptySchedule from './tabs/schedule/EmptySchedule';
 import F8InfoView from './tabs/info/F8InfoView';
 import F8MapView from './tabs/maps/F8MapView';
 import FilterScreen from './screens/FilterScreen';
+import SettingsScreen from './screens/SettingsScreen';
 import { Session } from './store/reducers/sessions';
 
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
@@ -38,6 +39,7 @@ const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
     const [isFilterVisible, setIsFilterVisible] = useState(false);
+    const [isSettingsVisible, setIsSettingsVisible] = useState(false);
     const user = useSelector((state: RootState) => state.user);
     const sessions = useSelector((state: RootState) => state.sessions) || [];
     const schedule = useSelector((state: RootState) => state.schedule) || {};
@@ -89,6 +91,9 @@ const MainContent = () => {
                 rightItem={activeTab === 'schedule' ? {
                     title: "Filter",
                     onPress: () => setIsFilterVisible(true)
+                } : activeTab === 'my-f8' ? {
+                    title: "Settings",
+                    onPress: () => setIsSettingsVisible(true)
                 } : undefined}
             />
         );
@@ -183,6 +188,10 @@ const MainContent = () => {
             <FilterScreen 
                 visible={isFilterVisible} 
                 onClose={() => setIsFilterVisible(false)} 
+            />
+            <SettingsScreen
+                visible={isSettingsVisible}
+                onClose={() => setIsSettingsVisible(false)}
             />
         </View>
     );
