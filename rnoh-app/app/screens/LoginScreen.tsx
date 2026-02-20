@@ -7,29 +7,20 @@
  * Facebook.
  */
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   Animated,
   Dimensions,
-  Image,
   StatusBar,
   View,
   TouchableOpacity,
   StyleSheet,
-  ImageStyle,
-  ViewStyle,
-  Linking,
-  Alert,
 } from "react-native";
 import { useDispatch } from "react-redux";
 import { skipLogin, logIn } from "../store/actions/login";
 import F8Colors from "../common/F8Colors";
-import F8Fonts from "../common/F8Fonts";
 import { Text, Heading1 } from "../common/F8Text";
 import F8Button from "../common/F8Button";
-
-const FB_APP_ID = '2111936152595279'; 
-const REDIRECT_URI = 'f8://login-success';
 
 const WINDOW_WIDTH = Dimensions.get("window").width;
 const WINDOW_HEIGHT = Dimensions.get("window").height;
@@ -39,27 +30,6 @@ const HEADER_HEIGHT = VERTICAL_BREAKPOINT ? 220 : 285;
 const LoginScreen = () => {
   const dispatch = useDispatch();
   const anim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    // Listen for the redirect back to the app
-    const subscription = Linking.addEventListener('url', (event) => {
-      if (event.url.startsWith(REDIRECT_URI)) {
-        // Parse token from URL (e.g., f8://login-success?access_token=...)
-        console.log('Login Success Redirect:', event.url);
-        dispatch(logIn("fb-real-user", "Facebook User"));
-      }
-    });
-
-    return () => subscription.remove();
-  }, [dispatch]);
-
-  const handleFBLogin = () => {
-    const authUrl = `https://www.facebook.com/v12.0/dialog/oauth?client_id=${FB_APP_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token`;
-    
-    Linking.openURL(authUrl).catch(err => {
-      Alert.alert("Error", "Failed to open browser: " + err.message);
-    });
-  };
 
   useEffect(() => {
     Animated.timing(anim, {
@@ -92,7 +62,6 @@ const LoginScreen = () => {
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
-        {/* Placeholder for patterns if assets are missing */}
         <View style={[styles.headerPattern, { backgroundColor: F8Colors.iceberg, opacity: 0.2 }]} />
         <View style={styles.mainHeadingSection}>
           <Animated.View style={fadeIn(500, 5)}>
@@ -117,7 +86,7 @@ const LoginScreen = () => {
           <F8Button 
             theme="fb"
             caption="Log in with Facebook"
-            onPress={handleFBLogin}
+            onPress={() => dispatch(logIn("fb-123", "F8 Visitor"))}
           />
 
           <TouchableOpacity
