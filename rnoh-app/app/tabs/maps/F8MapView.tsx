@@ -14,6 +14,7 @@ import {
   Dimensions,
   StyleSheet,
   TouchableOpacity,
+  Linking,
 } from "react-native";
 import { useSelector } from "react-redux";
 import F8Colors from "../../common/F8Colors";
@@ -25,6 +26,12 @@ const WINDOW_WIDTH = Dimensions.get("window").width;
 const F8MapView = () => {
   const maps = useSelector((state: RootState) => state.maps) || [];
   const [activeIdx, setActiveIdx] = useState(0);
+
+  const openRealMap = () => {
+    const address = "San Jose Convention Center";
+    const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    Linking.openURL(url);
+  };
 
   if (maps.length === 0) {
     return (
@@ -45,6 +52,10 @@ const F8MapView = () => {
           key={activeMap.id}
         />
       </View>
+
+      <TouchableOpacity style={styles.floatingBtn} onPress={openRealMap}>
+        <Text style={styles.floatingBtnText}>GPS LOCATION</Text>
+      </TouchableOpacity>
       
       {/* Floor Switcher - Back to Original Position (Bottom Overlay) */}
       <View style={styles.nav}>
@@ -99,6 +110,25 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
+  },
+  floatingBtn: {
+    position: 'absolute',
+    top: 20,
+    right: 20,
+    backgroundColor: F8Colors.facebookBlue,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    borderRadius: 20,
+    elevation: 6,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+  },
+  floatingBtnText: {
+    color: 'white',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
   navBtn: {
     flex: 1,

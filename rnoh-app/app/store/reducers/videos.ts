@@ -23,23 +23,24 @@ export type Video = {
 const INITIAL_STATE: Video[] = [
   {
     id: 'v1',
-    source: 'https://s3-us-west-2.amazonaws.com/f8-dev/test_video_2.mp4',
-    title: 'F8 2017 Keynote - Day 1',
-    description: 'Mark Zuckerberg and other Facebook leaders share the vision for building community and bringing the world closer together.',
-    image: 'asset://assets/app/images/openharmony-logo.png', // Using placeholder
+    // Using a reliable sample video URL
+    source: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    title: 'F8 2017 Keynote Highlights',
+    description: 'Mark Zuckerberg discusses the future of community building and augmented reality at F8 2017.',
+    image: 'https://www.facebook.com/images/fb_icon_325x325.png', 
     year: 2017,
-    length: '1:45:30',
-    tags: ['Keynote', 'Facebook'],
+    length: '0:10',
+    tags: ['Keynote', 'AR'],
     featured: true,
   },
   {
     id: 'v2',
-    source: 'https://s3-us-west-2.amazonaws.com/f8-dev/test_video_2.mp4',
-    title: 'React Native for OpenHarmony',
-    description: 'Learn how to port existing React Native apps to the OpenHarmony ecosystem with high performance.',
-    image: 'asset://assets/app/images/reactnative-logo.png', // Using placeholder
+    source: 'https://www.w3schools.com/html/movie.mp4',
+    title: 'React Native for OpenHarmony Deep Dive',
+    description: 'A deep dive into how we ported the complex F8 application to the OpenHarmony ecosystem.',
+    image: 'https://reactnative.dev/img/header_logo.svg',
     year: 2024,
-    length: '45:12',
+    length: '0:12',
     tags: ['Engineering', 'RNOH'],
   }
 ];
