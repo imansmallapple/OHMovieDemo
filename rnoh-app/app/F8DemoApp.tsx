@@ -31,13 +31,17 @@ import F8InfoView from './tabs/info/F8InfoView';
 import F8MapView from './tabs/maps/F8MapView';
 import FilterScreen from './screens/FilterScreen';
 import SettingsScreen from './screens/SettingsScreen';
+import VideosScreen from './tabs/videos/VideosScreen';
+import VideoPlayerScreen from './tabs/videos/VideoPlayerScreen';
 import { Session } from './store/reducers/sessions';
+import { Video } from './store/reducers/videos';
 
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
 
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
+    const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
     const [isFilterVisible, setIsFilterVisible] = useState(false);
     const [isSettingsVisible, setIsSettingsVisible] = useState(false);
     const user = useSelector((state: RootState) => state.user);
@@ -69,6 +73,15 @@ const MainContent = () => {
         );
     }
 
+    if (selectedVideo) {
+        return (
+            <VideoPlayerScreen 
+                video={selectedVideo} 
+                onBack={() => setSelectedVideo(null)} 
+            />
+        );
+    }
+
     const renderHeader = () => {
         let title = "F8 OPENHARMONY";
         let bgColor = F8Colors.blue;
@@ -82,6 +95,9 @@ const MainContent = () => {
         } else if (activeTab === 'my-f8') {
             title = "MY F8";
             bgColor = F8Colors.pink;
+        } else if (activeTab === 'videos') {
+            title = "VIDEOS";
+            bgColor = F8Colors.tangaroa;
         }
 
         return (
@@ -105,6 +121,9 @@ const MainContent = () => {
         }
         if (activeTab === 'info') {
             return <F8InfoView />;
+        }
+        if (activeTab === 'videos') {
+            return <VideosScreen onSelectVideo={(v) => setSelectedVideo(v)} />;
         }
 
         return (
@@ -168,6 +187,7 @@ const MainContent = () => {
                 {[
                     { id: 'schedule', label: 'Schedule' },
                     { id: 'my-f8', label: 'My F8' },
+                    { id: 'videos', label: 'Videos' },
                     { id: 'map', label: 'Maps' },
                     { id: 'info', label: 'Info' }
                 ].map((tab) => (

@@ -39,9 +39,9 @@ The repository is divided into two primary environments:
 - [x] **Filter**: Implemented topic-based schedule filtering.
 - [x] **Settings**: Added settings screen for account management and app info.
 
-### Phase 5: Advanced Interactions (In Progress)
+### Phase 5: Advanced Interactions (Completed)
 - [x] **Rating**: Implemented session rating modal with star rating component.
-- [ ] **Videos**: (Pending)
+- [x] **Videos**: Integrated video library with thumbnail previews and detail player view.
 
 ### Compatibility & Mocks (Development Mode)
 To ensure rapid UI development and bypass complex native dependency configurations on OpenHarmony, the following modules are currently mocked:

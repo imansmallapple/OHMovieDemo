@@ -6,6 +6,7 @@ import schedule from "./schedule";
 import sessions from "./sessions";
 import notifications from "./notifications";
 import filter from "./filter";
+import videos from "./videos";
 
 export default combineReducers({
   user,
@@ -15,5 +16,6 @@ export default combineReducers({
   sessions,
   notifications,
   filter,
+  videos,
   // We will add more reducers here as we progress
 });
