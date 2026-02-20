@@ -25,12 +25,15 @@ import LoginScreen from './screens/LoginScreen';
 import { logOut } from './store/actions/login';
 import { loadSessions } from './store/actions/sessions';
 import { SessionCell } from './tabs/schedule/SessionCell';
+import SessionDetails from './tabs/schedule/SessionDetails';
+import { Session } from './store/reducers/sessions';
 
 // PROPER MOCK for SafeAreaProvider to avoid native module errors
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
 
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
+    const [selectedSession, setSelectedSession] = useState<Session | null>(null);
     const user = useSelector((state: RootState) => state.user);
     const sessions = useSelector((state: RootState) => state.sessions);
     const dispatch = useDispatch<AppDispatch>();
@@ -40,6 +43,16 @@ const MainContent = () => {
     }, [dispatch]);
 
     const filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
+
+    // Simple routing within MainContent
+    if (selectedSession) {
+        return (
+            <SessionDetails 
+                session={selectedSession} 
+                onBack={() => setSelectedSession(null)} 
+            />
+        );
+    }
 
     return (
         <View style={styles.container}>
@@ -83,7 +96,7 @@ const MainContent = () => {
                             <SessionCell 
                                 key={session.id}
                                 session={session}
-                                onPress={() => console.log('Session pressed', session.id)}
+                                onPress={() => setSelectedSession(session)}
                             />
                         ))
                     ) : (
@@ -109,7 +122,7 @@ const MainContent = () => {
 };
 
 const AppNavigator = () => {
-    const user = useSelector((state: RootState) => state.user);
+    const user = useSelector((state: any) => state.user);
     
     if (!user.isLoggedIn && !user.hasSkippedLogin) {
         return <LoginScreen />;

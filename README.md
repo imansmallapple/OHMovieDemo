@@ -26,6 +26,12 @@ The repository is divided into two primary environments:
 - [x] **Layout**: Implemented the classic F8 schedule list layout.
 - [x] **Animations**: Ported the animated `LoginScreen` entry sequence.
 
+### Phase 3: Function Pages (In Progress)
+- [x] **Login/Welcome**: Implemented the animated entry sequence and Redux login flow.
+- [x] **Schedule List**: Data-driven list view with Day 1/Day 2 filtering.
+- [x] **Session Details**: Full detail view with speaker info and "Add to Schedule" functionality.
+- [ ] **Maps & Info**: (Pending)
+
 ### Compatibility & Mocks (Development Mode)
 To ensure rapid UI development and bypass complex native dependency configurations on OpenHarmony, the following modules are currently mocked:
 - `react-native-safe-area-context` (Mocked with JS-based provider)

@@ -1323,7 +1323,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[3], "./app.json").name, function () {
     return _F8DemoApp.default;
   });
-},0,[1,2,518,579],"index.js");
+},0,[1,2,518,580],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {
@@ -127026,7 +127026,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./common/F8Colors"));
   var _F8Button = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./common/F8Button"));
   var _LoginScreen = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./screens/LoginScreen"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[8], "react/jsx-runtime");
+  var _SessionDetails = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./tabs/schedule/SessionDetails"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime");
   var _this = this,
     _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\F8DemoApp.tsx";
   /**
@@ -127037,8 +127038,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    * form for use in connection with the web services and APIs provided by
    * Facebook.
    */
-  // PROPER MOCK for SafeAreaProvider to avoid native module errors
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  // PROPER MOCK for SafeAreaProvider to avoid native module errors
   var SafeAreaProvider = function SafeAreaProvider(_ref) {
     var children = _ref.children;
     return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
@@ -127053,19 +127054,33 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       _useState2 = (0, _slicedToArray2.default)(_useState, 2),
       activeTab = _useState2[0],
       setActiveTab = _useState2[1];
-    var user = (0, _$$_REQUIRE(_dependencyMap[9], "react-redux").useSelector)(function (state) {
+    var _useState3 = (0, _react.useState)(null),
+      _useState4 = (0, _slicedToArray2.default)(_useState3, 2),
+      selectedSession = _useState4[0],
+      setSelectedSession = _useState4[1];
+    var user = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useSelector)(function (state) {
       return state.user;
     });
-    var sessions = (0, _$$_REQUIRE(_dependencyMap[9], "react-redux").useSelector)(function (state) {
+    var sessions = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useSelector)(function (state) {
       return state.sessions;
     });
-    var dispatch = (0, _$$_REQUIRE(_dependencyMap[9], "react-redux").useDispatch)();
+    var dispatch = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useDispatch)();
     (0, _react.useEffect)(function () {
-      dispatch((0, _$$_REQUIRE(_dependencyMap[10], "./store/actions/sessions").loadSessions)());
+      dispatch((0, _$$_REQUIRE(_dependencyMap[11], "./store/actions/sessions").loadSessions)());
     }, [dispatch]);
     var filteredSessions = sessions.filter(function (s) {
       return s.day === (activeTab === 'schedule' ? 1 : 2);
     });
+
+    // Simple routing within MainContent
+    if (selectedSession) {
+      return /*#__PURE__*/(0, _jsxRuntime.jsx)(_SessionDetails.default, {
+        session: selectedSession,
+        onBack: function onBack() {
+          return setSelectedSession(null);
+        }
+      });
+    }
     return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
       style: styles.container,
       children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.StatusBar, {
@@ -127077,7 +127092,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         rightItem: {
           title: "Log Out",
           onPress: function onPress() {
-            return dispatch((0, _$$_REQUIRE(_dependencyMap[11], "./store/actions/login").logOut)());
+            return dispatch((0, _$$_REQUIRE(_dependencyMap[12], "./store/actions/login").logOut)());
           }
         }
       }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
@@ -127100,7 +127115,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               return setActiveTab(tab.id);
             },
             style: [styles.tabItem, activeTab === tab.id && styles.activeTabItem],
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "./common/F8Text").Text, {
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "./common/F8Text").Text, {
               style: [styles.tabText, activeTab === tab.id && styles.activeTabText],
               children: tab.label.toUpperCase()
             })
@@ -127108,24 +127123,24 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         })
       }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.ScrollView, {
         contentContainerStyle: styles.scrollContent,
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "./common/F8Text").Heading2, {
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "./common/F8Text").Heading2, {
           style: styles.sectionTitle,
           children: activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : activeTab.toUpperCase()
         }), activeTab === 'schedule' ? filteredSessions.length > 0 ? filteredSessions.map(function (session) {
-          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "./tabs/schedule/SessionCell").SessionCell, {
+          return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[14], "./tabs/schedule/SessionCell").SessionCell, {
             session: session,
             onPress: function onPress() {
-              return console.log('Session pressed', session.id);
+              return setSelectedSession(session);
             }
           }, session.id);
         }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
           style: styles.emptyState,
-          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "./common/F8Text").Paragraph, {
+          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "./common/F8Text").Paragraph, {
             children: "No sessions found for this day."
           })
         }) : /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
           style: styles.emptyState,
-          children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[12], "./common/F8Text").Paragraph, {
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[13], "./common/F8Text").Paragraph, {
             style: {
               textAlign: 'center'
             },
@@ -127144,7 +127159,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   var AppNavigator = function AppNavigator() {
-    var user = (0, _$$_REQUIRE(_dependencyMap[9], "react-redux").useSelector)(function (state) {
+    var user = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useSelector)(function (state) {
       return state.user;
     });
     if (!user.isLoggedIn && !user.hasSkippedLogin) {
@@ -127153,8 +127168,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return /*#__PURE__*/(0, _jsxRuntime.jsx)(MainContent, {});
   };
   var F8DemoApp = function F8DemoApp() {
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[9], "react-redux").Provider, {
-      store: _$$_REQUIRE(_dependencyMap[14], "./store/index").store,
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-redux").Provider, {
+      store: _$$_REQUIRE(_dependencyMap[15], "./store/index").store,
       children: /*#__PURE__*/(0, _jsxRuntime.jsx)(SafeAreaProvider, {
         children: /*#__PURE__*/(0, _jsxRuntime.jsx)(AppNavigator, {})
       })
@@ -127202,7 +127217,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = F8DemoApp;
-},518,[1,24,41,2,519,520,523,524,88,525,564,563,521,565,571],"app\\F8DemoApp.tsx");
+},518,[1,24,41,2,519,520,523,524,564,88,525,570,563,521,571,572],"app\\F8DemoApp.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -130591,109 +130606,19 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   }
 },563,[],"app\\store\\actions\\login.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.loadSessions = loadSessions;
-  /**
-   * Copyright 2016 Facebook, Inc.
-   *
-   * You are hereby granted a non-exclusive, worldwide, royalty-free license to
-   * use, copy, modify, and distribute this software in source code or binary
-   * form for use in connection with the web services and APIs provided by
-   * Facebook.
-   */
-
-  var MOCK_SESSIONS = [{
-    id: '1',
-    day: 1,
-    allDay: false,
-    title: 'Welcome to F8 OpenHarmony',
-    description: 'The opening keynote for F8 2026 on OpenHarmony.',
-    hasDetails: true,
-    slug: 'keynote',
-    speakers: [{
-      id: 's1',
-      name: 'John Doe',
-      title: 'Director',
-      pic: '',
-      bio: ''
-    }],
-    onMySchedule: false,
-    tags: ['Keynote'],
-    startTime: 1771581600000,
-    // Feb 20, 10:00 AM
-    endTime: 1771585200000,
-    map: null,
-    location: 'Hall A'
-  }, {
-    id: '2',
-    day: 1,
-    allDay: false,
-    title: 'React Native Harmony Architecture',
-    description: 'Deep dive into RNOH internal architecture.',
-    hasDetails: true,
-    slug: 'rnoh-arch',
-    speakers: [{
-      id: 's2',
-      name: 'Jane Smith',
-      title: 'Lead Engineer',
-      pic: '',
-      bio: ''
-    }],
-    onMySchedule: true,
-    tags: ['Architecture'],
-    startTime: 1771587000000,
-    // Feb 20, 11:30 AM
-    endTime: 1771590600000,
-    map: null,
-    location: 'Room 201'
-  }, {
-    id: '3',
-    day: 2,
-    allDay: false,
-    title: 'The Future of Distributed Systems',
-    description: 'Exploring OpenHarmony distributed capabilities.',
-    hasDetails: true,
-    slug: 'distributed',
-    speakers: [{
-      id: 's3',
-      name: 'Dev Guru',
-      title: 'Architect',
-      pic: '',
-      bio: ''
-    }],
-    onMySchedule: false,
-    tags: ['Future'],
-    startTime: 1771668000000,
-    // Feb 21, 10:00 AM
-    endTime: 1771671600000,
-    map: null,
-    location: 'Main Stage'
-  }];
-  function loadSessions() {
-    return function (dispatch) {
-      // In a real app, this would be a fetch call
-      dispatch({
-        type: "LOADED_SESSIONS",
-        list: MOCK_SESSIONS
-      });
-    };
-  }
-},564,[],"app\\store\\actions\\sessions.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.SessionCell = void 0;
+  exports.default = void 0;
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
   var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "../../common/F8Colors"));
-  var _F8Fonts = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "../../common/F8Fonts"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime");
+  var _F8Header = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "../../common/F8Header"));
+  var _F8Button = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "../../common/F8Button"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime");
   var _this = this,
-    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\tabs\\schedule\\SessionCell.tsx";
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\tabs\\schedule\\SessionDetails.tsx";
   /**
    * Copyright 2016 Facebook, Inc.
    *
@@ -130702,119 +130627,150 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    * form for use in connection with the web services and APIs provided by
    * Facebook.
    */
-  var CELL_PADDING_TOP = 8;
-  var CELL_PADDING_RIGHT = 20;
-  var CELL_PADDING_BOTTOM = 12;
-  var CELL_LEFT = 95;
-  var SessionCell = exports.SessionCell = function SessionCell(_ref) {
+  var SessionDetails = function SessionDetails(_ref) {
     var session = _ref.session,
-      onPress = _ref.onPress,
-      style = _ref.style;
-    var isFavorite = (0, _$$_REQUIRE(_dependencyMap[6], "react-redux").useSelector)(function (state) {
-      return !!state.user.id && !!session.onMySchedule;
+      onBack = _ref.onBack;
+    var dispatch = (0, _$$_REQUIRE(_dependencyMap[7], "react-redux").useDispatch)();
+    var isAdded = (0, _$$_REQUIRE(_dependencyMap[7], "react-redux").useSelector)(function (state) {
+      var _state$sessions$find;
+      return (_state$sessions$find = state.sessions.find(function (s) {
+        return s.id === session.id;
+      })) == null ? void 0 : _state$sessions$find.onMySchedule;
     });
-    var getFormattedTime = function getFormattedTime() {
-      return (0, _$$_REQUIRE(_dependencyMap[7], "./formatTime").formatDuration)(session.startTime, session.endTime);
+    var toggleSchedule = function toggleSchedule() {
+      if (isAdded) {
+        dispatch({
+          type: "SESSION_REMOVED",
+          id: session.id
+        });
+      } else {
+        dispatch({
+          type: "SESSION_ADDED",
+          id: session.id
+        });
+      }
     };
+    var locationColor = _F8Colors.default.colorForLocation(session.location);
     return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-      style: [styles.cell, style],
-      children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-        style: styles.timelineContainer,
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
-          style: styles.timeText,
-          children: (0, _$$_REQUIRE(_dependencyMap[7], "./formatTime").formatTime)(session.startTime, true)
-        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-          style: [styles.topicDot, {
-            backgroundColor: _F8Colors.default.colorForLocation(session.location)
-          }]
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_F8Header.default, {
+        title: "SESSION DETAILS",
+        navItem: {
+          back: true,
+          onPress: onBack
+        }
+      }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.ScrollView, {
+        contentContainerStyle: styles.contentContainer,
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+          style: [styles.location, {
+            color: locationColor
+          }],
+          children: [(session.location || '').toUpperCase(), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+            style: styles.time,
+            children: [session.location && " - ", (0, _$$_REQUIRE(_dependencyMap[9], "./formatTime").formatDuration)(session.startTime, session.endTime).toUpperCase()]
+          })]
+        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Heading2, {
+          style: styles.title,
+          children: session.title
+        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Paragraph, {
+          style: styles.description,
+          children: session.description
+        }), session.speakers && session.speakers.length > 0 && /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+          style: styles.section,
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Heading4, {
+            style: styles.sectionTitle,
+            children: "HOSTED BY"
+          }), session.speakers.map(function (speaker) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+              style: styles.speakerRow,
+              children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+                style: styles.speakerInfo,
+                children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+                  style: styles.speakerName,
+                  children: speaker.name
+                }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+                  style: styles.speakerTitle,
+                  children: speaker.title
+                })]
+              })
+            }, speaker.id);
+          })]
         })]
-      }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.TouchableOpacity, {
-        activeOpacity: 0.75,
-        onPress: onPress,
-        disabled: !onPress,
-        style: styles.contentContainer,
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-          style: styles.titleSection,
-          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
-            numberOfLines: 3,
-            style: styles.titleText,
-            children: session.title
-          })
-        }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
-          numberOfLines: 1,
-          style: styles.durationText,
-          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
-            style: {
-              color: _F8Colors.default.colorForLocation(session.location),
-              fontWeight: 'bold'
-            },
-            children: (session.location || 'Hall').toUpperCase()
-          }), " - ", getFormattedTime()]
-        })]
-      }), isFavorite && /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-        style: styles.favoriteBadge,
-        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-          style: styles.badgeInner
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.actions,
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_F8Button.default, {
+          theme: isAdded ? "bordered-pink" : "pink",
+          caption: isAdded ? "Remove from Schedule" : "Add to Schedule",
+          onPress: toggleSchedule
         })
       })]
     });
   };
   var styles = _reactNative.StyleSheet.create({
-    cell: {
-      flexDirection: "row",
-      paddingTop: CELL_PADDING_TOP,
-      paddingBottom: CELL_PADDING_BOTTOM,
-      paddingRight: CELL_PADDING_RIGHT,
-      minHeight: 80
-    },
-    timelineContainer: {
-      width: CELL_LEFT,
-      alignItems: "center",
-      paddingTop: 4
-    },
-    timeText: {
-      fontSize: 14,
-      color: _F8Colors.default.lightText,
-      marginBottom: 4
-    },
-    topicDot: {
-      width: 10,
-      height: 10,
-      borderRadius: 5
+    container: {
+      flex: 1,
+      backgroundColor: "white"
     },
     contentContainer: {
-      flex: 1,
-      paddingLeft: 10
+      padding: 20,
+      paddingBottom: 100
     },
-    titleSection: {
-      flexDirection: "row",
-      alignItems: "center",
-      marginBottom: 4
+    location: {
+      fontSize: 13,
+      fontWeight: 'bold',
+      marginBottom: 10
     },
-    titleText: {
-      fontSize: _F8Fonts.default.normalize(17),
-      lineHeight: 22,
-      color: _F8Colors.default.tangaroa,
-      fontWeight: '600'
+    time: {
+      color: _F8Colors.default.tangaroa
     },
-    durationText: {
-      fontSize: 14,
-      color: _F8Colors.default.colorWithAlpha("tangaroa", 0.6)
+    title: {
+      marginBottom: 20,
+      color: _F8Colors.default.blue
     },
-    favoriteBadge: {
-      position: "absolute",
-      right: 0,
-      top: CELL_PADDING_TOP,
-      backgroundColor: _F8Colors.default.yellow,
-      width: 12,
-      height: 12,
-      borderRadius: 6
+    description: {
+      lineHeight: 24,
+      color: _F8Colors.default.tangaroa
     },
-    badgeInner: {
+    section: {
+      marginTop: 30,
+      borderTopWidth: 1,
+      borderTopColor: _F8Colors.default.colorWithAlpha('black', 0.1),
+      paddingTop: 20
+    },
+    sectionTitle: {
+      marginBottom: 15,
+      color: _F8Colors.default.lightText
+    },
+    speakerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 15
+    },
+    speakerInfo: {
       flex: 1
+    },
+    speakerName: {
+      fontSize: 16,
+      fontWeight: 'bold',
+      color: _F8Colors.default.tangaroa
+    },
+    speakerTitle: {
+      fontSize: 14,
+      color: _F8Colors.default.lightText
+    },
+    actions: {
+      position: "absolute",
+      left: 0,
+      right: 0,
+      bottom: 0,
+      padding: 20,
+      backgroundColor: 'rgba(255,255,255,0.9)',
+      borderTopWidth: 1,
+      borderTopColor: _F8Colors.default.colorWithAlpha('black', 0.05)
     }
   });
-},565,[1,41,2,520,522,88,525,566,521],"app\\tabs\\schedule\\SessionCell.tsx");
+  var _default = exports.default = SessionDetails;
+},564,[1,41,2,520,519,523,88,525,521,565],"app\\tabs\\schedule\\SessionDetails.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -130841,11 +130797,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function formatDuration(start, end) {
     return `${formatTime(start, true)} - ${formatTime(end)}`;
   }
-},566,[1,567],"app\\tabs\\schedule\\formatTime.ts");
+},565,[1,566],"app\\tabs\\schedule\\formatTime.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var moment = module.exports = _$$_REQUIRE(_dependencyMap[0], "./moment-timezone");
   moment.tz.load(_$$_REQUIRE(_dependencyMap[1], "./data/packed/latest.json"));
-},567,[568,570],"node_modules\\moment-timezone\\index.js");
+},566,[567,569],"node_modules\\moment-timezone\\index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   //! moment-timezone.js
   //! version : 0.6.0
@@ -131494,7 +131450,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
 
     return moment;
   });
-},568,[569],"node_modules\\moment-timezone\\moment-timezone.js");
+},567,[568],"node_modules\\moment-timezone\\moment-timezone.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   //! moment.js
   //! version : 2.30.1
@@ -136033,7 +135989,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     };
     return hooks;
   });
-},569,[],"node_modules\\moment\\moment.js");
+},568,[],"node_modules\\moment\\moment.js");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
 	"version": "2025b",
@@ -136888,7 +136844,232 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
 		"ZW|Africa/Maputo Africa/Harare"
 	]
 };
-},570,[],"node_modules\\moment-timezone\\data\\packed\\latest.json");
+},569,[],"node_modules\\moment-timezone\\data\\packed\\latest.json");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.loadSessions = loadSessions;
+  /**
+   * Copyright 2016 Facebook, Inc.
+   *
+   * You are hereby granted a non-exclusive, worldwide, royalty-free license to
+   * use, copy, modify, and distribute this software in source code or binary
+   * form for use in connection with the web services and APIs provided by
+   * Facebook.
+   */
+
+  var MOCK_SESSIONS = [{
+    id: '1',
+    day: 1,
+    allDay: false,
+    title: 'Welcome to F8 OpenHarmony',
+    description: 'The opening keynote for F8 2026 on OpenHarmony.',
+    hasDetails: true,
+    slug: 'keynote',
+    speakers: [{
+      id: 's1',
+      name: 'John Doe',
+      title: 'Director',
+      pic: '',
+      bio: ''
+    }],
+    onMySchedule: false,
+    tags: ['Keynote'],
+    startTime: 1771581600000,
+    // Feb 20, 10:00 AM
+    endTime: 1771585200000,
+    map: null,
+    location: 'Hall A'
+  }, {
+    id: '2',
+    day: 1,
+    allDay: false,
+    title: 'React Native Harmony Architecture',
+    description: 'Deep dive into RNOH internal architecture.',
+    hasDetails: true,
+    slug: 'rnoh-arch',
+    speakers: [{
+      id: 's2',
+      name: 'Jane Smith',
+      title: 'Lead Engineer',
+      pic: '',
+      bio: ''
+    }],
+    onMySchedule: true,
+    tags: ['Architecture'],
+    startTime: 1771587000000,
+    // Feb 20, 11:30 AM
+    endTime: 1771590600000,
+    map: null,
+    location: 'Room 201'
+  }, {
+    id: '3',
+    day: 2,
+    allDay: false,
+    title: 'The Future of Distributed Systems',
+    description: 'Exploring OpenHarmony distributed capabilities.',
+    hasDetails: true,
+    slug: 'distributed',
+    speakers: [{
+      id: 's3',
+      name: 'Dev Guru',
+      title: 'Architect',
+      pic: '',
+      bio: ''
+    }],
+    onMySchedule: false,
+    tags: ['Future'],
+    startTime: 1771668000000,
+    // Feb 21, 10:00 AM
+    endTime: 1771671600000,
+    map: null,
+    location: 'Main Stage'
+  }];
+  function loadSessions() {
+    return function (dispatch) {
+      // In a real app, this would be a fetch call
+      dispatch({
+        type: "LOADED_SESSIONS",
+        list: MOCK_SESSIONS
+      });
+    };
+  }
+},570,[],"app\\store\\actions\\sessions.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.SessionCell = void 0;
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _F8Colors = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "../../common/F8Colors"));
+  var _F8Fonts = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "../../common/F8Fonts"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "C:\\app-rnoh-example\\rnoh-app\\app\\tabs\\schedule\\SessionCell.tsx";
+  /**
+   * Copyright 2016 Facebook, Inc.
+   *
+   * You are hereby granted a non-exclusive, worldwide, royalty-free license to
+   * use, copy, modify, and distribute this software in source code or binary
+   * form for use in connection with the web services and APIs provided by
+   * Facebook.
+   */
+  var CELL_PADDING_TOP = 8;
+  var CELL_PADDING_RIGHT = 20;
+  var CELL_PADDING_BOTTOM = 12;
+  var CELL_LEFT = 95;
+  var SessionCell = exports.SessionCell = function SessionCell(_ref) {
+    var session = _ref.session,
+      onPress = _ref.onPress,
+      style = _ref.style;
+    var isFavorite = (0, _$$_REQUIRE(_dependencyMap[6], "react-redux").useSelector)(function (state) {
+      return !!state.user.id && !!session.onMySchedule;
+    });
+    var getFormattedTime = function getFormattedTime() {
+      return (0, _$$_REQUIRE(_dependencyMap[7], "./formatTime").formatDuration)(session.startTime, session.endTime);
+    };
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+      style: [styles.cell, style],
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+        style: styles.timelineContainer,
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+          style: styles.timeText,
+          children: (0, _$$_REQUIRE(_dependencyMap[7], "./formatTime").formatTime)(session.startTime, true)
+        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+          style: [styles.topicDot, {
+            backgroundColor: _F8Colors.default.colorForLocation(session.location)
+          }]
+        })]
+      }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.TouchableOpacity, {
+        activeOpacity: 0.75,
+        onPress: onPress,
+        disabled: !onPress,
+        style: styles.contentContainer,
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+          style: styles.titleSection,
+          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+            numberOfLines: 3,
+            style: styles.titleText,
+            children: session.title
+          })
+        }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+          numberOfLines: 1,
+          style: styles.durationText,
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[8], "../../common/F8Text").Text, {
+            style: {
+              color: _F8Colors.default.colorForLocation(session.location),
+              fontWeight: 'bold'
+            },
+            children: (session.location || 'Hall').toUpperCase()
+          }), " - ", getFormattedTime()]
+        })]
+      }), isFavorite && /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.favoriteBadge,
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+          style: styles.badgeInner
+        })
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    cell: {
+      flexDirection: "row",
+      paddingTop: CELL_PADDING_TOP,
+      paddingBottom: CELL_PADDING_BOTTOM,
+      paddingRight: CELL_PADDING_RIGHT,
+      minHeight: 80
+    },
+    timelineContainer: {
+      width: CELL_LEFT,
+      alignItems: "center",
+      paddingTop: 4
+    },
+    timeText: {
+      fontSize: 14,
+      color: _F8Colors.default.lightText,
+      marginBottom: 4
+    },
+    topicDot: {
+      width: 10,
+      height: 10,
+      borderRadius: 5
+    },
+    contentContainer: {
+      flex: 1,
+      paddingLeft: 10
+    },
+    titleSection: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: 4
+    },
+    titleText: {
+      fontSize: _F8Fonts.default.normalize(17),
+      lineHeight: 22,
+      color: _F8Colors.default.tangaroa,
+      fontWeight: '600'
+    },
+    durationText: {
+      fontSize: 14,
+      color: _F8Colors.default.colorWithAlpha("tangaroa", 0.6)
+    },
+    favoriteBadge: {
+      position: "absolute",
+      right: 0,
+      top: CELL_PADDING_TOP,
+      backgroundColor: _F8Colors.default.yellow,
+      width: 12,
+      height: 12,
+      borderRadius: 6
+    },
+    badgeInner: {
+      flex: 1
+    }
+  });
+},571,[1,41,2,520,522,88,525,565,521],"app\\tabs\\schedule\\SessionCell.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -136899,7 +137080,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _reducers = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./reducers"));
   // Temporarily simplify store to debug "store of undefined" error
   var store = exports.store = (0, _$$_REQUIRE(_dependencyMap[3], "redux").createStore)(_reducers.default, (0, _$$_REQUIRE(_dependencyMap[3], "redux").applyMiddleware)(_reduxThunk.default));
-},571,[1,572,573,577],"app\\store\\index.ts");
+},572,[1,573,574,578],"app\\store\\index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   "use strict";
 
@@ -136938,7 +137119,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   thunk.withExtraArgument = createThunkMiddleware;
   var _default = thunk;
   exports.default = _default;
-},572,[],"node_modules\\redux-thunk\\lib\\index.js");
+},573,[],"node_modules\\redux-thunk\\lib\\index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -136953,7 +137134,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     config: _config.default,
     sessions: _sessions.default
   });
-},573,[1,574,575,576,577],"app\\store\\reducers\\index.ts");
+},574,[1,575,576,577,578],"app\\store\\reducers\\index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137007,7 +137188,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return state;
   }
   var _default = exports.default = user;
-},574,[],"app\\store\\reducers\\user.ts");
+},575,[],"app\\store\\reducers\\user.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137041,7 +137222,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return state;
   }
   var _default = exports.default = config;
-},575,[],"app\\store\\reducers\\config.ts");
+},576,[],"app\\store\\reducers\\config.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137079,7 +137260,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return state;
   }
   var _default = exports.default = sessions;
-},576,[],"app\\store\\reducers\\sessions.ts");
+},577,[],"app\\store\\reducers\\sessions.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -137722,7 +137903,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.compose = compose;
   exports.createStore = createStore;
   exports.legacy_createStore = legacy_createStore;
-},577,[578],"node_modules\\redux\\lib\\redux.js");
+},578,[579],"node_modules\\redux\\lib\\redux.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function ownKeys(e, r) {
     var t = Object.keys(e);
@@ -137746,13 +137927,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return e;
   }
   module.exports = _objectSpread2, module.exports.__esModule = true, module.exports["default"] = module.exports;
-},578,[202],"node_modules\\@babel\\runtime\\helpers\\objectSpread2.js");
+},579,[202],"node_modules\\@babel\\runtime\\helpers\\objectSpread2.js");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "AwesomeProject",
   "displayName": "AwesomeProject"
 }
 ;
-},579,[],"app.json");
+},580,[],"app.json");
 __r(45);
 __r(0);
