@@ -24,6 +24,8 @@ import { Text, Heading2, Heading4, Paragraph } from "../../common/F8Text";
 import F8Header from "../../common/F8Header";
 import F8Button from "../../common/F8Button";
 
+import RatingScreen from "../../screens/RatingScreen";
+
 interface SessionDetailsProps {
   session: Session;
   onBack: () => void;
@@ -31,6 +33,7 @@ interface SessionDetailsProps {
 
 const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
   const dispatch = useDispatch();
+  const [isRatingVisible, setIsRatingVisible] = useState(false);
   const isAdded = useSelector((state: any) => !!state.schedule[session.id]);
 
   const toggleSchedule = () => {
@@ -93,6 +96,13 @@ const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
             ))}
           </View>
         )}
+
+        <TouchableOpacity 
+          style={styles.rateButton}
+          onPress={() => setIsRatingVisible(true)}
+        >
+          <Text style={styles.rateButtonText}>Rate this session</Text>
+        </TouchableOpacity>
       </ScrollView>
 
       <View style={styles.actions}>
@@ -112,6 +122,12 @@ const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
           />
         </View>
       </View>
+
+      <RatingScreen
+        visible={isRatingVisible}
+        session={session}
+        onClose={() => setIsRatingVisible(false)}
+      />
     </View>
   );
 };
@@ -167,6 +183,19 @@ const styles = StyleSheet.create({
   speakerTitle: {
     fontSize: 14,
     color: F8Colors.lightText,
+  },
+  rateButton: {
+    marginTop: 30,
+    paddingVertical: 15,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: F8Colors.colorWithAlpha('black', 0.1),
+    alignItems: 'center',
+  },
+  rateButtonText: {
+    color: F8Colors.blue,
+    fontSize: 16,
+    fontWeight: '500',
   },
   actions: {
     position: "absolute",

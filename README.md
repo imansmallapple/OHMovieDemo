@@ -32,6 +32,17 @@ The repository is divided into two primary environments:
 - [x] **Session Details**: Full detail view with speaker info and "Add to Schedule" functionality.
 - [x] **Maps & Info**: Integrated indoor maps (Street/Upper level) and information pages with location/directions.
 
+### Phase 4: Personalization & Refinement (Completed)
+- [x] **My F8**: Implemented bookmarked sessions view and schedule management.
+- [x] **Notifications**: Integrated timeline-based notification view within Info tab.
+- [x] **Sharing**: Added session sharing functionality using native Share API.
+- [x] **Filter**: Implemented topic-based schedule filtering.
+- [x] **Settings**: Added settings screen for account management and app info.
+
+### Phase 5: Advanced Interactions (In Progress)
+- [x] **Rating**: Implemented session rating modal with star rating component.
+- [ ] **Videos**: (Pending)
+
 ### Compatibility & Mocks (Development Mode)
 To ensure rapid UI development and bypass complex native dependency configurations on OpenHarmony, the following modules are currently mocked:
 - `react-native-safe-area-context` (Mocked with JS-based provider)
