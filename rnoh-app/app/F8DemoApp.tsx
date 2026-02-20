@@ -31,31 +31,25 @@ import F8InfoView from './tabs/info/F8InfoView';
 import F8MapView from './tabs/maps/F8MapView';
 import { Session } from './store/reducers/sessions';
 
-// PROPER MOCK for SafeAreaProvider to avoid native module errors
 const SafeAreaProvider = ({ children }: any) => <View style={{ flex: 1 }}>{children}</View>;
 
 const MainContent = () => {
     const [activeTab, setActiveTab] = useState('schedule');
     const [selectedSession, setSelectedSession] = useState<Session | null>(null);
     const user = useSelector((state: RootState) => state.user);
-    const sessions = useSelector((state: RootState) => state.sessions);
-    const schedule = useSelector((state: RootState) => state.schedule);
+    const sessions = useSelector((state: RootState) => state.sessions) || [];
+    const schedule = useSelector((state: RootState) => state.schedule) || {};
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(loadSessions());
     }, [dispatch]);
 
-    const isScheduleTab = activeTab === 'schedule' || activeTab === 'my-f8';
-    const day = (activeTab === 'schedule' || activeTab === 'my-f8') ? 1 : 2; // Simple toggle logic for now
-
     let filteredSessions = sessions.filter(s => s.day === (activeTab === 'schedule' ? 1 : 2));
-    
     if (activeTab === 'my-f8') {
         filteredSessions = sessions.filter(s => schedule[s.id]);
     }
 
-    // Simple routing within MainContent
     if (selectedSession) {
         return (
             <SessionDetails 
@@ -65,70 +59,98 @@ const MainContent = () => {
         );
     }
 
-    if (activeTab === 'map') {
-        return (
-            <View style={styles.container}>
-                <F8MapView />
-                <View style={styles.tabBar}>
-                    {[
-                        { id: 'schedule', label: 'Schedule' },
-                        { id: 'my-f8', label: 'My F8' },
-                        { id: 'map', label: 'Maps' },
-                        { id: 'info', label: 'Info' }
-                    ].map((tab) => (
-                        <TouchableOpacity 
-                            key={tab.id} 
-                            onPress={() => setActiveTab(tab.id)}
-                            style={[styles.tabItem, activeTab === tab.id && styles.activeTabItem]}
-                        >
-                            <Text style={[styles.tabText, activeTab === tab.id && styles.activeTabText]}>
-                                {tab.label.toUpperCase()}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
-            </View>
-        );
-    }
+    const renderHeader = () => {
+        let title = "F8 OPENHARMONY";
+        let bgColor = F8Colors.blue;
+        
+        if (activeTab === 'map') {
+            title = "MAP";
+            bgColor = F8Colors.purple;
+        } else if (activeTab === 'info') {
+            title = "INFORMATION";
+            bgColor = F8Colors.salmon;
+        } else if (activeTab === 'my-f8') {
+            title = "MY F8";
+            bgColor = F8Colors.pink;
+        }
 
-    if (activeTab === 'info') {
         return (
-            <View style={styles.container}>
-                <F8InfoView />
-                <View style={styles.tabBar}>
-                    {[
-                        { id: 'schedule', label: 'Schedule' },
-                        { id: 'my-f8', label: 'My F8' },
-                        { id: 'map', label: 'Maps' },
-                        { id: 'info', label: 'Info' }
-                    ].map((tab) => (
-                        <TouchableOpacity 
-                            key={tab.id} 
-                            onPress={() => setActiveTab(tab.id)}
-                            style={[styles.tabItem, activeTab === tab.id && styles.activeTabItem]}
-                        >
-                            <Text style={[styles.tabText, activeTab === tab.id && styles.activeTabText]}>
-                                {tab.label.toUpperCase()}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
-            </View>
+            <F8Header 
+                title={title}
+                backgroundColor={bgColor}
+                rightItem={activeTab === 'schedule' ? {
+                    title: "Log Out",
+                    onPress: () => dispatch(logOut())
+                } : undefined}
+            />
         );
-    }
+    };
+
+    const renderTabContent = () => {
+        if (activeTab === 'map') {
+            return <F8MapView />;
+        }
+        if (activeTab === 'info') {
+            return <F8InfoView />;
+        }
+
+        return (
+            <ScrollView contentContainerStyle={styles.scrollContent}>
+                <Heading2 style={styles.sectionTitle}>
+                    {activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : 'MY F8'}
+                </Heading2>
+
+                {activeTab === 'schedule' ? (
+                    filteredSessions.length > 0 ? (
+                        filteredSessions.map((session) => (
+                            <SessionCell 
+                                key={session.id}
+                                session={session}
+                                onPress={() => setSelectedSession(session)}
+                            />
+                        ))
+                    ) : (
+                        <View style={styles.emptyState}>
+                            <Paragraph>No sessions found for this day.</Paragraph>
+                        </View>
+                    )
+                ) : (
+                    !user.isLoggedIn ? (
+                        <EmptySchedule 
+                            title="Log in to make a schedule."
+                            text="You’ll be able to save sessions to your schedule to view later."
+                        >
+                            <F8Button 
+                                caption="Log in with Facebook" 
+                                onPress={() => {}}
+                            />
+                        </EmptySchedule>
+                    ) : filteredSessions.length > 0 ? (
+                        filteredSessions.map((session) => (
+                            <SessionCell 
+                                key={session.id}
+                                session={session}
+                                onPress={() => setSelectedSession(session)}
+                            />
+                        ))
+                    ) : (
+                        <EmptySchedule text="You haven’t added any sessions yet.">
+                            <F8Button 
+                                theme="bordered"
+                                caption="See the schedule" 
+                                onPress={() => setActiveTab('schedule')}
+                            />
+                        </EmptySchedule>
+                    )
+                )}
+            </ScrollView>
+        );
+    };
 
     return (
         <View style={styles.container}>
             <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-            
-            <F8Header 
-                title="F8 OPENHARMONY"
-                rightItem={{
-                    title: "Log Out",
-                    onPress: () => dispatch(logOut())
-                }}
-            />
-            
+            {renderHeader()}
             <View style={styles.tabBar}>
                 {[
                     { id: 'schedule', label: 'Schedule' },
@@ -147,80 +169,18 @@ const MainContent = () => {
                     </TouchableOpacity>
                 ))}
             </View>
-
-            <ScrollView contentContainerStyle={styles.scrollContent}>
-                <Heading2 style={styles.sectionTitle}>
-                    {activeTab === 'schedule' ? 'FRIDAY, FEBRUARY 20' : activeTab === 'my-f8' ? 'MY F8' : activeTab.toUpperCase()}
-                </Heading2>
-
-                {activeTab === 'schedule' ? (
-                    filteredSessions.length > 0 ? (
-                        filteredSessions.map((session) => (
-                            <SessionCell 
-                                key={session.id}
-                                session={session}
-                                onPress={() => setSelectedSession(session)}
-                            />
-                        ))
-                    ) : (
-                        <View style={styles.emptyState}>
-                            <Paragraph>No sessions found for this day.</Paragraph>
-                        </View>
-                    )
-                ) : activeTab === 'my-f8' ? (
-                    !user.isLoggedIn ? (
-                        <EmptySchedule 
-                            title="Log in to make a schedule."
-                            text="You’ll be able to save sessions to your schedule to view later."
-                        >
-                            <F8Button 
-                                caption="Log in with Facebook" 
-                                onPress={() => { /* Navigation to login is handled by AppNavigator */ }}
-                            />
-                        </EmptySchedule>
-                    ) : filteredSessions.length > 0 ? (
-                        filteredSessions.map((session) => (
-                            <SessionCell 
-                                key={session.id}
-                                session={session}
-                                onPress={() => setSelectedSession(session)}
-                            />
-                        ))
-                    ) : (
-                        <EmptySchedule 
-                            text={`You haven’t added\nany sessions yet.`}
-                        >
-                            <F8Button 
-                                theme="bordered"
-                                caption="See the schedule" 
-                                onPress={() => setActiveTab('schedule')}
-                            />
-                        </EmptySchedule>
-                    )
-                ) : (
-                    <View style={styles.emptyState}>
-                        <Paragraph style={{ textAlign: 'center' }}>
-                            Welcome {user.name || 'Visitor'}! This is the {activeTab} screen.
-                        </Paragraph>
-                        <F8Button 
-                            style={{ marginTop: 20 }}
-                            caption="Back to Schedule" 
-                            onPress={() => setActiveTab('schedule')}
-                        />
-                    </View>
-                )}
-            </ScrollView>
+            <View style={{ flex: 1 }}>
+                {renderTabContent()}
+            </View>
         </View>
     );
 };
 
 const AppNavigator = () => {
-    const user = useSelector((state: any) => state.user);
-    
+    const user = useSelector((state: RootState) => state.user);
     if (!user.isLoggedIn && !user.hasSkippedLogin) {
         return <LoginScreen />;
     }
-
     return <MainContent />;
 };
 

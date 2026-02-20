@@ -13,6 +13,8 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
+  Share,
+  Alert,
 } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
 import { Session } from "../../store/reducers/sessions";
@@ -36,6 +38,18 @@ const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
       dispatch({ type: "SESSION_REMOVED", id: session.id });
     } else {
       dispatch({ type: "SESSION_ADDED", id: session.id });
+    }
+  };
+
+  const shareSession = async () => {
+    try {
+      await Share.share({
+        title: session.title,
+        message: `Check out "${session.title}" at F8 OpenHarmony!`,
+        url: 'https://f8.com', // Placeholder URL
+      });
+    } catch (error: any) {
+      Alert.alert(error.message);
     }
   };
 
@@ -82,11 +96,21 @@ const SessionDetails = ({ session, onBack }: SessionDetailsProps) => {
       </ScrollView>
 
       <View style={styles.actions}>
-        <F8Button 
-          theme={isAdded ? "bordered-pink" : "pink"}
-          caption={isAdded ? "Remove from Schedule" : "Add to Schedule"}
-          onPress={toggleSchedule}
-        />
+        <View style={styles.buttonRow}>
+          <F8Button 
+            style={styles.actionButton}
+            theme="bordered"
+            caption="Share"
+            onPress={shareSession}
+          />
+          <View style={{ width: 10 }} />
+          <F8Button 
+            style={styles.actionButton}
+            theme={isAdded ? "bordered-pink" : "pink"}
+            caption={isAdded ? "Remove" : "Add"}
+            onPress={toggleSchedule}
+          />
+        </View>
       </View>
     </View>
   );
@@ -153,6 +177,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.9)',
     borderTopWidth: 1,
     borderTopColor: F8Colors.colorWithAlpha('black', 0.05),
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  actionButton: {
+    flex: 1,
   }
 });
 
