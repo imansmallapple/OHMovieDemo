@@ -26,6 +26,8 @@ import { logOut } from './store/actions/login';
 import { loadSessions } from './store/actions/sessions';
 import { SessionCell } from './tabs/schedule/SessionCell';
 import SessionDetails from './tabs/schedule/SessionDetails';
+import F8InfoView from './tabs/info/F8InfoView';
+import F8MapView from './tabs/maps/F8MapView';
 import { Session } from './store/reducers/sessions';
 
 // PROPER MOCK for SafeAreaProvider to avoid native module errors
@@ -51,6 +53,58 @@ const MainContent = () => {
                 session={selectedSession} 
                 onBack={() => setSelectedSession(null)} 
             />
+        );
+    }
+
+    if (activeTab === 'map') {
+        return (
+            <View style={styles.container}>
+                <F8MapView />
+                <View style={styles.tabBar}>
+                    {[
+                        { id: 'schedule', label: 'Schedule' },
+                        { id: 'my-f8', label: 'My F8' },
+                        { id: 'map', label: 'Maps' },
+                        { id: 'info', label: 'Info' }
+                    ].map((tab) => (
+                        <TouchableOpacity 
+                            key={tab.id} 
+                            onPress={() => setActiveTab(tab.id)}
+                            style={[styles.tabItem, activeTab === tab.id && styles.activeTabItem]}
+                        >
+                            <Text style={[styles.tabText, activeTab === tab.id && styles.activeTabText]}>
+                                {tab.label.toUpperCase()}
+                            </Text>
+                        </TouchableOpacity>
+                    ))}
+                </View>
+            </View>
+        );
+    }
+
+    if (activeTab === 'info') {
+        return (
+            <View style={styles.container}>
+                <F8InfoView />
+                <View style={styles.tabBar}>
+                    {[
+                        { id: 'schedule', label: 'Schedule' },
+                        { id: 'my-f8', label: 'My F8' },
+                        { id: 'map', label: 'Maps' },
+                        { id: 'info', label: 'Info' }
+                    ].map((tab) => (
+                        <TouchableOpacity 
+                            key={tab.id} 
+                            onPress={() => setActiveTab(tab.id)}
+                            style={[styles.tabItem, activeTab === tab.id && styles.activeTabItem]}
+                        >
+                            <Text style={[styles.tabText, activeTab === tab.id && styles.activeTabText]}>
+                                {tab.label.toUpperCase()}
+                            </Text>
+                        </TouchableOpacity>
+                    ))}
+                </View>
+            </View>
         );
     }
 
