@@ -49,8 +49,7 @@ const FriendsListView = ({ onSelectFriend, onLoginPress, title }: Props) => {
         ) : (
           <EmptySchedule 
             style={{ height: containerHeight }}
-            text={"Friends using the F8 app
-will appear here."}
+            text={"Friends using the F8 app\nwill appear here."}
           >
             <F8Button 
               theme="bordered" 
