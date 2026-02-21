@@ -1,101 +1,80 @@
-# F8 2017 OpenHarmony
+# app-rnoh-example
 
-A comprehensive refactor and port of the classic **Facebook F8 2017** application to **OpenHarmony (RNOH)**.
+Example React Native application for Oniro/OpenHarmony.
 
-This project demonstrates the migration of a complex, legacy React Native application (RN 0.44) to a modern React Native environment (RN 0.72.5) specifically optimized for the OpenHarmony ecosystem.
+The aim of this project is to create a template for new React Native applications for Open Harmony, as well as to present the fundamentals of building cross-platform applications in React Native.
 
-## Project Structure
+The code is divided into two directories:
 
-The repository is divided into two primary environments:
+- **oh-app**: OpenHarmony application template serving as a container for the React Native app.
+- **rnoh-app**: The actual React Native app embedded in the OH app.
 
-- **oh-app**: The native OpenHarmony application project (entry module). It serves as the container and bridge for the React Native runtime.
-- **rnoh-app**: The React Native application source code, refactored with TypeScript and modern state management.
+<table>
+    <tr>
+        <td rowspan="2">
+            <img src="doc/rnoh-app.jpg" alt="App Screenshot" width="350">
+        </td>
+        <th>Functionalities of the Application</th>
+    </tr>
+    <tr>
+        <td>
+            <ul>
+                <li><strong>Animation</strong>: Sliding animation for the logo container using <code>Animated</code> API and <code>useRef</code>.</li>
+                <li><strong>Button Interaction</strong>: Handling logo press events with the <code>LogoBox</code> component and <code>onPress</code> prop.</li>
+                <li><strong>useEffect Hook</strong>: Triggering animations on component mount.</li>
+                <li><strong>Reusable Components</strong>: Creating and styling <code>LogoBox</code> for logos.</li>
+                <li><strong>Screen Carousel</strong>: Using <code>ScrollView</code> to navigate between screens (<code>Screen1</code>, <code>Screen2</code>, <code>Screen3</code>).</li>
+                <li><strong>Dynamic Switching</strong>: Scrolling carousel based on logo press.</li>
+                <li><strong>Code Structure</strong>: Modular organization with components and screens.</li>
+                <li><strong>Responsiveness</strong>: Adjusting screen width dynamically with <code>Dimensions</code>.</li>
+            </ul>
+            <p>The app demonstrates React Native features for building interactive and animated UIs.</p>
+        </td>
+    </tr>
+</table>
 
-## Key Features & Refactor Status
+### Language Corrections
 
-### Phase 1: Architecture & State Management (Completed)
-- [x] Migrated Redux state flow from legacy JS to TypeScript.
-- [x] Implemented core reducers: `user`, `config`.
-- [x] Integrated `redux-thunk` for asynchronous actions.
-- [x] Established unit testing suite for reducers and store configuration.
+## A quick how-to
 
-### Phase 2: UI Component Refactor (Completed)
-- [x] **F8 Branding**: Integrated the original 2017 blue/purple/yellow color palette.
-- [x] **Typography**: Ported `F8Text` system with support for `Heading1-5` and `Paragraph`.
-- [x] **Common Components**: Refactored `F8Header` and `F8Button` as functional components.
-- [x] **Layout**: Implemented the classic F8 schedule list layout.
-- [x] **Animations**: Ported the animated `LoginScreen` entry sequence.
+The code of the sample application has already been prepared and adapted for compilation with RN, it can serve as a template for other apps.
 
-### Phase 3: Function Pages (Completed)
-- [x] **Login/Welcome**: Implemented the animated entry sequence and Redux login flow.
-- [x] **Schedule List**: Data-driven list view with Day 1/Day 2 filtering.
-- [x] **Session Details**: Full detail view with speaker info and "Add to Schedule" functionality.
-- [x] **Maps & Info**: Integrated indoor maps (Street/Upper level) and information pages with location/directions.
+1. Download project and  dependent libraries:
 
-### Phase 4: Personalization & Refinement (Completed)
-- [x] **My F8**: Implemented bookmarked sessions view and schedule management.
-- [x] **Notifications**: Integrated timeline-based notification view within Info tab.
-- [x] **Sharing**: Added session sharing functionality using native Share API.
-- [x] **Filter**: Implemented topic-based schedule filtering.
-- [x] **Settings**: Added settings screen for account management and app info.
-
-### Phase 5: Advanced Interactions (Completed)
-- [x] **Rating**: Implemented session rating modal with star rating component.
-- [x] **Videos**: Integrated video library with thumbnail previews and detail player view.
-
-### Compatibility & Persistence
-To ensure a native experience on OpenHarmony:
-- **Data Persistence**: Integrated `redux-persist` with `@react-native-async-storage/async-storage` for state retention across restarts.
-- **SafeArea**: Currently using a JS-based mock for rapid UI prototyping.
-
-## Getting Started
-
-### Prerequisites
-- Node.js (>= 16)
-- DevEco Studio (latest version for OpenHarmony development)
-- OpenHarmony SDK (API 12)
-
-### Installation
-
-1. **Install React Native dependencies:**
-   ```bash
-   cd rnoh-app
-   npm install
-   ```
-
-2. **Generate the Harmony Bundle:**
-   ```bash
-   npm run dev
-   ```
-
-3. **Sync to OpenHarmony Project:**
-   The bundle is automatically generated in `rnoh-app/harmony/entry/src/main/resources/rawfile`. You must copy this to the `oh-app` equivalent directory before running in DevEco Studio.
-
-## Contribution
-
-This project is currently under active refactoring. Each phase requires verification on physical OpenHarmony hardware.
-
----
-**Repository:** [http://gitea.ostc/csong/App-F8OpenHarmony](http://gitea.ostc/csong/App-F8OpenHarmony)
-
-## License and Attribution
-
-This project is licensed under the **Apache License 2.0**.
-
-### Original Project Attribution:
-This repository is a refactor and port of the original [F8 App 2017](https://github.com/fbsamples/f8app) developed by **Facebook, Inc.**
-
-### Original Copyright Notice:
-```text
-Copyright 2016 Facebook, Inc.
-
-You are hereby granted a non-exclusive, worldwide, royalty-free license to
-use, copy, modify, and distribute this software in source code or binary
-form for use in connection with the web services and APIs provided by
-Facebook.
-...
+```
+$ git clone https://github.com/eclipse-oniro4openharmony/app-rnoh-example.git
+$ cd app-rnoh-example/rnoh-app
+$ npm i @react-native-oh/react-native-harmony
+$ cd ../oh-app
+$ ohpm i @rnoh/react-native-openharmony
 ```
 
-The refactored code and adaptations for OpenHarmony in this repository are provided under the Apache License 2.0, while the original logic and branding remain subject to the original Facebook license terms.
+2. Create a JS bundle with RN app: 
+```
+$ cd ../rnoh-app
+$ npm run dev
+```
+3. Copy generated bundle to the OH app:
 
+Copy the entire contents of the directory:
+```
+rnoh-app/harmony/entry/src/main/resources/rawfile
+``` 
+to the directory:
+```
+oh-app/entry/src/main/src/main/resources/rawfile
+```
+4. Compile the **oh-app** with the DevEco. Choose ```File > Sync and Refresh Project``` before compilation.
 
+## Detailed instructions
+
+The project in this repository is already properly configured and adapted. You can use it as a template for your application. However, if you want to create an RNOH application from scratch, you must follow certain steps to embed the React Native application within an Open Harmony application that will serve as a container and bridge between the system and the RN application.
+
+In case of project compilation issues, go directly to the Troubleshooting section.
+
+1. [Prerequisites](doc/prerequisites.md)
+2. [Development environment configuration](doc/development-environment-configuration.md)
+3. [Preparation of React Native application code](doc/react-native-application-code.md)
+4. [Preparation of the Open Harmony application code](doc/open-harmony-application-code.md)
+5. [Compilation of the app](doc/compilation.md)
+6. [Troubleshooting](doc/troubleshooting.md)

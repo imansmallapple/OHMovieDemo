@@ -11,17 +11,16 @@ import {
 import { appStyles } from './App.styles';
 import { LogoBox } from './components/LogoBox';
 
+import logoRN from './images/reactnative-logo.png';
+import logoOniro from './images/oniro-logo.png';
+import logoOH from './images/openharmony-logo.png';
+
 import { Carousel } from './components/Carousel';
 import { Screen1 } from './screens/Screen1';
 import { Screen2 } from './screens/Screen2';
 import { Screen3 } from './screens/Screen3';
 
 const screenWidth = Dimensions.get('window').width;
-
-// Use asset:// URIs instead of require() for RNOH compatibility
-const logoRN = { uri: 'asset://app/images/reactnative-logo.png' };
-const logoOniro = { uri: 'asset://app/images/oniro-logo.png' };
-const logoOH = { uri: 'asset://app/images/openharmony-logo.png' };
 
 /**
  * Main application component.
@@ -95,21 +94,21 @@ function App(): JSX.Element {
               source={logoRN}
               name="react-native"
               onPress={handleLogoPress}
-              imageStyle={{ width: 210, height: 55, tintColor: 'rgb(5 , 165, 209)' }}
+              imageStyle={{ width: 210, tintColor: 'rgb(5 , 165, 209)' }}
             />
 
             <LogoBox
               source={logoOniro}
               name="oniro"
               onPress={handleLogoPress}
-              imageStyle={{ width: 160, height: 55 }}
+              imageStyle={{ width: 160 }}
             />
 
             <LogoBox
               source={logoOH}
               name="open-harmony"
               onPress={handleLogoPress}
-              imageStyle={{ width: 330, height: 55 }}
+              imageStyle={{ width: 330 }}
             />
           </View>
         </Animated.View>

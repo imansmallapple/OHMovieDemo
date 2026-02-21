@@ -4,13 +4,13 @@
       {
         "name": "default",
         "material": {
-          "certpath": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_iwzpjw6omgkrTHus4I-Lk_ZEIuPb5gdzhKEVWQi3w0k=.cer",
+          "certpath": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B62F7AAA974A7E75A17E673CE5E1BC836AE08EA11458D13017E5F150C9687E327FC1F6FB2AA0F1D",
-          "profile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_iwzpjw6omgkrTHus4I-Lk_ZEIuPb5gdzhKEVWQi3w0k=.p7b",
+          "keyPassword": "0000001B1586F70656E8F19302C504E2833E9CB1860CE057F06572A11D4654B99F7952D061DD413A9E179C",
+          "profile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_iwzpjw6omgkrTHus4I-Lk_ZEIuPb5gdzhKEVWQi3w0k=.p12",
-          "storePassword": "0000001B32494C32B30E94AD31BB38588A1A13585E4978487A203DC7FA111242D515294BF3BFAC9271D179"
+          "storeFile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.p12",
+          "storePassword": "0000001B8E9963FCC59489822543E66A2AB3D0DD31B3A24F429EB8ECCEC765FB3311FB1BB11DEFBDE56513"
         }
       }
     ],

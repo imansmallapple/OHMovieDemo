@@ -62,7 +62,7 @@ struct Index {
             arkTsComponentNames: []
           },
           initialProps: { "foo": "bar" } as Record<string, string>,
-          appKey: "F82017",
+          appKey: "AwesomeProject",
           wrappedCustomRNComponentBuilder: wrappedCustomRNComponentBuilder,
           onSetUp: (rnInstance) => {
             rnInstance.enableFeatureFlag("ENABLE_RN_INSTANCE_CLEAN_UP")
