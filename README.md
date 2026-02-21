@@ -1,4 +1,23 @@
-# app-rnoh-example
+# App-RnMovieDemo (Movie App Migration)
+
+This project demonstrates the migration of a high-quality React Native Movie Application (based on Adrian Hajdin's [react-native-movie-app](https://github.com/adrianhajdin/react-native-movie-app)) to the **OpenHarmony (HarmonyOS)** platform.
+
+## 🚀 Migration Plan (Strict Phase Execution)
+We are following a phased approach to ensure 100% feature parity and stability on HarmonyOS.
+
+### Phase Status
+1. **Phase 1: Foundation & Tech Audit** - 🟡 In Progress
+2. **Phase 2: Backend Integration** - ⚪ Pending
+3. **Phase 3: Core UI & Resources** - ⚪ Pending
+4. **Phase 4: Navigation & Routing** - ⚪ Pending
+5. **Phase 5: Animations & Polish** - ⚪ Pending
+6. **Phase 6: Final Verification** - ⚪ Pending
+
+For detailed tasks, see [MIGRATION_PLAN.md](./MIGRATION_PLAN.md).
+
+---
+
+# Original Template: app-rnoh-example
 
 Example React Native application for Oniro/OpenHarmony.
 
