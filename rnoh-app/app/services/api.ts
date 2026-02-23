@@ -4,10 +4,6 @@ import { Movie, MovieDetails } from "../interfaces";
 export const TMDB_CONFIG = {
   BASE_URL: "https://api.themoviedb.org/3",
   API_KEY: CONFIG.MOVIE_API_KEY,
-  headers: {
-    accept: "application/json",
-    Authorization: `Bearer ${CONFIG.MOVIE_API_KEY}`,
-  },
 };
 
 export const fetchMovies = async ({
@@ -15,17 +11,24 @@ export const fetchMovies = async ({
 }: {
   query: string;
 }): Promise<Movie[]> => {
+  // 使用 api_key 参数代替 Bearer Token 增加兼容性
   const endpoint = query
-    ? `${TMDB_CONFIG.BASE_URL}/search/movie?query=${encodeURIComponent(query)}`
-    : `${TMDB_CONFIG.BASE_URL}/discover/movie?sort_by=popularity.desc`;
+    ? `${TMDB_CONFIG.BASE_URL}/search/movie?api_key=${TMDB_CONFIG.API_KEY}&query=${encodeURIComponent(query)}`
+    : `${TMDB_CONFIG.BASE_URL}/discover/movie?api_key=${TMDB_CONFIG.API_KEY}&sort_by=popularity.desc`;
+
+  console.log('Fetching TMDB from:', endpoint.split('api_key=')[0] + 'api_key=***');
 
   const response = await fetch(endpoint, {
     method: "GET",
-    headers: TMDB_CONFIG.headers,
+    headers: {
+      accept: "application/json",
+    },
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch movies: ${response.statusText}`);
+    const errorBody = await response.text();
+    console.error('TMDB Error Body:', errorBody);
+    throw new Error(`TMDB Failed: ${response.status} ${response.statusText}`);
   }
 
   const data = await response.json();
@@ -40,7 +43,9 @@ export const fetchMovieDetails = async (
       `${TMDB_CONFIG.BASE_URL}/movie/${movieId}?api_key=${TMDB_CONFIG.API_KEY}`,
       {
         method: "GET",
-        headers: TMDB_CONFIG.headers,
+        headers: {
+          accept: "application/json",
+        },
       }
     );
 
