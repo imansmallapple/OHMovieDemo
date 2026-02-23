@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,23 +9,36 @@ import {
 } from 'react-native';
 import useFetch from '../services/usefetch';
 import { fetchMovies, fetchTrendingMovies } from '../services/api';
+import { getTrendingMovies } from '../services/appwrite';
 import { icons } from '../constants/icons';
 import { images } from '../constants/images';
 import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
 import TrendingCard from '../components/TrendingCard';
 
-const HomeScreen = () => {
-  const {
-    data: trendingMovies,
-    loading: trendingLoading,
-  } = useFetch(fetchTrendingMovies);
+interface Props {
+  onSearchPress: () => void;
+}
+
+const HomeScreen = ({ onSearchPress }: Props) => {
+  const [displayTrending, setDisplayTrending] = useState<any[]>([]);
 
   const {
-    data: movies,
-    loading: moviesLoading,
-    error: moviesError,
-  } = useFetch(() => fetchMovies({ query: "" }));
+    data: appwriteTrends,
+    loading: trendingLoading,
+  } = useFetch(getTrendingMovies);
+
+  const { data: tmdbTrends } = useFetch(fetchTrendingMovies);
+  const { data: movies, loading: moviesLoading, error: moviesError } = useFetch(() => fetchMovies({ query: "" }));
+
+  useEffect(() => {
+    // 优先显示 Appwrite 产生的真实趋势，如果没有（新库），则使用 TMDB 备份
+    if (appwriteTrends && appwriteTrends.length > 0) {
+      setDisplayTrending(appwriteTrends);
+    } else if (tmdbTrends) {
+      setDisplayTrending(tmdbTrends);
+    }
+  }, [appwriteTrends, tmdbTrends]);
 
   return (
     <View style={styles.container}>
@@ -41,22 +54,18 @@ const HomeScreen = () => {
         ListHeaderComponent={
           <View style={styles.header}>
             <Image source={icons.logo} style={styles.logo} />
-            
-            <SearchBar placeholder="Search for a movie" />
+            <SearchBar placeholder="Search for a movie" onPress={onSearchPress} />
 
-            {/* Trending Section */}
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Trending Movies</Text>
-              {trendingLoading ? (
+              {(trendingLoading && displayTrending.length === 0) ? (
                 <ActivityIndicator color="#FFD700" style={{ height: 191 }} />
               ) : (
                 <FlatList
                   horizontal
-                  data={trendingMovies?.slice(0, 10)}
-                  keyExtractor={(item) => item.id.toString()}
-                  renderItem={({ item, index }) => (
-                    <TrendingCard movie={item} index={index} />
-                  )}
+                  data={displayTrending.slice(0, 10)}
+                  keyExtractor={(item) => (item.$id || item.id).toString()}
+                  renderItem={({ item, index }) => <TrendingCard movie={item} index={index} />}
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={styles.horizontalList}
                 />
@@ -64,14 +73,8 @@ const HomeScreen = () => {
             </View>
 
             <Text style={styles.sectionTitle}>Latest Movies</Text>
-            
-            {(moviesLoading && !movies) && (
-              <ActivityIndicator color="#FFD700" style={{ marginTop: 20 }} />
-            )}
-            
-            {moviesError && (
-              <Text style={styles.errorText}>Failed to load movies.</Text>
-            )}
+            {moviesLoading && !movies && <ActivityIndicator color="#FFD700" />}
+            {moviesError && <Text style={styles.errorText}>Failed to load movies.</Text>}
           </View>
         }
         renderItem={({ item }) => <MovieCard {...item} />}
@@ -81,52 +84,16 @@ const HomeScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#09090E',
-  },
-  background: {
-    position: 'absolute',
-    width: '100%',
-    height: 300,
-    zIndex: 0,
-  },
-  listContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 100,
-  },
-  header: {
-    marginTop: 60,
-    marginBottom: 20,
-    alignItems: 'center',
-  },
-  logo: {
-    width: 48,
-    height: 40,
-    marginBottom: 20,
-  },
-  section: {
-    width: '100%',
-    marginVertical: 10,
-  },
-  sectionTitle: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: 'bold',
-    alignSelf: 'flex-start',
-    marginTop: 20,
-    marginBottom: 15,
-  },
-  horizontalList: {
-    paddingRight: 20,
-  },
-  columnWrapper: {
-    justifyContent: 'space-between',
-  },
-  errorText: {
-    color: '#FF4444',
-    marginTop: 20,
-  },
+  container: { flex: 1, backgroundColor: '#09090E' },
+  background: { position: 'absolute', width: '100%', height: 300, zIndex: 0 },
+  listContent: { paddingHorizontal: 20, paddingBottom: 100 },
+  header: { marginTop: 60, marginBottom: 20, alignItems: 'center' },
+  logo: { width: 48, height: 40, marginBottom: 20 },
+  section: { width: '100%', marginVertical: 10 },
+  sectionTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: 'bold', alignSelf: 'flex-start', marginTop: 20, marginBottom: 15 },
+  horizontalList: { paddingRight: 20 },
+  columnWrapper: { justifyContent: 'space-between' },
+  errorText: { color: '#FF4444', textAlign: 'center', marginTop: 20 },
 });
 
 export default HomeScreen;
