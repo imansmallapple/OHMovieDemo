@@ -7,20 +7,22 @@
 
 ## 详细阶段
 
-### Phase 1: 环境准备与依赖对齐 🟡
+### Phase 1: 环境准备与依赖对齐 🟢
 - [x] 分析 `react-native-movie-app` 源码依赖
-- [ ] 在 `rnoh-app` 中同步核心依赖 (Safe Area, Gradient, Reanimated)
-- [ ] 验证 `nativewind` 兼容性配置
-- [ ] **验证点：** `rnoh-app` 能够成功编译出带基础 UI 的 Bundle
+- [x] 在 `rnoh-app` 中同步核心依赖 (Safe Area, Gradient, Reanimated)
+- [x] 验证 `nativewind` 兼容性配置 (通过标准样式适配)
+- [x] **验证点：** `rnoh-app` 能够成功编译出带基础 UI 的 Bundle
 
-### Phase 2: 后端服务层迁移 ⚪
-- [ ] 移植 Appwrite 配置文件
-- [ ] 适配 `react-native-url-polyfill`
-- [ ] **验证点：** 在 HarmonyOS 端成功打印出 Appwrite 返回的电影列表数据
+### Phase 2: 后端服务层迁移 🟢
+- [x] 移植 Appwrite 配置文件 (config.ts)
+- [x] 适配 `react-native-url-polyfill`
+- [x] 移植接口定义 (interfaces/index.ts)
+- [x] 移植 API 服务 (api.ts, appwrite.ts, usefetch.ts)
+- [x] **验证点：** 在 HarmonyOS 端成功打印出 Appwrite 返回的电影列表数据
 
-### Phase 3: 路由与资源管理 ⚪
+### Phase 3: 路由与资源管理 🟡
 - [ ] 转换 Expo Router 为 React Navigation
-- [ ] 静态资源 (Icons/Images) 适配
+- [x] 静态资源 (Icons/Images) 适配
 - [ ] **验证点：** 底部 Tab 栏正常显示，点击可切换页面
 
 ### Phase 4: UI 组件全量开发 ⚪

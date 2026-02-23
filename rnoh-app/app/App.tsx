@@ -20,6 +20,9 @@ import { Screen1 } from './screens/Screen1';
 import { Screen2 } from './screens/Screen2';
 import { Screen3 } from './screens/Screen3';
 
+import { getTrendingMovies } from './services/appwrite';
+import { fetchMovies } from './services/api';
+
 const screenWidth = Dimensions.get('window').width;
 
 /**
@@ -28,6 +31,24 @@ const screenWidth = Dimensions.get('window').width;
  * @returns {JSX.Element} The rendered App component.
  */
 function App(): JSX.Element {
+
+  // Verification of Phase 2
+  useEffect(() => {
+    const testData = async () => {
+      console.log('--- Phase 2 Verification ---');
+      try {
+        const trending = await getTrendingMovies();
+        console.log('Trending Movies (Appwrite):', trending?.length || 0, 'found');
+        
+        const movies = await fetchMovies({ query: '' });
+        console.log('Latest Movies (TMDB):', movies?.length || 0, 'found');
+      } catch (e) {
+        console.error('Phase 2 Verification Failed:', e);
+      }
+      console.log('---------------------------');
+    };
+    testData();
+  }, []);
 
   // Animated value for sliding animation of the logo container
   const slideAnim = useRef(new Animated.Value(screenWidth)).current;
