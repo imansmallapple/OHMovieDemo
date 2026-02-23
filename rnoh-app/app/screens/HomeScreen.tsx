@@ -6,16 +6,21 @@ import {
   ActivityIndicator,
   Image,
   FlatList,
-  ScrollView,
 } from 'react-native';
 import useFetch from '../services/usefetch';
-import { fetchMovies } from '../services/api';
+import { fetchMovies, fetchTrendingMovies } from '../services/api';
 import { icons } from '../constants/icons';
 import { images } from '../constants/images';
 import SearchBar from '../components/SearchBar';
 import MovieCard from '../components/MovieCard';
+import TrendingCard from '../components/TrendingCard';
 
 const HomeScreen = () => {
+  const {
+    data: trendingMovies,
+    loading: trendingLoading,
+  } = useFetch(fetchTrendingMovies);
+
   const {
     data: movies,
     loading: moviesLoading,
@@ -39,9 +44,28 @@ const HomeScreen = () => {
             
             <SearchBar placeholder="Search for a movie" />
 
+            {/* Trending Section */}
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Trending Movies</Text>
+              {trendingLoading ? (
+                <ActivityIndicator color="#FFD700" style={{ height: 191 }} />
+              ) : (
+                <FlatList
+                  horizontal
+                  data={trendingMovies?.slice(0, 10)}
+                  keyExtractor={(item) => item.id.toString()}
+                  renderItem={({ item, index }) => (
+                    <TrendingCard movie={item} index={index} />
+                  )}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.horizontalList}
+                />
+              )}
+            </View>
+
             <Text style={styles.sectionTitle}>Latest Movies</Text>
             
-            {moviesLoading && (
+            {(moviesLoading && !movies) && (
               <ActivityIndicator color="#FFD700" style={{ marginTop: 20 }} />
             )}
             
@@ -81,13 +105,20 @@ const styles = StyleSheet.create({
     height: 40,
     marginBottom: 20,
   },
+  section: {
+    width: '100%',
+    marginVertical: 10,
+  },
   sectionTitle: {
     color: '#FFFFFF',
     fontSize: 20,
     fontWeight: 'bold',
     alignSelf: 'flex-start',
-    marginTop: 30,
+    marginTop: 20,
     marginBottom: 15,
+  },
+  horizontalList: {
+    paddingRight: 20,
   },
   columnWrapper: {
     justifyContent: 'space-between',

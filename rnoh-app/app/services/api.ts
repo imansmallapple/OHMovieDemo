@@ -35,6 +35,24 @@ export const fetchMovies = async ({
   return data.results;
 };
 
+export const fetchTrendingMovies = async (): Promise<Movie[]> => {
+  const endpoint = `${TMDB_CONFIG.BASE_URL}/trending/movie/day?api_key=${TMDB_CONFIG.API_KEY}`;
+  
+  const response = await fetch(endpoint, {
+    method: "GET",
+    headers: {
+      accept: "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`TMDB Trending Failed: ${response.statusText}`);
+  }
+
+  const data = await response.json();
+  return data.results;
+};
+
 export const fetchMovieDetails = async (
   movieId: string
 ): Promise<MovieDetails> => {
