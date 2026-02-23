@@ -1,64 +1,63 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity, ImageBackground } from 'react-native';
+import { StyleSheet, TouchableOpacity, ImageBackground, View, Text } from 'react-native';
 import { Movie } from '../interfaces';
-import { images } from '../constants/images';
 
 interface Props {
   movie: Movie;
-  index: number;
+  onPress?: (id: number) => void;
 }
 
-const TrendingCard = ({ movie, index }: Props) => {
+const TrendingCard = ({ movie, onPress }: Props) => {
+  const posterUri = (movie as any).poster_url || 
+                    (movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : null);
+
   return (
-    <TouchableOpacity style={styles.container}>
-      <ImageBackground
-        source={{ uri: `https://image.tmdb.org/t/p/w500${movie.poster_path}` }}
-        style={styles.poster}
-        imageStyle={styles.posterImage}
-      >
-        <View style={styles.overlay}>
-          <ImageBackground source={images.rankingGradient} style={styles.rankingContainer}>
-             <Text style={styles.rankingText}>{index + 1}</Text>
-          </ImageBackground>
+    <TouchableOpacity 
+      style={styles.container} 
+      onPress={() => onPress?.(movie.id || (movie as any).movie_id)}
+      activeOpacity={0.7}
+    >
+      {posterUri ? (
+        <ImageBackground
+          source={{ uri: posterUri }}
+          style={styles.poster}
+          imageStyle={styles.posterImage}
+        />
+      ) : (
+        <View style={styles.fallbackContainer}>
+          <Text style={styles.fallbackText}>{movie.title || 'No Title'}</Text>
         </View>
-      </ImageBackground>
+      )}
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    width: 127,
-    height: 191,
-    marginRight: 16,
+    width: 130,
+    height: 200,
+    marginRight: 15,
+    borderRadius: 12,
+    backgroundColor: '#1A1A1A', // 底色，防止加载时闪烁
+    overflow: 'hidden',
   },
   poster: {
     flex: 1,
-    justifyContent: 'flex-end',
   },
   posterImage: {
-    borderRadius: 16,
+    borderRadius: 12,
   },
-  overlay: {
-    padding: 10,
-  },
-  rankingContainer: {
-    width: 40,
-    height: 40,
+  fallbackContainer: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'absolute',
-    bottom: -15,
-    left: -10,
+    padding: 10,
   },
-  rankingText: {
-    color: '#FFD700',
-    fontSize: 24,
-    fontWeight: '900',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: -1, height: 1 },
-    textShadowRadius: 10,
-  },
+  fallbackText: {
+    color: '#9CA3AF',
+    fontSize: 12,
+    textAlign: 'center',
+  }
 });
 
 export default TrendingCard;

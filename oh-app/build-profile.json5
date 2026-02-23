@@ -6,11 +6,11 @@
         "material": {
           "certpath": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B1586F70656E8F19302C504E2833E9CB1860CE057F06572A11D4654B99F7952D061DD413A9E179C",
+          "keyPassword": "0000001B29B2BEEBCD1BC442D7E38A5979CF1C51E05057B6CAE87060455B5113E8D45F37F29996B00BA9E0",
           "profile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.p7b",
           "signAlg": "SHA256withECDSA",
           "storeFile": "C:/Users/chens/.ohos/config/openharmony/default_oh-app_E6rWqSqakrTdY3HnE5W9Aa1kcC5CwpwFALGPM-AL_8U=.p12",
-          "storePassword": "0000001B8E9963FCC59489822543E66A2AB3D0DD31B3A24F429EB8ECCEC765FB3311FB1BB11DEFBDE56513"
+          "storePassword": "0000001B4DBD86BA2A0EE0D3ED07BF1DCFBF687C33D516EC323198AA10ADDC382D47A81D4DB928F2462D19"
         }
       }
     ],
