@@ -20,12 +20,13 @@
 - [x] 移植 API 服务 (api.ts, appwrite.ts, usefetch.ts)
 - [x] **验证点：** 在 HarmonyOS 端成功打印出 Appwrite 返回的电影列表数据
 
-### Phase 3: 路由与资源管理 🟡
-- [ ] 转换 Expo Router 为 React Navigation
-- [x] 静态资源 (Icons/Images) 适配
-- [ ] **验证点：** 底部 Tab 栏正常显示，点击可切换页面
+### Phase 3: 路由与资源管理 🟢
+- [x] 转换 Expo Router 为 React Navigation (Tab + Stack)
+- [x] 静态资源 (Icons/Images) 适配与常量定义
+- [x] 创建核心页面占位组件 (Home, Search, Save, Profile, Details)
+- [x] **验证点：** 底部 Tab 栏正常显示，点击可切换页面，App 基础导航框架已打通
 
-### Phase 4: UI 组件全量开发 ⚪
+### Phase 4: UI 组件全量开发 🟡
 - [ ] `MovieCard` 渲染
 - [ ] `TrendingCard` 复杂列表实现
 - [ ] 详情页布局移植
