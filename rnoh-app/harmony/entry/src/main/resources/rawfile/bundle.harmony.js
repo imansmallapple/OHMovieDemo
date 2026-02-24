@@ -1464,14 +1464,10 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   _$$_REQUIRE(_dependencyMap[0], "react-native-url-polyfill/auto");
   var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
   var _App = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[3], "./app/App"));
-  /**
-   * @format
-   */
-
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[4], "./app.json").name, function () {
     return _App.default;
   });
-},0,[1,2,4,536,550],"index.js");
+},0,[1,2,4,536,567],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   if (_reactNative.Platform.OS !== 'web') {
@@ -126338,499 +126334,12646 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     value: true
   });
   exports.default = void 0;
-  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
-  var _reactnativeLogo = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[3], "./images/reactnative-logo.png"));
-  var _oniroLogo = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[4], "./images/oniro-logo.png"));
-  var _openharmonyLogo = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[5], "./images/openharmony-logo.png"));
-  var _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\App.tsx";
+  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _HomeScreen = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[4], "./screens/HomeScreen"));
+  var _SearchScreen = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[5], "./screens/SearchScreen"));
+  var _SaveScreen = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[6], "./screens/SaveScreen"));
+  var _ProfileScreen = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[7], "./screens/ProfileScreen"));
+  var _MovieDetailsScreen = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[8], "./screens/MovieDetailsScreen"));
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\App.tsx";
   function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(e) { return e ? t : r; })(e); }
   function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-
-  /**
-   * Main application component.
-   * Displays a welcome screen with animated logos and a carousel of screens.
-   * @returns {JSX.Element} The rendered App component.
-   */
-  function App() {
-    // Animated value for sliding animation of the logo container
-    var slideAnim = (0, _react.useRef)(new _reactNative.Animated.Value(screenWidth)).current;
-
-    // Reference to the ScrollView used for the carousel
-    var carouselRef = (0, _react.useRef)(null);
-
-    /**
-     * useEffect hook to start the sliding animation when the component mounts.
-     */
-    (0, _react.useEffect)(function () {
-      _reactNative.Animated.timing(slideAnim, {
-        toValue: 0,
-        // Slide to the initial position
-        duration: 200,
-        // Animation duration in milliseconds
-        useNativeDriver: true // Use native driver for better performance
-      }).start();
-    }, [slideAnim]);
-
-    /**
-     * Handles the press event on a logo.
-     * Scrolls the carousel to the corresponding page based on the logo pressed.
-     * @param {string} logoName - The name of the logo pressed.
-     */
-    var handleLogoPress = function handleLogoPress(logoName) {
-      var _carouselRef$current;
-      var pageIndex = 0;
-
-      // Determine the page index based on the logo name
-      if (logoName === "react-native") {
-        pageIndex = 0;
-      } else if (logoName === "oniro") {
-        pageIndex = 1;
-      } else if (logoName === "open-harmony") {
-        pageIndex = 2;
-      }
-
-      // Scroll the carousel to the selected page
-      (_carouselRef$current = carouselRef.current) == null ? void 0 : _carouselRef$current.scrollTo({
-        x: pageIndex * screenWidth,
-        animated: true
-      });
-      console.log(`${logoName} pressed, scrolling to page ${pageIndex}`);
-    };
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsxs)(_reactNative.SafeAreaView, {
-      style: _$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.safeArea,
-      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsxs)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.topContainer,
-        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsxs)(_reactNative.Text, {
-          style: _$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.titleText,
-          children: ["Welcome to React Native", "\n", "for Open Harmony"]
-        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_reactNative.Animated.View, {
-          pointerEvents: "box-none",
-          style: [_$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.logoContainer, {
-            transform: [{
-              translateX: slideAnim
+  var CustomTabBar = function CustomTabBar(_ref) {
+    var currentTab = _ref.currentTab,
+      onTabPress = _ref.onTabPress;
+    var tabs = [{
+      name: 'Home',
+      icon: _$$_REQUIRE(_dependencyMap[9], "./constants/icons").icons.home
+    }, {
+      name: 'Search',
+      icon: _$$_REQUIRE(_dependencyMap[9], "./constants/icons").icons.search
+    }, {
+      name: 'Save',
+      icon: _$$_REQUIRE(_dependencyMap[9], "./constants/icons").icons.save
+    }, {
+      name: 'Profile',
+      icon: _$$_REQUIRE(_dependencyMap[9], "./constants/icons").icons.person
+    }];
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+      style: styles.tabBar,
+      children: tabs.map(function (tab) {
+        return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+          onPress: function onPress() {
+            return onTabPress(tab.name);
+          },
+          style: styles.tabItem,
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.Image, {
+            source: tab.icon,
+            style: [styles.tabIcon, {
+              tintColor: currentTab === tab.name ? '#FFD700' : '#9CA3AF'
             }]
-          }],
-          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsxs)(_reactNative.View, {
-            style: _$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.logoContainer,
-            children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[8], "./components/LogoBox").LogoBox, {
-              source: _reactnativeLogo.default,
-              name: "react-native",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 210,
-                tintColor: 'rgb(5 , 165, 209)'
-              }
-            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[8], "./components/LogoBox").LogoBox, {
-              source: _oniroLogo.default,
-              name: "oniro",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 160
-              }
-            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[8], "./components/LogoBox").LogoBox, {
-              source: _openharmonyLogo.default,
-              name: "open-harmony",
-              onPress: handleLogoPress,
-              imageStyle: {
-                width: 330
-              }
-            })]
           })
+        }, tab.name);
+      })
+    });
+  };
+  function App() {
+    var _useState = (0, _react.useState)('Home'),
+      _useState2 = (0, _slicedToArray2.default)(_useState, 2),
+      currentTab = _useState2[0],
+      setCurrentTab = _useState2[1];
+    var _useState3 = (0, _react.useState)(null),
+      _useState4 = (0, _slicedToArray2.default)(_useState3, 2),
+      selectedMovieId = _useState4[0],
+      setSelectedMovieId = _useState4[1];
+    var _useState5 = (0, _react.useState)(false),
+      _useState6 = (0, _slicedToArray2.default)(_useState5, 2),
+      showDetails = _useState6[0],
+      setShowDetails = _useState6[1];
+    var navigateToMovie = function navigateToMovie(id) {
+      setSelectedMovieId(id);
+      setShowDetails(true);
+    };
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.StatusBar, {
+        barStyle: "light-content",
+        backgroundColor: "#09090E"
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.content,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: {
+            flex: 1,
+            display: currentTab === 'Home' ? 'flex' : 'none'
+          },
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_HomeScreen.default, {
+            onSearchPress: function onSearchPress() {
+              return setCurrentTab('Search');
+            },
+            onMoviePress: navigateToMovie
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: {
+            flex: 1,
+            display: currentTab === 'Search' ? 'flex' : 'none'
+          },
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_SearchScreen.default, {
+            onMoviePress: navigateToMovie
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: {
+            flex: 1,
+            display: currentTab === 'Save' ? 'flex' : 'none'
+          },
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_SaveScreen.default, {
+            onMoviePress: navigateToMovie,
+            isVisible: currentTab === 'Save' && !showDetails
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: {
+            flex: 1,
+            display: currentTab === 'Profile' ? 'flex' : 'none'
+          },
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_ProfileScreen.default, {})
         })]
-      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[7], "./App.styles").appStyles.bottomContainer,
-        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsxs)(_$$_REQUIRE(_dependencyMap[9], "./components/Carousel").Carousel, {
-          carouselRef: carouselRef,
-          children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[10], "./screens/Screen1").Screen1, {}), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[11], "./screens/Screen2").Screen2, {}), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[12], "./screens/Screen3").Screen3, {})]
+      }), !showDetails && /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(CustomTabBar, {
+        currentTab: currentTab,
+        onTabPress: setCurrentTab
+      }), showDetails && selectedMovieId && /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+        style: _reactNative.StyleSheet.absoluteFill,
+        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_MovieDetailsScreen.default, {
+          movieId: selectedMovieId,
+          onBack: function onBack() {
+            return setShowDetails(false);
+          }
         })
       })]
     });
   }
-  var _default = exports.default = App;
-},536,[42,2,4,537,538,539,91,540,541,543,545,548,549],"app\\App.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
-    "__packager_asset": true,
-    "httpServerLocation": "/assets/app/images",
-    "width": 947,
-    "height": 248,
-    "scales": [1],
-    "hash": "ab8c6dcd2e30b6a868b3bfa28a23850b",
-    "name": "reactnative-logo",
-    "type": "png"
-  });
-},537,[443],"app\\images\\reactnative-logo.png");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
-    "__packager_asset": true,
-    "httpServerLocation": "/assets/app/images",
-    "width": 439,
-    "height": 153,
-    "scales": [1],
-    "hash": "97322b91359901fa556152e693ea15f4",
-    "name": "oniro-logo",
-    "type": "png"
-  });
-},538,[443],"app\\images\\oniro-logo.png");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
-    "__packager_asset": true,
-    "httpServerLocation": "/assets/app/images",
-    "width": 1600,
-    "height": 600,
-    "scales": [1],
-    "hash": "d62fa3af20cdd9c0a5a0a8d34bedb76f",
-    "name": "openharmony-logo",
-    "type": "png"
-  });
-},539,[443],"app\\images\\openharmony-logo.png");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.linearGradientColors = exports.appStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var linearGradientColors = exports.linearGradientColors = ['rgb(255,255,255)', 'rgb(43, 148, 177)'];
-  var appStyles = exports.appStyles = _reactNative.StyleSheet.create({
-    linearGradient: {
-      flex: 1
-    },
-    safeArea: {
-      flex: 1,
-      backgroundColor: 'rgb(43, 133, 158)'
-    },
-    topContainer: {
-      paddingHorizontal: 32,
-      paddingTop: 32
-    },
-    bottomContainer: {
-      flex: 1
-    },
-    logoContainer: {
-      flexDirection: 'column'
-    },
-    titleText: {
-      fontSize: 24,
-      fontWeight: 'bold',
-      color: '#fff',
-      textAlign: 'center',
-      marginBottom: 24,
-      textShadowColor: 'rgba(0, 0, 0, 0.5)',
-      textShadowOffset: {
-        width: 1,
-        height: 1
-      },
-      textShadowRadius: 1
-    }
-  });
-},540,[2],"app\\App.styles.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.LogoBox = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\LogoBox.tsx";
-  var LogoBox = exports.LogoBox = function LogoBox(_ref) {
-    var source = _ref.source,
-      name = _ref.name,
-      onPress = _ref.onPress,
-      imageStyle = _ref.imageStyle;
-    var handlePress = function handlePress(event) {
-      onPress(name);
-    };
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Pressable, {
-      style: function style(_ref2) {
-        var pressed = _ref2.pressed;
-        return [_$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.container, pressed && _$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.containerPressed, pressed && _$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.containerPressedTransform];
-      },
-      onPress: handlePress,
-      children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Image, {
-        style: [_$$_REQUIRE(_dependencyMap[4], "./LogoBox.styles").logoBoxStyles.image, imageStyle],
-        source: source
-      })
-    });
-  };
-},541,[4,42,2,91,542],"app\\components\\LogoBox.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.logoBoxStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var logoBoxStyles = exports.logoBoxStyles = _reactNative.StyleSheet.create({
+  var styles = _reactNative.StyleSheet.create({
     container: {
-      backgroundColor: 'rgb(230, 248, 253)',
-      width: '100%',
-      height: 80,
-      overflow: 'hidden',
-      marginBottom: 16,
+      flex: 1,
+      backgroundColor: '#09090E'
+    },
+    content: {
+      flex: 1
+    },
+    tabBar: {
+      flexDirection: 'row',
+      height: 70,
+      backgroundColor: '#0F0F14',
+      borderTopWidth: 1,
+      borderTopColor: '#1A1A1A',
+      paddingBottom: 20
+    },
+    tabItem: {
+      flex: 1,
       alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 16,
-      // Shadow for iOS
-      shadowColor: '#000',
-      shadowOpacity: 0.25,
-      shadowOffset: {
-        width: 0,
-        height: 2
-      },
-      shadowRadius: 3.84,
-      // Shadow for Android
-      elevation: 5
+      justifyContent: 'center'
     },
-    containerPressed: {
-      backgroundColor: 'white',
-      shadowOpacity: 0.1,
-      shadowOffset: {
-        width: 0,
-        height: 1
-      },
-      shadowRadius: 2,
-      elevation: 2
-    },
-    containerPressedTransform: {
-      transform: [{
-        scale: 0.98
-      }]
-    },
-    image: {
-      resizeMode: 'contain',
-      backgroundColor: 'transparent'
+    tabIcon: {
+      width: 24,
+      height: 24
     }
   });
-},542,[2],"app\\components\\LogoBox.styles.ts");
+  var _default = exports.default = App;
+},536,[4,25,42,2,537,562,563,565,566,539,91],"app\\App.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Carousel = void 0;
-  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
-  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  exports.default = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[3], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _SearchBar = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[5], "../components/SearchBar"));
+  var _MovieCard = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[6], "../components/MovieCard"));
+  var _TrendingCard = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[7], "../components/TrendingCard"));
   var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\Carousel.tsx";
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\HomeScreen.tsx";
   function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(e) { return e ? t : r; })(e); }
   function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-
-  /**
-   * Props for the Carousel component.
-   */
-
-  /**
-   * A horizontal carousel component with pagination dots.
-   * 
-   * @param {CarouselProps} props - The props for the Carousel component.
-   * @returns {JSX.Element} The rendered Carousel component.
-   */
-  var Carousel = exports.Carousel = function Carousel(_ref) {
-    var carouselRef = _ref.carouselRef,
-      children = _ref.children;
-    // State to track the currently active page in the carousel.
-    var _useState = (0, _react.useState)(0),
+  var getMovieId = function getMovieId(m) {
+    return (m == null ? void 0 : m.movie_id) || (m == null ? void 0 : m.id);
+  };
+  var HomeScreen = function HomeScreen(_ref) {
+    var onSearchPress = _ref.onSearchPress,
+      onMoviePress = _ref.onMoviePress;
+    var _useState = (0, _react.useState)([]),
       _useState2 = (0, _slicedToArray2.default)(_useState, 2),
-      activePage = _useState2[0],
-      setActivePage = _useState2[1];
+      displayTrending = _useState2[0],
+      setDisplayTrending = _useState2[1];
+    var _useState3 = (0, _react.useState)([]),
+      _useState4 = (0, _slicedToArray2.default)(_useState3, 2),
+      latestMovies = _useState4[0],
+      setLatestMovies = _useState4[1];
+    var _useState5 = (0, _react.useState)(true),
+      _useState6 = (0, _slicedToArray2.default)(_useState5, 2),
+      isLoading = _useState6[0],
+      setIsLoading = _useState6[1];
+    (0, _react.useEffect)(function () {
+      var initData = /*#__PURE__*/function () {
+        var _ref2 = (0, _asyncToGenerator2.default)(function* () {
+          setIsLoading(true);
+          try {
+            var _yield$Promise$all = yield Promise.all([(0, _$$_REQUIRE(_dependencyMap[8], "../services/appwrite").getTrendingMovies)().catch(function () {
+                return [];
+              }), (0, _$$_REQUIRE(_dependencyMap[9], "../services/api").fetchTrendingMovies)().catch(function () {
+                return [];
+              }), (0, _$$_REQUIRE(_dependencyMap[9], "../services/api").fetchMovies)({
+                query: ""
+              }).catch(function () {
+                return [];
+              })]),
+              _yield$Promise$all2 = (0, _slicedToArray2.default)(_yield$Promise$all, 3),
+              appwriteRes = _yield$Promise$all2[0],
+              tmdbTrendRes = _yield$Promise$all2[1],
+              latestRes = _yield$Promise$all2[2];
 
-    /**
-     * Handles the scroll event of the carousel and updates the active page.
-     * 
-     * @param {NativeSyntheticEvent<NativeScrollEvent>} event - The scroll event.
-     */
-    var handleCarouselScroll = function handleCarouselScroll(event) {
-      var x = event.nativeEvent.contentOffset.x; // Get the horizontal scroll position.
-      var currentPage = Math.round(x / screenWidth); // Calculate the current page based on scroll position.
-      setActivePage(currentPage); // Update the active page state.
-    };
+            // 1. 强力去重与聚合逻辑
+            var seenIds = new Set();
+            var finalTrending = [];
 
-    // Calculate the total number of pages based on the number of children.
-    var numPages = _react.default.Children.count(children);
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime").jsxs)(_reactNative.View, {
-      style: _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.container,
-      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime").jsx)(_reactNative.ScrollView, {
-        ref: carouselRef,
-        horizontal: true,
-        pagingEnabled: true,
-        onScroll: handleCarouselScroll,
-        scrollEventThrottle: 16,
-        showsHorizontalScrollIndicator: false,
-        children: children
-      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime").jsx)(_reactNative.View, {
-        style: _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.dotContainer,
-        children: Array.from({
-          length: numPages
-        }).map(function (_, index) {
-          return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime").jsx)(_reactNative.View, {
-            style: [_$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.dot, activePage === index && _$$_REQUIRE(_dependencyMap[5], "./Carousel.styles").carouselStyles.activeDot // Highlight the active dot.
-            ]
-          }, index);
+            // 优先放入 Appwrite 数据
+            (appwriteRes || []).forEach(function (m) {
+              var mid = getMovieId(m);
+              if (mid && !seenIds.has(mid)) {
+                seenIds.add(mid);
+                finalTrending.push(m);
+              }
+            });
+
+            // 用 TMDB 数据补齐
+            (tmdbTrendRes || []).forEach(function (m) {
+              var mid = getMovieId(m);
+              if (mid && !seenIds.has(mid) && finalTrending.length < 10) {
+                seenIds.add(mid);
+                finalTrending.push(m);
+              }
+            });
+            setDisplayTrending(finalTrending);
+            setLatestMovies(latestRes || []);
+          } catch (e) {
+            console.error('Data Init Error:', e);
+          } finally {
+            setIsLoading(false);
+          }
+        });
+        return function initData() {
+          return _ref2.apply(this, arguments);
+        };
+      }();
+      initData();
+    }, []);
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.Image, {
+        source: _$$_REQUIRE(_dependencyMap[11], "../constants/images").images.bg,
+        style: styles.background,
+        resizeMode: "cover"
+      }), isLoading ? /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.ActivityIndicator, {
+        color: "#FFD700",
+        style: {
+          flex: 1
+        }
+      }) : /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.FlatList, {
+        data: latestMovies,
+        keyExtractor: function keyExtractor(item) {
+          var _item$id;
+          return ((_item$id = item.id) == null ? void 0 : _item$id.toString()) || Math.random().toString();
+        },
+        numColumns: 3,
+        columnWrapperStyle: styles.columnWrapper,
+        contentContainerStyle: styles.listContent,
+        showsVerticalScrollIndicator: false,
+        ListHeaderComponent: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsxs)(_reactNative.View, {
+          style: styles.header,
+          children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.Image, {
+            source: _$$_REQUIRE(_dependencyMap[12], "../constants/icons").icons.logo,
+            style: styles.logo
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_SearchBar.default, {
+            placeholder: "Search for a movie",
+            onPress: onSearchPress
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsxs)(_reactNative.View, {
+            style: styles.section,
+            children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.Text, {
+              style: styles.sectionTitle,
+              children: "Trending Movies"
+            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.FlatList, {
+              horizontal: true,
+              data: displayTrending,
+              keyExtractor: function keyExtractor(item, index) {
+                return `${getMovieId(item)}-${index}`;
+              },
+              renderItem: function renderItem(_ref3) {
+                var item = _ref3.item;
+                return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_TrendingCard.default, {
+                  movie: item,
+                  onPress: onMoviePress
+                });
+              },
+              showsHorizontalScrollIndicator: false,
+              contentContainerStyle: styles.horizontalList
+            })]
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.sectionTitle,
+            children: "Latest Movies"
+          })]
+        }),
+        renderItem: function renderItem(_ref4) {
+          var item = _ref4.item;
+          return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_MovieCard.default, Object.assign({}, item, {
+            onPress: onMoviePress
+          }));
+        },
+        ListFooterComponent: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: {
+            height: 120
+          }
         })
       })]
     });
   };
-},543,[4,25,42,2,91,544],"app\\components\\Carousel.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.carouselStyles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var carouselStyles = exports.carouselStyles = _reactNative.StyleSheet.create({
+  var styles = _reactNative.StyleSheet.create({
     container: {
       flex: 1,
-      marginTop: 16
+      backgroundColor: '#09090E'
     },
-    dotContainer: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      marginVertical: 16
+    background: {
+      position: 'absolute',
+      width: '100%',
+      height: 300,
+      zIndex: 0
     },
-    dot: {
-      width: 10,
-      height: 10,
-      borderRadius: 5,
-      marginHorizontal: 4,
-      backgroundColor: 'rgb(207, 237, 245)'
+    listContent: {
+      paddingHorizontal: 20
     },
-    activeDot: {
-      backgroundColor: 'rgb(21, 99, 121)'
+    header: {
+      marginTop: 60,
+      marginBottom: 20,
+      alignItems: 'center'
+    },
+    logo: {
+      width: 48,
+      height: 40,
+      marginBottom: 20
+    },
+    section: {
+      width: '100%',
+      marginVertical: 10
+    },
+    sectionTitle: {
+      color: '#FFFFFF',
+      fontSize: 20,
+      fontWeight: 'bold',
+      alignSelf: 'flex-start',
+      marginTop: 20,
+      marginBottom: 15
+    },
+    horizontalList: {
+      paddingRight: 20
+    },
+    columnWrapper: {
+      justifyContent: 'space-between',
+      marginBottom: 15
     }
   });
-},544,[2],"app\\components\\Carousel.styles.ts");
+  var _default = exports.default = HomeScreen;
+},537,[4,84,25,42,2,538,548,549,550,557,91,558,539],"app\\screens\\HomeScreen.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Screen1 = void 0;
+  exports.default = void 0;
   var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
   var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\Screen1.tsx"; // screens/Screen1.tsx
-  var Screen1 = exports.Screen1 = function Screen1() {
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(214, 244, 252)",
-      title: "React Native",
-      children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.Text, {
-        children: ["React Native is an open-source framework developed by Facebook that allows developers to build mobile applications using JavaScript and React. It provides a native look and feel by rendering components with native APIs, resulting in high performance and a smooth user experience across both iOS and Android devices.", "\n\n", "One of the key benefits of React Native is its ability to share code between platforms. Developers can write a single codebase that works on multiple mobile operating systems, significantly reducing development time and maintenance costs. This cross-platform approach fosters faster innovation and easier updates for mobile apps."]
-      })
-    });
-  };
-},545,[4,42,2,91,546],"app\\screens\\Screen1.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Screen = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\Screen.tsx";
-  /**
-   * Props for the Screen component.
-   * @property {string} backgroundColor - The background color of the screen.
-   * @property {string} title - The title text displayed at the top of the screen.
-   * @property {React.ReactNode} children - The content to be displayed within the screen.
-   */
-  /**
-   * A reusable Screen component that provides a styled container with a title and content.
-   * @param {ScreenProps} props - The props for the Screen component.
-   * @returns {JSX.Element} The rendered Screen component.
-   */
-  var Screen = exports.Screen = function Screen(_ref) {
-    var backgroundColor = _ref.backgroundColor,
-      title = _ref.title,
-      children = _ref.children;
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\SearchBar.tsx";
+  var SearchBar = function SearchBar(_ref) {
+    var placeholder = _ref.placeholder,
+      value = _ref.value,
+      onChangeText = _ref.onChangeText,
+      onPress = _ref.onPress;
     return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
-      style: [_$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.screen, {
-        backgroundColor: backgroundColor
-      }],
-      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
-        style: _$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.titleText,
-        children: title
-      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
-        style: _$$_REQUIRE(_dependencyMap[4], "./Screen.styles").styles.contentText,
-        children: children
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.searchWrapper,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Image, {
+          source: _$$_REQUIRE(_dependencyMap[4], "../constants/icons").icons.search,
+          style: styles.searchIcon
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TextInput, {
+          style: styles.input,
+          placeholder: placeholder,
+          placeholderTextColor: "#9CA3AF",
+          value: value,
+          onChangeText: onChangeText
+        })]
+      }), onPress && /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+        onPress: onPress
       })]
     });
   };
-},546,[4,42,2,91,547],"app\\components\\Screen.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.styles = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var screenWidth = _reactNative.Dimensions.get('window').width;
-  var styles = exports.styles = _reactNative.StyleSheet.create({
-    screen: {
-      width: screenWidth,
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: '#0F0F14',
+      borderRadius: 12,
+      paddingHorizontal: 15,
+      height: 50,
+      marginVertical: 10,
+      borderWidth: 1,
+      borderColor: '#1A1A1A'
+    },
+    searchWrapper: {
       flex: 1,
-      padding: 16
+      flexDirection: 'row',
+      alignItems: 'center'
     },
-    screenContent: {
-      flex: 1
+    searchIcon: {
+      width: 20,
+      height: 20,
+      tintColor: '#FFD700',
+      marginRight: 10
     },
-    titleText: {
-      fontSize: 20,
-      fontWeight: 'bold',
-      color: '#000',
-      marginBottom: 8
-    },
-    contentText: {
-      fontSize: 14,
-      color: '#444'
+    input: {
+      flex: 1,
+      color: '#FFFFFF',
+      fontSize: 16
     }
   });
-},547,[2],"app\\components\\Screen.styles.ts");
+  var _default = exports.default = SearchBar;
+},538,[4,42,2,91,539],"app\\components\\SearchBar.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Screen2 = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\Screen2.tsx";
-  var Screen2 = exports.Screen2 = function Screen2() {
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(253, 252, 237)",
-      title: "Oniro",
-      children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.Text, {
-        children: ["Oniro is an Eclipse Foundation Project dedicated to the development of an open source vendor-neutral Operating System (OS) platform. The Oniro Project was established through a collaboration between two global open source foundations: The Eclipse Foundation and The OpenAtom Foundation.", "\n\n", "Leveraging the solid foundation of OpenHarmony, an open source project operated by the OpenAtom Foundation, Oniro builds upon an operating system platform known for its versatility across a wide range of smart devices."]
-      })
-    });
+  exports.icons = void 0;
+  var icons = exports.icons = {
+    home: _$$_REQUIRE(_dependencyMap[0], "../assets/icons/home.png"),
+    search: _$$_REQUIRE(_dependencyMap[1], "../assets/icons/search.png"),
+    person: _$$_REQUIRE(_dependencyMap[2], "../assets/icons/person.png"),
+    logo: _$$_REQUIRE(_dependencyMap[3], "../assets/icons/logo.png"),
+    save: _$$_REQUIRE(_dependencyMap[4], "../assets/icons/save.png"),
+    star: _$$_REQUIRE(_dependencyMap[5], "../assets/icons/star.png"),
+    play: _$$_REQUIRE(_dependencyMap[6], "../assets/icons/play.png"),
+    arrow: _$$_REQUIRE(_dependencyMap[7], "../assets/icons/arrow.png")
   };
-},548,[4,42,2,91,546],"app\\screens\\Screen2.tsx");
+},539,[540,541,542,543,544,545,546,547],"app\\constants\\icons.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 20,
+    "height": 20,
+    "scales": [1],
+    "hash": "2d93d645873cee978e6be45f32f6d563",
+    "name": "home",
+    "type": "png"
+  });
+},540,[443],"app\\assets\\icons\\home.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 20,
+    "height": 20,
+    "scales": [1],
+    "hash": "babed274d0693f17fd5c54bf96bcf3c8",
+    "name": "search",
+    "type": "png"
+  });
+},541,[443],"app\\assets\\icons\\search.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 20,
+    "height": 20,
+    "scales": [1],
+    "hash": "12b12fe899f0291174d5d12baa9fc85a",
+    "name": "person",
+    "type": "png"
+  });
+},542,[443],"app\\assets\\icons\\person.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 59,
+    "height": 43,
+    "scales": [1],
+    "hash": "1b6ec851b8c65a8b37e38167fc4eb76f",
+    "name": "logo",
+    "type": "png"
+  });
+},543,[443],"app\\assets\\icons\\logo.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 20,
+    "height": 20,
+    "scales": [1],
+    "hash": "43779ce88ef1cbb8466d5e08cec5d426",
+    "name": "save",
+    "type": "png"
+  });
+},544,[443],"app\\assets\\icons\\save.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 20,
+    "height": 20,
+    "scales": [1],
+    "hash": "041fc392e488e7853eeca0d4f152d294",
+    "name": "star",
+    "type": "png"
+  });
+},545,[443],"app\\assets\\icons\\star.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 43,
+    "height": 47,
+    "scales": [1],
+    "hash": "4eaac5e03225f22c7e7732c51f33e6f3",
+    "name": "play",
+    "type": "png"
+  });
+},546,[443],"app\\assets\\icons\\play.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/icons",
+    "width": 17,
+    "height": 16,
+    "scales": [1],
+    "hash": "231fc89e83423e0727e7e16abf45eb28",
+    "name": "arrow",
+    "type": "png"
+  });
+},547,[443],"app\\assets\\icons\\arrow.png");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.Screen3 = void 0;
+  exports.default = void 0;
   var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
   var _this = this,
-    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\Screen3.tsx";
-  var Screen3 = exports.Screen3 = function Screen3() {
-    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_$$_REQUIRE(_dependencyMap[4], "../components/Screen").Screen, {
-      backgroundColor: "rgb(226, 253, 240)",
-      title: "Open Harmony",
-      children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.Text, {
-        children: ["OpenHarmony is an innovative open-source distributed operating system that enables seamless connectivity and intelligent collaboration across a wide range of devices. Developed under the guidance of key industry players and the OpenAtom Foundation, it is designed to support everything from smartphones and smart wearables to IoT devices and appliances.", "\n\n", "Its robust architecture facilitates a unified user experience, regardless of the device type, making it a versatile platform for modern smart ecosystems."]
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\MovieCard.tsx";
+  var _Dimensions$get = _reactNative.Dimensions.get('window'),
+    width = _Dimensions$get.width;
+  var ITEM_WIDTH = (width - 60) / 3; // 20px padding * 2 + 10px spacing * 2
+
+  var MovieCard = function MovieCard(props) {
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.TouchableOpacity, {
+      style: [styles.container, {
+        width: ITEM_WIDTH
+      }],
+      onPress: function onPress() {
+        return props.onPress == null ? void 0 : props.onPress(props.id);
+      },
+      activeOpacity: 0.7,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Image, {
+        source: {
+          uri: props.poster_path ? `https://image.tmdb.org/t/p/w500${props.poster_path}` : 'https://placehold.co/600x400/1a1a1a/FFF.png'
+        },
+        style: styles.poster,
+        resizeMode: "cover"
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.info,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.title,
+          numberOfLines: 1,
+          children: props.title
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+          style: styles.ratingRow,
+          children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Image, {
+            source: _$$_REQUIRE(_dependencyMap[4], "../constants/icons").icons.star,
+            style: styles.starIcon
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.ratingText,
+            children: props.vote_average ? props.vote_average.toFixed(1) : 'N/A'
+          })]
+        })]
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      marginBottom: 20
+    },
+    poster: {
+      width: '100%',
+      aspectRatio: 2 / 3,
+      borderRadius: 12,
+      backgroundColor: '#1A1A1A'
+    },
+    info: {
+      marginTop: 8
+    },
+    title: {
+      color: '#FFFFFF',
+      fontSize: 13,
+      fontWeight: '600'
+    },
+    ratingRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginTop: 4
+    },
+    starIcon: {
+      width: 10,
+      height: 10,
+      tintColor: '#FFD700',
+      marginRight: 4
+    },
+    ratingText: {
+      color: '#FFD700',
+      fontSize: 11,
+      fontWeight: 'bold'
+    }
+  });
+  var _default = exports.default = MovieCard;
+},548,[4,42,2,91,539],"app\\components\\MovieCard.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\components\\TrendingCard.tsx";
+  var TrendingCard = function TrendingCard(_ref) {
+    var movie = _ref.movie,
+      _onPress = _ref.onPress;
+    var posterUri = movie.poster_url || (movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : null);
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+      style: styles.container,
+      onPress: function onPress() {
+        return _onPress == null ? void 0 : _onPress(movie.id || movie.movie_id);
+      },
+      activeOpacity: 0.7,
+      children: posterUri ? /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.ImageBackground, {
+        source: {
+          uri: posterUri
+        },
+        style: styles.poster,
+        imageStyle: styles.posterImage
+      }) : /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.View, {
+        style: styles.fallbackContainer,
+        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.fallbackText,
+          children: movie.title || 'No Title'
+        })
       })
     });
   };
-},549,[4,42,2,91,546],"app\\screens\\Screen3.tsx");
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      width: 130,
+      height: 200,
+      marginRight: 15,
+      borderRadius: 12,
+      backgroundColor: '#1A1A1A',
+      // 底色，防止加载时闪烁
+      overflow: 'hidden'
+    },
+    poster: {
+      flex: 1
+    },
+    posterImage: {
+      borderRadius: 12
+    },
+    fallbackContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 10
+    },
+    fallbackText: {
+      color: '#9CA3AF',
+      fontSize: 12,
+      textAlign: 'center'
+    }
+  });
+  var _default = exports.default = TrendingCard;
+},549,[4,42,2,91],"app\\components\\TrendingCard.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.updateSearchCount = exports.getTrendingMovies = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var DATABASE_ID = _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_DATABASE_ID;
+  var COLLECTION_ID = _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_COLLECTION_ID;
+  var client = new (_$$_REQUIRE(_dependencyMap[3], "appwrite").Client)().setEndpoint(_$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_ENDPOINT).setProject(_$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_PROJECT_ID);
+
+  // 强力注入 API Key 到请求头中，绕过 SDK 限制实现特权访问
+  // 注意：这在生产环境下是不安全的，但在您的开发测试中可以解决权限/地域问题
+  client.headers['X-Appwrite-Key'] = _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_API_KEY;
+  var database = new (_$$_REQUIRE(_dependencyMap[3], "appwrite").Databases)(client);
+  var updateSearchCount = exports.updateSearchCount = /*#__PURE__*/function () {
+    var _ref = (0, _asyncToGenerator2.default)(function* (query, movie) {
+      try {
+        var result = yield database.listDocuments(DATABASE_ID, COLLECTION_ID, [_$$_REQUIRE(_dependencyMap[3], "appwrite").Query.equal("searchTerm", query)]);
+        if (result.total > 0) {
+          var existingMovie = result.documents[0];
+          yield database.updateDocument(DATABASE_ID, COLLECTION_ID, existingMovie.$id, {
+            count: existingMovie.count + 1
+          });
+        } else {
+          yield database.createDocument(DATABASE_ID, COLLECTION_ID, _$$_REQUIRE(_dependencyMap[3], "appwrite").ID.unique(), {
+            searchTerm: query,
+            movie_id: movie.id,
+            title: movie.title,
+            count: 1,
+            poster_url: `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+          });
+        }
+      } catch (error) {
+        console.error("Error updating search count:", error);
+        throw error;
+      }
+    });
+    return function updateSearchCount(_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var getTrendingMovies = exports.getTrendingMovies = /*#__PURE__*/function () {
+    var _ref2 = (0, _asyncToGenerator2.default)(function* () {
+      try {
+        console.log('Fetching Appwrite Trending from:', _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_ENDPOINT);
+        var result = yield database.listDocuments(DATABASE_ID, COLLECTION_ID, [_$$_REQUIRE(_dependencyMap[3], "appwrite").Query.limit(5), _$$_REQUIRE(_dependencyMap[3], "appwrite").Query.orderDesc("count")]);
+        return result.documents;
+      } catch (error) {
+        console.error('Appwrite Trending Error:', error.message);
+        return undefined;
+      }
+    });
+    return function getTrendingMovies() {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+},550,[4,84,551,552],"app\\services\\appwrite.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.CONFIG = void 0;
+  var CONFIG = exports.CONFIG = {
+    MOVIE_API_KEY: "5f57a33439d1b2a81fcdc9c96a1e56c3",
+    APPWRITE_PROJECT_ID: "13854041061",
+    APPWRITE_DATABASE_ID: "699c220e00012c539004",
+    APPWRITE_COLLECTION_ID: "movies_col",
+    APPWRITE_ENDPOINT: "https://nyc.cloud.appwrite.io/v1",
+    APPWRITE_API_KEY: "standard_b4b5479cfa6715c402ba28858602f7fa1c36faca0e1e9262308909c1821905c3db7029d5236f7d217d73b4f0b0b31d3e912e5a15c64f5323bfe65c12fd1bb70fe032a704fe07c1c2f046e1e1dd1791c0043358436a4eab7dca94c4ad0c3557d849fc070d891cfb3145e565e12188f98a719519f6bfcbe9663bdebbfb194b0caa"
+  };
+},551,[],"app\\config.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  'use strict';
+
+  function _callSuper(t, o, e) { return o = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/getPrototypeOf")(o), _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/possibleConstructorReturn")(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/getPrototypeOf")(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _interopDefaultLegacy(e) {
+    return e && typeof e === 'object' && 'default' in e ? e : {
+      'default': e
+    };
+  }
+  var JSONbigModule__default = /*#__PURE__*/_interopDefaultLegacy(_$$_REQUIRE(_dependencyMap[2], "json-bigint"));
+
+  /******************************************************************************
+  Copyright (c) Microsoft Corporation.
+  
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted.
+  
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+  REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+  AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+  INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+  LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+  OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+  PERFORMANCE OF THIS SOFTWARE.
+  ***************************************************************************** */
+
+  function __awaiter(thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  }
+  function __classPrivateFieldGet(receiver, state, kind, f) {
+    if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
+    if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
+    return kind === "m" ? f : kind === "a" ? f.call(receiver) : f ? f.value : state.get(receiver);
+  }
+  var JSONbig$1 = JSONbigModule__default["default"]({
+    useNativeBigInt: true
+  });
+  /**
+   * Helper class to generate query strings.
+   */
+  var Query = /*#__PURE__*/function () {
+    /**
+     * Constructor for Query class.
+     *
+     * @param {string} method
+     * @param {AttributesTypes} attribute
+     * @param {QueryTypes} values
+     */
+    function Query(method, attribute, values) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Query);
+      this.method = method;
+      this.attribute = attribute;
+      if (values !== undefined) {
+        if (Array.isArray(values)) {
+          this.values = values;
+        } else {
+          this.values = [values];
+        }
+      }
+    }
+    /**
+     * Convert the query object to a JSON string.
+     *
+     * @returns {string}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Query, [{
+      key: "toString",
+      value: function toString() {
+        return JSONbig$1.stringify({
+          method: this.method,
+          attribute: this.attribute,
+          values: this.values
+        });
+      }
+    }]);
+  }();
+  /**
+   * Filter resources where attribute is equal to value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.equal = function (attribute, value) {
+    return new Query("equal", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is not equal to value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.notEqual = function (attribute, value) {
+    return new Query("notEqual", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute matches a regular expression pattern.
+   *
+   * @param {string} attribute The attribute to filter on.
+   * @param {string} pattern The regular expression pattern to match.
+   * @returns {string}
+   */
+  Query.regex = function (attribute, pattern) {
+    return new Query("regex", attribute, pattern).toString();
+  };
+  /**
+   * Filter resources where attribute is less than value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.lessThan = function (attribute, value) {
+    return new Query("lessThan", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is less than or equal to value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.lessThanEqual = function (attribute, value) {
+    return new Query("lessThanEqual", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is greater than value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.greaterThan = function (attribute, value) {
+    return new Query("greaterThan", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is greater than or equal to value.
+   *
+   * @param {string} attribute
+   * @param {QueryTypes} value
+   * @returns {string}
+   */
+  Query.greaterThanEqual = function (attribute, value) {
+    return new Query("greaterThanEqual", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is null.
+   *
+   * @param {string} attribute
+   * @returns {string}
+   */
+  Query.isNull = function (attribute) {
+    return new Query("isNull", attribute).toString();
+  };
+  /**
+   * Filter resources where attribute is not null.
+   *
+   * @param {string} attribute
+   * @returns {string}
+   */
+  Query.isNotNull = function (attribute) {
+    return new Query("isNotNull", attribute).toString();
+  };
+  /**
+   * Filter resources where the specified attributes exist.
+   *
+   * @param {string[]} attributes The list of attributes that must exist.
+   * @returns {string}
+   */
+  Query.exists = function (attributes) {
+    return new Query("exists", undefined, attributes).toString();
+  };
+  /**
+   * Filter resources where the specified attributes do not exist.
+   *
+   * @param {string[]} attributes The list of attributes that must not exist.
+   * @returns {string}
+   */
+  Query.notExists = function (attributes) {
+    return new Query("notExists", undefined, attributes).toString();
+  };
+  /**
+   * Filter resources where attribute is between start and end (inclusive).
+   *
+   * @param {string} attribute
+   * @param {string | number | bigint} start
+   * @param {string | number | bigint} end
+   * @returns {string}
+   */
+  Query.between = function (attribute, start, end) {
+    return new Query("between", attribute, [start, end]).toString();
+  };
+  /**
+   * Filter resources where attribute starts with value.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.startsWith = function (attribute, value) {
+    return new Query("startsWith", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute ends with value.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.endsWith = function (attribute, value) {
+    return new Query("endsWith", attribute, value).toString();
+  };
+  /**
+   * Specify which attributes should be returned by the API call.
+   *
+   * @param {string[]} attributes
+   * @returns {string}
+   */
+  Query.select = function (attributes) {
+    return new Query("select", undefined, attributes).toString();
+  };
+  /**
+   * Filter resources by searching attribute for value.
+   * A fulltext index on attribute is required for this query to work.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.search = function (attribute, value) {
+    return new Query("search", attribute, value).toString();
+  };
+  /**
+   * Sort results by attribute descending.
+   *
+   * @param {string} attribute
+   * @returns {string}
+   */
+  Query.orderDesc = function (attribute) {
+    return new Query("orderDesc", attribute).toString();
+  };
+  /**
+   * Sort results by attribute ascending.
+   *
+   * @param {string} attribute
+   * @returns {string}
+   */
+  Query.orderAsc = function (attribute) {
+    return new Query("orderAsc", attribute).toString();
+  };
+  /**
+   * Sort results randomly.
+   *
+   * @returns {string}
+   */
+  Query.orderRandom = function () {
+    return new Query("orderRandom").toString();
+  };
+  /**
+   * Return results after documentId.
+   *
+   * @param {string} documentId
+   * @returns {string}
+   */
+  Query.cursorAfter = function (documentId) {
+    return new Query("cursorAfter", undefined, documentId).toString();
+  };
+  /**
+   * Return results before documentId.
+   *
+   * @param {string} documentId
+   * @returns {string}
+   */
+  Query.cursorBefore = function (documentId) {
+    return new Query("cursorBefore", undefined, documentId).toString();
+  };
+  /**
+   * Return only limit results.
+   *
+   * @param {number} limit
+   * @returns {string}
+   */
+  Query.limit = function (limit) {
+    return new Query("limit", undefined, limit).toString();
+  };
+  /**
+   * Filter resources by skipping the first offset results.
+   *
+   * @param {number} offset
+   * @returns {string}
+   */
+  Query.offset = function (offset) {
+    return new Query("offset", undefined, offset).toString();
+  };
+  /**
+   * Filter resources where attribute contains the specified value.
+   * For string attributes, checks if the string contains the substring.
+   *
+   * Note: For array attributes, use {@link containsAny} or {@link containsAll} instead.
+   * @param {string} attribute
+   * @param {string | string[]} value
+   * @returns {string}
+   */
+  Query.contains = function (attribute, value) {
+    return new Query("contains", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute contains ANY of the specified values.
+   * For array and relationship attributes, matches documents where the attribute
+   * contains at least one of the given values.
+   *
+   * @param {string} attribute
+   * @param {any[]} value
+   * @returns {string}
+   */
+  Query.containsAny = function (attribute, value) {
+    return new Query("containsAny", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute contains ALL of the specified values.
+   * For array and relationship attributes, matches documents where the attribute
+   * contains every one of the given values.
+   *
+   * @param {string} attribute
+   * @param {any[]} value
+   * @returns {string}
+   */
+  Query.containsAll = function (attribute, value) {
+    return new Query("containsAll", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute does not contain the specified value.
+   *
+   * @param {string} attribute
+   * @param {string | any[]} value
+   * @returns {string}
+   */
+  Query.notContains = function (attribute, value) {
+    return new Query("notContains", attribute, value).toString();
+  };
+  /**
+   * Filter resources by searching attribute for value (inverse of search).
+   * A fulltext index on attribute is required for this query to work.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.notSearch = function (attribute, value) {
+    return new Query("notSearch", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute is not between start and end (exclusive).
+   *
+   * @param {string} attribute
+   * @param {string | number | bigint} start
+   * @param {string | number | bigint} end
+   * @returns {string}
+   */
+  Query.notBetween = function (attribute, start, end) {
+    return new Query("notBetween", attribute, [start, end]).toString();
+  };
+  /**
+   * Filter resources where attribute does not start with value.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.notStartsWith = function (attribute, value) {
+    return new Query("notStartsWith", attribute, value).toString();
+  };
+  /**
+   * Filter resources where attribute does not end with value.
+   *
+   * @param {string} attribute
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.notEndsWith = function (attribute, value) {
+    return new Query("notEndsWith", attribute, value).toString();
+  };
+  /**
+   * Filter resources where document was created before date.
+   *
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.createdBefore = function (value) {
+    return Query.lessThan("$createdAt", value);
+  };
+  /**
+   * Filter resources where document was created after date.
+   *
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.createdAfter = function (value) {
+    return Query.greaterThan("$createdAt", value);
+  };
+  /**
+   * Filter resources where document was created between dates.
+   *
+   * @param {string} start
+   * @param {string} end
+   * @returns {string}
+   */
+  Query.createdBetween = function (start, end) {
+    return Query.between("$createdAt", start, end);
+  };
+  /**
+   * Filter resources where document was updated before date.
+   *
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.updatedBefore = function (value) {
+    return Query.lessThan("$updatedAt", value);
+  };
+  /**
+   * Filter resources where document was updated after date.
+   *
+   * @param {string} value
+   * @returns {string}
+   */
+  Query.updatedAfter = function (value) {
+    return Query.greaterThan("$updatedAt", value);
+  };
+  /**
+   * Filter resources where document was updated between dates.
+   *
+   * @param {string} start
+   * @param {string} end
+   * @returns {string}
+   */
+  Query.updatedBetween = function (start, end) {
+    return Query.between("$updatedAt", start, end);
+  };
+  /**
+   * Combine multiple queries using logical OR operator.
+   *
+   * @param {string[]} queries
+   * @returns {string}
+   */
+  Query.or = function (queries) {
+    return new Query("or", undefined, queries.map(function (query) {
+      return JSONbig$1.parse(query);
+    })).toString();
+  };
+  /**
+   * Combine multiple queries using logical AND operator.
+   *
+   * @param {string[]} queries
+   * @returns {string}
+   */
+  Query.and = function (queries) {
+    return new Query("and", undefined, queries.map(function (query) {
+      return JSONbig$1.parse(query);
+    })).toString();
+  };
+  /**
+   * Filter array elements where at least one element matches all the specified queries.
+   *
+   * @param {string} attribute The attribute containing the array to filter on.
+   * @param {string[]} queries The list of query strings to match against array elements.
+   * @returns {string}
+   */
+  Query.elemMatch = function (attribute, queries) {
+    return new Query("elemMatch", attribute, queries.map(function (query) {
+      return JSONbig$1.parse(query);
+    })).toString();
+  };
+  /**
+   * Filter resources where attribute is at a specific distance from the given coordinates.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @param {number} distance
+   * @param {boolean} meters
+   * @returns {string}
+   */
+  Query.distanceEqual = function (attribute, values, distance) {
+    var meters = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+    return new Query("distanceEqual", attribute, [[values, distance, meters]]).toString();
+  };
+  /**
+   * Filter resources where attribute is not at a specific distance from the given coordinates.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @param {number} distance
+   * @param {boolean} meters
+   * @returns {string}
+   */
+  Query.distanceNotEqual = function (attribute, values, distance) {
+    var meters = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+    return new Query("distanceNotEqual", attribute, [[values, distance, meters]]).toString();
+  };
+  /**
+   * Filter resources where attribute is at a distance greater than the specified value from the given coordinates.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @param {number} distance
+   * @param {boolean} meters
+   * @returns {string}
+   */
+  Query.distanceGreaterThan = function (attribute, values, distance) {
+    var meters = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+    return new Query("distanceGreaterThan", attribute, [[values, distance, meters]]).toString();
+  };
+  /**
+   * Filter resources where attribute is at a distance less than the specified value from the given coordinates.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @param {number} distance
+   * @param {boolean} meters
+   * @returns {string}
+   */
+  Query.distanceLessThan = function (attribute, values, distance) {
+    var meters = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+    return new Query("distanceLessThan", attribute, [[values, distance, meters]]).toString();
+  };
+  /**
+   * Filter resources where attribute intersects with the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.intersects = function (attribute, values) {
+    return new Query("intersects", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute does not intersect with the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.notIntersects = function (attribute, values) {
+    return new Query("notIntersects", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute crosses the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.crosses = function (attribute, values) {
+    return new Query("crosses", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute does not cross the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.notCrosses = function (attribute, values) {
+    return new Query("notCrosses", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute overlaps with the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.overlaps = function (attribute, values) {
+    return new Query("overlaps", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute does not overlap with the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.notOverlaps = function (attribute, values) {
+    return new Query("notOverlaps", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute touches the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.touches = function (attribute, values) {
+    return new Query("touches", attribute, [values]).toString();
+  };
+  /**
+   * Filter resources where attribute does not touch the given geometry.
+   *
+   * @param {string} attribute
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Query.notTouches = function (attribute, values) {
+    return new Query("notTouches", attribute, [values]).toString();
+  };
+  var JSONbigParser = JSONbigModule__default["default"]({
+    storeAsString: false
+  });
+  var JSONbigSerializer = JSONbigModule__default["default"]({
+    useNativeBigInt: true
+  });
+  var MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+  var MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
+  var MAX_INT64 = BigInt('9223372036854775807');
+  var MIN_INT64 = BigInt('-9223372036854775808');
+  function isBigNumber(value) {
+    return value !== null && typeof value === 'object' && value._isBigNumber === true && typeof value.isInteger === 'function' && typeof value.toFixed === 'function' && typeof value.toNumber === 'function';
+  }
+  function reviver(_key, value) {
+    if (isBigNumber(value)) {
+      if (value.isInteger()) {
+        var str = value.toFixed();
+        var bi = BigInt(str);
+        if (bi >= MIN_SAFE && bi <= MAX_SAFE) {
+          return Number(str);
+        }
+        if (bi >= MIN_INT64 && bi <= MAX_INT64) {
+          return bi;
+        }
+        return value.toNumber();
+      }
+      return value.toNumber();
+    }
+    return value;
+  }
+  var JSONbig = {
+    parse: function parse(text) {
+      return JSONbigParser.parse(text, reviver);
+    },
+    stringify: JSONbigSerializer.stringify
+  };
+  /**
+   * Exception thrown by the  package
+   */
+  var AppwriteException = /*#__PURE__*/function (_Error) {
+    /**
+     * Initializes a Appwrite Exception.
+     *
+     * @param {string} message - The error message.
+     * @param {number} code - The error code. Default is 0.
+     * @param {string} type - The error type. Default is an empty string.
+     * @param {string} response - The response string. Default is an empty string.
+     */
+    function AppwriteException(message) {
+      var _this;
+      var code = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+      var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+      var response = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : '';
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, AppwriteException);
+      _this = _callSuper(this, AppwriteException, [message]);
+      _this.name = 'AppwriteException';
+      _this.message = message;
+      _this.code = code;
+      _this.type = type;
+      _this.response = response;
+      return _this;
+    }
+    _$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits")(AppwriteException, _Error);
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(AppwriteException);
+  }(/*#__PURE__*/_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/wrapNativeSuper")(Error));
+  /**
+   * Client that handles requests to Appwrite
+   */
+  var Client = /*#__PURE__*/function () {
+    function Client() {
+      var _this2 = this;
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Client);
+      /**
+       * Holds configuration such as project.
+       */
+      this.config = {
+        endpoint: 'https://cloud.appwrite.io/v1',
+        endpointRealtime: '',
+        project: '',
+        jwt: '',
+        locale: '',
+        session: '',
+        devkey: ''
+      };
+      /**
+       * Custom headers for API requests.
+       */
+      this.headers = {
+        'x-sdk-name': 'Web',
+        'x-sdk-platform': 'client',
+        'x-sdk-language': 'web',
+        'x-sdk-version': '22.4.1',
+        'X-Appwrite-Response-Format': '1.8.0'
+      };
+      this.realtime = {
+        socket: undefined,
+        timeout: undefined,
+        heartbeat: undefined,
+        url: '',
+        channels: new Set(),
+        queries: new Set(),
+        subscriptions: new Map(),
+        slotToSubscriptionId: new Map(),
+        subscriptionIdToSlot: new Map(),
+        subscriptionsCounter: 0,
+        reconnect: true,
+        reconnectAttempts: 0,
+        lastMessage: undefined,
+        connect: function connect() {
+          clearTimeout(_this2.realtime.timeout);
+          _this2.realtime.timeout = window === null || window === void 0 ? void 0 : window.setTimeout(function () {
+            _this2.realtime.createSocket();
+          }, 50);
+        },
+        getTimeout: function getTimeout() {
+          switch (true) {
+            case _this2.realtime.reconnectAttempts < 5:
+              return 1000;
+            case _this2.realtime.reconnectAttempts < 15:
+              return 5000;
+            case _this2.realtime.reconnectAttempts < 100:
+              return 10000;
+            default:
+              return 60000;
+          }
+        },
+        createHeartbeat: function createHeartbeat() {
+          if (_this2.realtime.heartbeat) {
+            clearTimeout(_this2.realtime.heartbeat);
+          }
+          _this2.realtime.heartbeat = window === null || window === void 0 ? void 0 : window.setInterval(function () {
+            var _a;
+            (_a = _this2.realtime.socket) === null || _a === void 0 ? void 0 : _a.send(JSONbig.stringify({
+              type: 'ping'
+            }));
+          }, 20000);
+        },
+        createSocket: function createSocket() {
+          var _a, _b, _c, _d;
+          if (_this2.realtime.subscriptions.size < 1) {
+            _this2.realtime.reconnect = false;
+            (_a = _this2.realtime.socket) === null || _a === void 0 ? void 0 : _a.close();
+            return;
+          }
+          var encodedProject = encodeURIComponent((_b = _this2.config.project) !== null && _b !== void 0 ? _b : '');
+          var queryParams = 'project=' + encodedProject;
+          _this2.realtime.channels.forEach(function (channel) {
+            queryParams += '&channels[]=' + encodeURIComponent(channel);
+          });
+          // Per-subscription queries: channel[slot][]=query so server can route events by subscription
+          var selectAllQuery = Query.select(['*']).toString();
+          _this2.realtime.subscriptions.forEach(function (sub, slot) {
+            var queries = sub.queries.length > 0 ? sub.queries : [selectAllQuery];
+            sub.channels.forEach(function (channel) {
+              queries.forEach(function (query) {
+                queryParams += '&' + encodeURIComponent(channel) + '[' + slot + '][]=' + encodeURIComponent(query);
+              });
+            });
+          });
+          var url = _this2.config.endpointRealtime + '/realtime?' + queryParams;
+          if (url !== _this2.realtime.url ||
+          // Check if URL is present
+          !_this2.realtime.socket ||
+          // Check if WebSocket has not been created
+          ((_c = _this2.realtime.socket) === null || _c === void 0 ? void 0 : _c.readyState) > WebSocket.OPEN // Check if WebSocket is CLOSING (3) or CLOSED (4)
+          ) {
+            if (_this2.realtime.socket && ((_d = _this2.realtime.socket) === null || _d === void 0 ? void 0 : _d.readyState) < WebSocket.CLOSING // Close WebSocket if it is CONNECTING (0) or OPEN (1)
+            ) {
+              _this2.realtime.reconnect = false;
+              _this2.realtime.socket.close();
+            }
+            _this2.realtime.url = url;
+            _this2.realtime.socket = new WebSocket(url);
+            _this2.realtime.socket.addEventListener('message', _this2.realtime.onMessage);
+            _this2.realtime.socket.addEventListener('open', function (_event) {
+              _this2.realtime.reconnectAttempts = 0;
+              _this2.realtime.createHeartbeat();
+            });
+            _this2.realtime.socket.addEventListener('close', function (event) {
+              var _a, _b, _c;
+              if (!_this2.realtime.reconnect || ((_b = (_a = _this2.realtime) === null || _a === void 0 ? void 0 : _a.lastMessage) === null || _b === void 0 ? void 0 : _b.type) === 'error' &&
+              // Check if last message was of type error
+              ((_c = _this2.realtime) === null || _c === void 0 ? void 0 : _c.lastMessage.data).code === 1008 // Check for policy violation 1008
+              ) {
+                _this2.realtime.reconnect = true;
+                return;
+              }
+              var timeout = _this2.realtime.getTimeout();
+              console.error(`Realtime got disconnected. Reconnect will be attempted in ${timeout / 1000} seconds.`, event.reason);
+              setTimeout(function () {
+                _this2.realtime.reconnectAttempts++;
+                _this2.realtime.createSocket();
+              }, timeout);
+            });
+          }
+        },
+        onMessage: function onMessage(event) {
+          var _a, _b;
+          try {
+            var message = JSONbig.parse(event.data);
+            _this2.realtime.lastMessage = message;
+            switch (message.type) {
+              case 'connected':
+                {
+                  var messageData = message.data;
+                  if (messageData === null || messageData === void 0 ? void 0 : messageData.subscriptions) {
+                    _this2.realtime.slotToSubscriptionId.clear();
+                    _this2.realtime.subscriptionIdToSlot.clear();
+                    for (var _ref of Object.entries(messageData.subscriptions)) {
+                      var _ref2 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref, 2);
+                      var slotStr = _ref2[0];
+                      var subscriptionId = _ref2[1];
+                      var slot = Number(slotStr);
+                      if (!isNaN(slot) && typeof subscriptionId === 'string') {
+                        _this2.realtime.slotToSubscriptionId.set(slot, subscriptionId);
+                        _this2.realtime.subscriptionIdToSlot.set(subscriptionId, slot);
+                      }
+                    }
+                  }
+                  var session = _this2.config.session;
+                  if (!session) {
+                    var cookie = JSONbig.parse((_a = window.localStorage.getItem('cookieFallback')) !== null && _a !== void 0 ? _a : '{}');
+                    session = cookie === null || cookie === void 0 ? void 0 : cookie[`a_session_${_this2.config.project}`];
+                  }
+                  if (session && !(messageData === null || messageData === void 0 ? void 0 : messageData.user)) {
+                    (_b = _this2.realtime.socket) === null || _b === void 0 ? void 0 : _b.send(JSONbig.stringify({
+                      type: 'authentication',
+                      data: {
+                        session: session
+                      }
+                    }));
+                  }
+                  break;
+                }
+              case 'event':
+                {
+                  var data = message.data;
+                  if (!(data === null || data === void 0 ? void 0 : data.channels)) break;
+                  var eventSubIds = data.subscriptions;
+                  if (eventSubIds && eventSubIds.length > 0) {
+                    var _loop = function _loop() {
+                      var slot = _this2.realtime.subscriptionIdToSlot.get(_subscriptionId);
+                      if (slot !== undefined) {
+                        var subscription = _this2.realtime.subscriptions.get(slot);
+                        if (subscription) {
+                          setTimeout(function () {
+                            return subscription.callback(data);
+                          });
+                        }
+                      }
+                    };
+                    for (var _subscriptionId of eventSubIds) {
+                      _loop();
+                    }
+                  } else {
+                    var isSubscribed = data.channels.some(function (channel) {
+                      return _this2.realtime.channels.has(channel);
+                    });
+                    if (!isSubscribed) break;
+                    _this2.realtime.subscriptions.forEach(function (subscription) {
+                      if (data.channels.some(function (channel) {
+                        return subscription.channels.includes(channel);
+                      })) {
+                        setTimeout(function () {
+                          return subscription.callback(data);
+                        });
+                      }
+                    });
+                  }
+                  break;
+                }
+              case 'pong':
+                break;
+              // Handle pong response if needed
+              case 'error':
+                throw message.data;
+              default:
+                break;
+            }
+          } catch (e) {
+            console.error(e);
+          }
+        },
+        cleanUp: function cleanUp(channels, queries) {
+          _this2.realtime.channels.forEach(function (channel) {
+            if (channels.includes(channel)) {
+              var found = Array.from(_this2.realtime.subscriptions).some(function (_ref3) {
+                var _ref4 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref3, 2),
+                  _key = _ref4[0],
+                  subscription = _ref4[1];
+                return subscription.channels.includes(channel);
+              });
+              if (!found) {
+                _this2.realtime.channels.delete(channel);
+              }
+            }
+          });
+          _this2.realtime.queries.forEach(function (query) {
+            if (queries.includes(query)) {
+              var found = Array.from(_this2.realtime.subscriptions).some(function (_ref5) {
+                var _ref6 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref5, 2),
+                  _key = _ref6[0],
+                  subscription = _ref6[1];
+                var _a;
+                return (_a = subscription.queries) === null || _a === void 0 ? void 0 : _a.includes(query);
+              });
+              if (!found) {
+                _this2.realtime.queries.delete(query);
+              }
+            }
+          });
+        }
+      };
+    }
+    /**
+     * Set Endpoint
+     *
+     * Your project endpoint
+     *
+     * @param {string} endpoint
+     *
+     * @returns {this}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Client, [{
+      key: "setEndpoint",
+      value: function setEndpoint(endpoint) {
+        if (!endpoint || typeof endpoint !== 'string') {
+          throw new AppwriteException('Endpoint must be a valid string');
+        }
+        if (!endpoint.startsWith('http://') && !endpoint.startsWith('https://')) {
+          throw new AppwriteException('Invalid endpoint URL: ' + endpoint);
+        }
+        this.config.endpoint = endpoint;
+        this.config.endpointRealtime = endpoint.replace('https://', 'wss://').replace('http://', 'ws://');
+        return this;
+      }
+      /**
+       * Set Realtime Endpoint
+       *
+       * @param {string} endpointRealtime
+       *
+       * @returns {this}
+       */
+    }, {
+      key: "setEndpointRealtime",
+      value: function setEndpointRealtime(endpointRealtime) {
+        if (!endpointRealtime || typeof endpointRealtime !== 'string') {
+          throw new AppwriteException('Endpoint must be a valid string');
+        }
+        if (!endpointRealtime.startsWith('ws://') && !endpointRealtime.startsWith('wss://')) {
+          throw new AppwriteException('Invalid realtime endpoint URL: ' + endpointRealtime);
+        }
+        this.config.endpointRealtime = endpointRealtime;
+        return this;
+      }
+      /**
+       * Set Project
+       *
+       * Your project ID
+       *
+       * @param value string
+       *
+       * @return {this}
+       */
+    }, {
+      key: "setProject",
+      value: function setProject(value) {
+        this.headers['X-Appwrite-Project'] = value;
+        this.config.project = value;
+        return this;
+      }
+      /**
+       * Set JWT
+       *
+       * Your secret JSON Web Token
+       *
+       * @param value string
+       *
+       * @return {this}
+       */
+    }, {
+      key: "setJWT",
+      value: function setJWT(value) {
+        this.headers['X-Appwrite-JWT'] = value;
+        this.config.jwt = value;
+        return this;
+      }
+      /**
+       * Set Locale
+       *
+       * @param value string
+       *
+       * @return {this}
+       */
+    }, {
+      key: "setLocale",
+      value: function setLocale(value) {
+        this.headers['X-Appwrite-Locale'] = value;
+        this.config.locale = value;
+        return this;
+      }
+      /**
+       * Set Session
+       *
+       * The user session to authenticate with
+       *
+       * @param value string
+       *
+       * @return {this}
+       */
+    }, {
+      key: "setSession",
+      value: function setSession(value) {
+        this.headers['X-Appwrite-Session'] = value;
+        this.config.session = value;
+        return this;
+      }
+      /**
+       * Set DevKey
+       *
+       * Your secret dev API key
+       *
+       * @param value string
+       *
+       * @return {this}
+       */
+    }, {
+      key: "setDevKey",
+      value: function setDevKey(value) {
+        this.headers['X-Appwrite-Dev-Key'] = value;
+        this.config.devkey = value;
+        return this;
+      }
+      /**
+       * Subscribes to Appwrite events and passes you the payload in realtime.
+       *
+       * @deprecated Use the Realtime service instead.
+       * @see Realtime
+       *
+       * @param {string|string[]|Channel<any>|ActionableChannel|ResolvedChannel|(Channel<any>|ActionableChannel|ResolvedChannel)[]} channels
+       * Channel to subscribe - pass a single channel as a string or Channel builder instance, or multiple with an array.
+       *
+       * Possible channels are:
+       * - account
+       * - collections
+       * - collections.[ID]
+       * - collections.[ID].documents
+       * - documents
+       * - documents.[ID]
+       * - files
+       * - files.[ID]
+       * - executions
+       * - executions.[ID]
+       * - functions.[ID]
+       * - teams
+       * - teams.[ID]
+       * - memberships
+       * - memberships.[ID]
+       *
+       * You can also use Channel builders:
+       * - Channel.database('db').collection('col').document('doc').create()
+       * - Channel.bucket('bucket').file('file').update()
+       * - Channel.function('func').execution('exec').delete()
+       * - Channel.team('team').create()
+       * - Channel.membership('membership').update()
+       * @param {(payload: RealtimeMessage) => void} callback Is called on every realtime update.
+       * @returns {() => void} Unsubscribes from events.
+       */
+    }, {
+      key: "subscribe",
+      value: function subscribe(channels, callback) {
+        var _this3 = this;
+        var queries = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+        var channelArray = Array.isArray(channels) ? channels : [channels];
+        // Convert Channel instances to strings
+        var channelStrings = channelArray.map(function (ch) {
+          if (typeof ch === 'string') {
+            return ch;
+          }
+          // All Channel instances have toString() method
+          if (ch && typeof ch.toString === 'function') {
+            return ch.toString();
+          }
+          // Fallback to generic string conversion
+          return String(ch);
+        });
+        channelStrings.forEach(function (channel) {
+          return _this3.realtime.channels.add(channel);
+        });
+        var queryStrings = (queries !== null && queries !== void 0 ? queries : []).map(function (q) {
+          return typeof q === 'string' ? q : q.toString();
+        });
+        queryStrings.forEach(function (query) {
+          return _this3.realtime.queries.add(query);
+        });
+        var counter = this.realtime.subscriptionsCounter++;
+        this.realtime.subscriptions.set(counter, {
+          channels: channelStrings,
+          queries: queryStrings,
+          callback: callback
+        });
+        this.realtime.connect();
+        return function () {
+          _this3.realtime.subscriptions.delete(counter);
+          _this3.realtime.cleanUp(channelStrings, queryStrings);
+          _this3.realtime.connect();
+        };
+      }
+    }, {
+      key: "prepareRequest",
+      value: function prepareRequest(method, url) {
+        var headers = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        var params = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        method = method.toUpperCase();
+        headers = Object.assign({}, this.headers, headers);
+        if (typeof window !== 'undefined' && window.localStorage) {
+          var cookieFallback = window.localStorage.getItem('cookieFallback');
+          if (cookieFallback) {
+            headers['X-Fallback-Cookies'] = cookieFallback;
+          }
+        }
+        var options = {
+          method: method,
+          headers: headers
+        };
+        if (headers['X-Appwrite-Dev-Key'] === undefined) {
+          options.credentials = 'include';
+        }
+        if (method === 'GET') {
+          for (var _ref7 of Object.entries(Client.flatten(params))) {
+            var _ref8 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref7, 2);
+            var key = _ref8[0];
+            var value = _ref8[1];
+            url.searchParams.append(key, value);
+          }
+        } else {
+          switch (headers['content-type']) {
+            case 'application/json':
+              options.body = JSONbig.stringify(params);
+              break;
+            case 'multipart/form-data':
+              var formData = new FormData();
+              for (var _ref9 of Object.entries(params)) {
+                var _ref10 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref9, 2);
+                var _key2 = _ref10[0];
+                var _value = _ref10[1];
+                if (_value instanceof File) {
+                  formData.append(_key2, _value, _value.name);
+                } else if (Array.isArray(_value)) {
+                  for (var nestedValue of _value) {
+                    formData.append(`${_key2}[]`, nestedValue);
+                  }
+                } else {
+                  formData.append(_key2, _value);
+                }
+              }
+              options.body = formData;
+              delete headers['content-type'];
+              break;
+          }
+        }
+        return {
+          uri: url.toString(),
+          options: options
+        };
+      }
+    }, {
+      key: "chunkedUpload",
+      value: function chunkedUpload(method, url) {
+        var headers = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        var originalPayload = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var onProgress = arguments.length > 4 ? arguments[4] : undefined;
+        var _a;
+        return __awaiter(this, void 0, void 0, function* () {
+          var _ref11 = (_a = Object.entries(originalPayload).find(function (_ref13) {
+              var _ref14 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref13, 2),
+                _ = _ref14[0],
+                value = _ref14[1];
+              return value instanceof File;
+            })) !== null && _a !== void 0 ? _a : [],
+            _ref12 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref11, 2),
+            fileParam = _ref12[0],
+            file = _ref12[1];
+          if (!file || !fileParam) {
+            throw new Error('File not found in payload');
+          }
+          if (file.size <= Client.CHUNK_SIZE) {
+            return yield this.call(method, url, headers, originalPayload);
+          }
+          var start = 0;
+          var response = null;
+          while (start < file.size) {
+            var end = start + Client.CHUNK_SIZE; // Prepare end for the next chunk
+            if (end >= file.size) {
+              end = file.size; // Adjust for the last chunk to include the last byte
+            }
+            headers['content-range'] = `bytes ${start}-${end - 1}/${file.size}`;
+            var chunk = file.slice(start, end);
+            var payload = Object.assign({}, originalPayload);
+            payload[fileParam] = new File([chunk], file.name);
+            response = yield this.call(method, url, headers, payload);
+            if (onProgress && typeof onProgress === 'function') {
+              onProgress({
+                $id: response.$id,
+                progress: Math.round(end / file.size * 100),
+                sizeUploaded: end,
+                chunksTotal: Math.ceil(file.size / Client.CHUNK_SIZE),
+                chunksUploaded: Math.ceil(end / Client.CHUNK_SIZE)
+              });
+            }
+            if (response && response.$id) {
+              headers['x-appwrite-id'] = response.$id;
+            }
+            start = end;
+          }
+          return response;
+        });
+      }
+    }, {
+      key: "ping",
+      value: function ping() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return this.call('GET', new URL(this.config.endpoint + '/ping'));
+        });
+      }
+    }, {
+      key: "call",
+      value: function call(method, url) {
+        var headers = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        var params = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var responseType = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 'json';
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this$prepareRequest = this.prepareRequest(method, url, headers, params),
+            uri = _this$prepareRequest.uri,
+            options = _this$prepareRequest.options;
+          var data = null;
+          var response = yield fetch(uri, options);
+          // type opaque: No-CORS, different-origin response (CORS-issue)
+          if (response.type === 'opaque') {
+            throw new AppwriteException(`Invalid Origin. Register your new client (${window.location.host}) as a new Web platform on your project console dashboard`, 403, "forbidden", "");
+          }
+          var warnings = response.headers.get('x-appwrite-warning');
+          if (warnings) {
+            warnings.split(';').forEach(function (warning) {
+              return console.warn('Warning: ' + warning);
+            });
+          }
+          if ((_a = response.headers.get('content-type')) === null || _a === void 0 ? void 0 : _a.includes('application/json')) {
+            data = JSONbig.parse(yield response.text());
+          } else if (responseType === 'arrayBuffer') {
+            data = yield response.arrayBuffer();
+          } else {
+            data = {
+              message: yield response.text()
+            };
+          }
+          if (400 <= response.status) {
+            var responseText = '';
+            if (((_b = response.headers.get('content-type')) === null || _b === void 0 ? void 0 : _b.includes('application/json')) || responseType === 'arrayBuffer') {
+              responseText = JSONbig.stringify(data);
+            } else {
+              responseText = data === null || data === void 0 ? void 0 : data.message;
+            }
+            throw new AppwriteException(data === null || data === void 0 ? void 0 : data.message, response.status, data === null || data === void 0 ? void 0 : data.type, responseText);
+          }
+          var cookieFallback = response.headers.get('X-Fallback-Cookies');
+          if (typeof window !== 'undefined' && window.localStorage && cookieFallback) {
+            window.console.warn('Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.');
+            window.localStorage.setItem('cookieFallback', cookieFallback);
+          }
+          return data;
+        });
+      }
+    }], [{
+      key: "flatten",
+      value: function flatten(data) {
+        var prefix = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        var output = {};
+        for (var _ref15 of Object.entries(data)) {
+          var _ref16 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref15, 2);
+          var key = _ref16[0];
+          var value = _ref16[1];
+          var finalKey = prefix ? prefix + '[' + key + ']' : key;
+          if (Array.isArray(value)) {
+            output = Object.assign(Object.assign({}, output), Client.flatten(value, finalKey));
+          } else {
+            output[finalKey] = value;
+          }
+        }
+        return output;
+      }
+    }]);
+  }();
+  Client.CHUNK_SIZE = 1024 * 1024 * 5;
+  var Service = /*#__PURE__*/function () {
+    function Service(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Service);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Service, null, [{
+      key: "flatten",
+      value: function flatten(data) {
+        var prefix = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        var output = {};
+        for (var _ref17 of Object.entries(data)) {
+          var _ref18 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref17, 2);
+          var key = _ref18[0];
+          var value = _ref18[1];
+          var finalKey = prefix ? prefix + '[' + key + ']' : key;
+          if (Array.isArray(value)) {
+            output = Object.assign(Object.assign({}, output), Service.flatten(value, finalKey));
+          } else {
+            output[finalKey] = value;
+          }
+        }
+        return output;
+      }
+    }]);
+  }();
+  /**
+   * The size for chunked uploads in bytes.
+   */
+  Service.CHUNK_SIZE = 5 * 1024 * 1024; // 5MB
+  var Account = /*#__PURE__*/function () {
+    function Account(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Account);
+      this.client = client;
+    }
+    /**
+     * Get the currently logged in user.
+     *
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.User<Preferences>>}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Account, [{
+      key: "get",
+      value: function get() {
+        var apiPath = '/account';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "create",
+      value: function create(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            email: arguments.length <= 1 ? undefined : arguments[1],
+            password: arguments.length <= 2 ? undefined : arguments[2],
+            name: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var userId = params.userId;
+        var email = params.email;
+        var password = params.password;
+        var name = params.name;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateEmail",
+      value: function updateEmail(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            email: paramsOrFirst,
+            password: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var email = params.email;
+        var password = params.password;
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account/email';
+        var payload = {};
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "listIdentities",
+      value: function listIdentities(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            queries: paramsOrFirst,
+            total: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var queries = params.queries;
+        var total = params.total;
+        var apiPath = '/account/identities';
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteIdentity",
+      value: function deleteIdentity(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            identityId: paramsOrFirst
+          };
+        }
+        var identityId = params.identityId;
+        if (typeof identityId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "identityId"');
+        }
+        var apiPath = '/account/identities/{identityId}'.replace('{identityId}', identityId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createJWT",
+      value: function createJWT(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            duration: paramsOrFirst
+          };
+        }
+        var duration = params.duration;
+        var apiPath = '/account/jwts';
+        var payload = {};
+        if (typeof duration !== 'undefined') {
+          payload['duration'] = duration;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "listLogs",
+      value: function listLogs(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            queries: paramsOrFirst,
+            total: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var queries = params.queries;
+        var total = params.total;
+        var apiPath = '/account/logs';
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMFA",
+      value: function updateMFA(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            mfa: paramsOrFirst
+          };
+        }
+        var mfa = params.mfa;
+        if (typeof mfa === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "mfa"');
+        }
+        var apiPath = '/account/mfa';
+        var payload = {};
+        if (typeof mfa !== 'undefined') {
+          payload['mfa'] = mfa;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMfaAuthenticator",
+      value: function createMfaAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'type' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst
+          };
+        }
+        var type = params.type;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMFAAuthenticator",
+      value: function createMFAAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'type' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst
+          };
+        }
+        var type = params.type;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMfaAuthenticator",
+      value: function updateMfaAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('type' in paramsOrFirst || 'otp' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst,
+            otp: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var type = params.type;
+        var otp = params.otp;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        if (typeof otp === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "otp"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        if (typeof otp !== 'undefined') {
+          payload['otp'] = otp;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMFAAuthenticator",
+      value: function updateMFAAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('type' in paramsOrFirst || 'otp' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst,
+            otp: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var type = params.type;
+        var otp = params.otp;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        if (typeof otp === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "otp"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        if (typeof otp !== 'undefined') {
+          payload['otp'] = otp;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteMfaAuthenticator",
+      value: function deleteMfaAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'type' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst
+          };
+        }
+        var type = params.type;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteMFAAuthenticator",
+      value: function deleteMFAAuthenticator(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'type' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            type: paramsOrFirst
+          };
+        }
+        var type = params.type;
+        if (typeof type === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "type"');
+        }
+        var apiPath = '/account/mfa/authenticators/{type}'.replace('{type}', type);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMfaChallenge",
+      value: function createMfaChallenge(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'factor' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            factor: paramsOrFirst
+          };
+        }
+        var factor = params.factor;
+        if (typeof factor === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "factor"');
+        }
+        var apiPath = '/account/mfa/challenges';
+        var payload = {};
+        if (typeof factor !== 'undefined') {
+          payload['factor'] = factor;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMFAChallenge",
+      value: function createMFAChallenge(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'factor' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            factor: paramsOrFirst
+          };
+        }
+        var factor = params.factor;
+        if (typeof factor === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "factor"');
+        }
+        var apiPath = '/account/mfa/challenges';
+        var payload = {};
+        if (typeof factor !== 'undefined') {
+          payload['factor'] = factor;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMfaChallenge",
+      value: function updateMfaChallenge(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            challengeId: paramsOrFirst,
+            otp: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var challengeId = params.challengeId;
+        var otp = params.otp;
+        if (typeof challengeId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "challengeId"');
+        }
+        if (typeof otp === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "otp"');
+        }
+        var apiPath = '/account/mfa/challenges';
+        var payload = {};
+        if (typeof challengeId !== 'undefined') {
+          payload['challengeId'] = challengeId;
+        }
+        if (typeof otp !== 'undefined') {
+          payload['otp'] = otp;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMFAChallenge",
+      value: function updateMFAChallenge(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            challengeId: paramsOrFirst,
+            otp: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var challengeId = params.challengeId;
+        var otp = params.otp;
+        if (typeof challengeId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "challengeId"');
+        }
+        if (typeof otp === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "otp"');
+        }
+        var apiPath = '/account/mfa/challenges';
+        var payload = {};
+        if (typeof challengeId !== 'undefined') {
+          payload['challengeId'] = challengeId;
+        }
+        if (typeof otp !== 'undefined') {
+          payload['otp'] = otp;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+      /**
+       * List the factors available on the account to be used as a MFA challange.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaFactors>}
+       * @deprecated This API has been deprecated since 1.8.0. Please use `Account.listMFAFactors` instead.
+       */
+    }, {
+      key: "listMfaFactors",
+      value: function listMfaFactors() {
+        var apiPath = '/account/mfa/factors';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List the factors available on the account to be used as a MFA challange.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaFactors>}
+       */
+    }, {
+      key: "listMFAFactors",
+      value: function listMFAFactors() {
+        var apiPath = '/account/mfa/factors';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * Get recovery codes that can be used as backup for MFA flow. Before getting codes, they must be generated using [createMfaRecoveryCodes](/docs/references/cloud/client-web/account#createMfaRecoveryCodes) method. An OTP challenge is required to read recovery codes.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       * @deprecated This API has been deprecated since 1.8.0. Please use `Account.getMFARecoveryCodes` instead.
+       */
+    }, {
+      key: "getMfaRecoveryCodes",
+      value: function getMfaRecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * Get recovery codes that can be used as backup for MFA flow. Before getting codes, they must be generated using [createMfaRecoveryCodes](/docs/references/cloud/client-web/account#createMfaRecoveryCodes) method. An OTP challenge is required to read recovery codes.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       */
+    }, {
+      key: "getMFARecoveryCodes",
+      value: function getMFARecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * Generate recovery codes as backup for MFA flow. It's recommended to generate and show then immediately after user successfully adds their authehticator. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       * @deprecated This API has been deprecated since 1.8.0. Please use `Account.createMFARecoveryCodes` instead.
+       */
+    }, {
+      key: "createMfaRecoveryCodes",
+      value: function createMfaRecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+      /**
+       * Generate recovery codes as backup for MFA flow. It's recommended to generate and show then immediately after user successfully adds their authehticator. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       */
+    }, {
+      key: "createMFARecoveryCodes",
+      value: function createMFARecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+      /**
+       * Regenerate recovery codes that can be used as backup for MFA flow. Before regenerating codes, they must be first generated using [createMfaRecoveryCodes](/docs/references/cloud/client-web/account#createMfaRecoveryCodes) method. An OTP challenge is required to regenreate recovery codes.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       * @deprecated This API has been deprecated since 1.8.0. Please use `Account.updateMFARecoveryCodes` instead.
+       */
+    }, {
+      key: "updateMfaRecoveryCodes",
+      value: function updateMfaRecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+      /**
+       * Regenerate recovery codes that can be used as backup for MFA flow. Before regenerating codes, they must be first generated using [createMfaRecoveryCodes](/docs/references/cloud/client-web/account#createMfaRecoveryCodes) method. An OTP challenge is required to regenreate recovery codes.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.MfaRecoveryCodes>}
+       */
+    }, {
+      key: "updateMFARecoveryCodes",
+      value: function updateMFARecoveryCodes() {
+        var apiPath = '/account/mfa/recovery-codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateName",
+      value: function updateName(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            name: paramsOrFirst
+          };
+        }
+        var name = params.name;
+        if (typeof name === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "name"');
+        }
+        var apiPath = '/account/name';
+        var payload = {};
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePassword",
+      value: function updatePassword(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            password: paramsOrFirst,
+            oldPassword: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var password = params.password;
+        var oldPassword = params.oldPassword;
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account/password';
+        var payload = {};
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        if (typeof oldPassword !== 'undefined') {
+          payload['oldPassword'] = oldPassword;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePhone",
+      value: function updatePhone(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            phone: paramsOrFirst,
+            password: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var phone = params.phone;
+        var password = params.password;
+        if (typeof phone === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "phone"');
+        }
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account/phone';
+        var payload = {};
+        if (typeof phone !== 'undefined') {
+          payload['phone'] = phone;
+        }
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+      /**
+       * Get the preferences as a key-value object for the currently logged in user.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Preferences>}
+       */
+    }, {
+      key: "getPrefs",
+      value: function getPrefs() {
+        var apiPath = '/account/prefs';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePrefs",
+      value: function updatePrefs(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'prefs' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            prefs: paramsOrFirst
+          };
+        }
+        var prefs = params.prefs;
+        if (typeof prefs === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "prefs"');
+        }
+        var apiPath = '/account/prefs';
+        var payload = {};
+        if (typeof prefs !== 'undefined') {
+          payload['prefs'] = prefs;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createRecovery",
+      value: function createRecovery(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            email: paramsOrFirst,
+            url: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var email = params.email;
+        var url = params.url;
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/account/recovery';
+        var payload = {};
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateRecovery",
+      value: function updateRecovery(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1],
+            password: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        var password = params.password;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account/recovery';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+      /**
+       * Get the list of active sessions across different devices for the currently logged in user.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.SessionList>}
+       */
+    }, {
+      key: "listSessions",
+      value: function listSessions() {
+        var apiPath = '/account/sessions';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * Delete all sessions from the user account and remove any sessions cookies from the end client.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<{}>}
+       */
+    }, {
+      key: "deleteSessions",
+      value: function deleteSessions() {
+        var apiPath = '/account/sessions';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+      /**
+       * Use this endpoint to allow a new user to register an anonymous account in your project. This route will also create a new session for the user. To allow the new user to convert an anonymous account to a normal account, you need to update its [email and password](https://appwrite.io/docs/references/cloud/client-web/account#updateEmail) or create an [OAuth2 session](https://appwrite.io/docs/references/cloud/client-web/account#CreateOAuth2Session).
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.Session>}
+       */
+    }, {
+      key: "createAnonymousSession",
+      value: function createAnonymousSession() {
+        var apiPath = '/account/sessions/anonymous';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createEmailPasswordSession",
+      value: function createEmailPasswordSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            email: paramsOrFirst,
+            password: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var email = params.email;
+        var password = params.password;
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        if (typeof password === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "password"');
+        }
+        var apiPath = '/account/sessions/email';
+        var payload = {};
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof password !== 'undefined') {
+          payload['password'] = password;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMagicURLSession",
+      value: function updateMagicURLSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/sessions/magic-url';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createOAuth2Session",
+      value: function createOAuth2Session(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('provider' in paramsOrFirst || 'success' in paramsOrFirst || 'failure' in paramsOrFirst || 'scopes' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            provider: paramsOrFirst,
+            success: arguments.length <= 1 ? undefined : arguments[1],
+            failure: arguments.length <= 2 ? undefined : arguments[2],
+            scopes: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var provider = params.provider;
+        var success = params.success;
+        var failure = params.failure;
+        var scopes = params.scopes;
+        if (typeof provider === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "provider"');
+        }
+        var apiPath = '/account/sessions/oauth2/{provider}'.replace('{provider}', provider);
+        var payload = {};
+        if (typeof success !== 'undefined') {
+          payload['success'] = success;
+        }
+        if (typeof failure !== 'undefined') {
+          payload['failure'] = failure;
+        }
+        if (typeof scopes !== 'undefined') {
+          payload['scopes'] = scopes;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref19 of Object.entries(Service.flatten(payload))) {
+          var _ref20 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref19, 2);
+          var key = _ref20[0];
+          var value = _ref20[1];
+          uri.searchParams.append(key, value);
+        }
+        if (typeof window !== 'undefined' && (window === null || window === void 0 ? void 0 : window.location)) {
+          window.location.href = uri.toString();
+          return;
+        } else {
+          return uri.toString();
+        }
+      }
+    }, {
+      key: "updatePhoneSession",
+      value: function updatePhoneSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/sessions/phone';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createSession",
+      value: function createSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/sessions/token';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getSession",
+      value: function getSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            sessionId: paramsOrFirst
+          };
+        }
+        var sessionId = params.sessionId;
+        if (typeof sessionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "sessionId"');
+        }
+        var apiPath = '/account/sessions/{sessionId}'.replace('{sessionId}', sessionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateSession",
+      value: function updateSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            sessionId: paramsOrFirst
+          };
+        }
+        var sessionId = params.sessionId;
+        if (typeof sessionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "sessionId"');
+        }
+        var apiPath = '/account/sessions/{sessionId}'.replace('{sessionId}', sessionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteSession",
+      value: function deleteSession(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            sessionId: paramsOrFirst
+          };
+        }
+        var sessionId = params.sessionId;
+        if (typeof sessionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "sessionId"');
+        }
+        var apiPath = '/account/sessions/{sessionId}'.replace('{sessionId}', sessionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+      /**
+       * Block the currently logged in user account. Behind the scene, the user record is not deleted but permanently blocked from any access. To completely delete a user, use the Users API instead.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.User<Preferences>>}
+       */
+    }, {
+      key: "updateStatus",
+      value: function updateStatus() {
+        var apiPath = '/account/status';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createPushTarget",
+      value: function createPushTarget(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            targetId: paramsOrFirst,
+            identifier: arguments.length <= 1 ? undefined : arguments[1],
+            providerId: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var targetId = params.targetId;
+        var identifier = params.identifier;
+        var providerId = params.providerId;
+        if (typeof targetId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "targetId"');
+        }
+        if (typeof identifier === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "identifier"');
+        }
+        var apiPath = '/account/targets/push';
+        var payload = {};
+        if (typeof targetId !== 'undefined') {
+          payload['targetId'] = targetId;
+        }
+        if (typeof identifier !== 'undefined') {
+          payload['identifier'] = identifier;
+        }
+        if (typeof providerId !== 'undefined') {
+          payload['providerId'] = providerId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePushTarget",
+      value: function updatePushTarget(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            targetId: paramsOrFirst,
+            identifier: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var targetId = params.targetId;
+        var identifier = params.identifier;
+        if (typeof targetId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "targetId"');
+        }
+        if (typeof identifier === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "identifier"');
+        }
+        var apiPath = '/account/targets/{targetId}/push'.replace('{targetId}', targetId);
+        var payload = {};
+        if (typeof identifier !== 'undefined') {
+          payload['identifier'] = identifier;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deletePushTarget",
+      value: function deletePushTarget(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            targetId: paramsOrFirst
+          };
+        }
+        var targetId = params.targetId;
+        if (typeof targetId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "targetId"');
+        }
+        var apiPath = '/account/targets/{targetId}/push'.replace('{targetId}', targetId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createEmailToken",
+      value: function createEmailToken(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            email: arguments.length <= 1 ? undefined : arguments[1],
+            phrase: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var userId = params.userId;
+        var email = params.email;
+        var phrase = params.phrase;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        var apiPath = '/account/tokens/email';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof phrase !== 'undefined') {
+          payload['phrase'] = phrase;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMagicURLToken",
+      value: function createMagicURLToken(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            email: arguments.length <= 1 ? undefined : arguments[1],
+            url: arguments.length <= 2 ? undefined : arguments[2],
+            phrase: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var userId = params.userId;
+        var email = params.email;
+        var url = params.url;
+        var phrase = params.phrase;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof email === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "email"');
+        }
+        var apiPath = '/account/tokens/magic-url';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        if (typeof phrase !== 'undefined') {
+          payload['phrase'] = phrase;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createOAuth2Token",
+      value: function createOAuth2Token(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('provider' in paramsOrFirst || 'success' in paramsOrFirst || 'failure' in paramsOrFirst || 'scopes' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            provider: paramsOrFirst,
+            success: arguments.length <= 1 ? undefined : arguments[1],
+            failure: arguments.length <= 2 ? undefined : arguments[2],
+            scopes: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var provider = params.provider;
+        var success = params.success;
+        var failure = params.failure;
+        var scopes = params.scopes;
+        if (typeof provider === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "provider"');
+        }
+        var apiPath = '/account/tokens/oauth2/{provider}'.replace('{provider}', provider);
+        var payload = {};
+        if (typeof success !== 'undefined') {
+          payload['success'] = success;
+        }
+        if (typeof failure !== 'undefined') {
+          payload['failure'] = failure;
+        }
+        if (typeof scopes !== 'undefined') {
+          payload['scopes'] = scopes;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref21 of Object.entries(Service.flatten(payload))) {
+          var _ref22 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref21, 2);
+          var key = _ref22[0];
+          var value = _ref22[1];
+          uri.searchParams.append(key, value);
+        }
+        if (typeof window !== 'undefined' && (window === null || window === void 0 ? void 0 : window.location)) {
+          window.location.href = uri.toString();
+          return;
+        } else {
+          return uri.toString();
+        }
+      }
+    }, {
+      key: "createPhoneToken",
+      value: function createPhoneToken(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            phone: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var phone = params.phone;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof phone === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "phone"');
+        }
+        var apiPath = '/account/tokens/phone';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof phone !== 'undefined') {
+          payload['phone'] = phone;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createEmailVerification",
+      value: function createEmailVerification(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            url: paramsOrFirst
+          };
+        }
+        var url = params.url;
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/account/verifications/email';
+        var payload = {};
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createVerification",
+      value: function createVerification(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            url: paramsOrFirst
+          };
+        }
+        var url = params.url;
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/account/verifications/email';
+        var payload = {};
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateEmailVerification",
+      value: function updateEmailVerification(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/verifications/email';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateVerification",
+      value: function updateVerification(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/verifications/email';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+      /**
+       * Use this endpoint to send a verification SMS to the currently logged in user. This endpoint is meant for use after updating a user's phone number using the [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone) endpoint. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification). The verification code sent to the user's phone number is valid for 15 minutes.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.Token>}
+       */
+    }, {
+      key: "createPhoneVerification",
+      value: function createPhoneVerification() {
+        var apiPath = '/account/verifications/phone';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePhoneVerification",
+      value: function updatePhoneVerification(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            userId: paramsOrFirst,
+            secret: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/account/verifications/phone';
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Avatars = /*#__PURE__*/function () {
+    function Avatars(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Avatars);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Avatars, [{
+      key: "getBrowser",
+      value: function getBrowser(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('code' in paramsOrFirst || 'width' in paramsOrFirst || 'height' in paramsOrFirst || 'quality' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            code: paramsOrFirst,
+            width: arguments.length <= 1 ? undefined : arguments[1],
+            height: arguments.length <= 2 ? undefined : arguments[2],
+            quality: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var code = params.code;
+        var width = params.width;
+        var height = params.height;
+        var quality = params.quality;
+        if (typeof code === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "code"');
+        }
+        var apiPath = '/avatars/browsers/{code}'.replace('{code}', code);
+        var payload = {};
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof quality !== 'undefined') {
+          payload['quality'] = quality;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref23 of Object.entries(Service.flatten(payload))) {
+          var _ref24 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref23, 2);
+          var key = _ref24[0];
+          var value = _ref24[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getCreditCard",
+      value: function getCreditCard(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('code' in paramsOrFirst || 'width' in paramsOrFirst || 'height' in paramsOrFirst || 'quality' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            code: paramsOrFirst,
+            width: arguments.length <= 1 ? undefined : arguments[1],
+            height: arguments.length <= 2 ? undefined : arguments[2],
+            quality: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var code = params.code;
+        var width = params.width;
+        var height = params.height;
+        var quality = params.quality;
+        if (typeof code === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "code"');
+        }
+        var apiPath = '/avatars/credit-cards/{code}'.replace('{code}', code);
+        var payload = {};
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof quality !== 'undefined') {
+          payload['quality'] = quality;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref25 of Object.entries(Service.flatten(payload))) {
+          var _ref26 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref25, 2);
+          var key = _ref26[0];
+          var value = _ref26[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getFavicon",
+      value: function getFavicon(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            url: paramsOrFirst
+          };
+        }
+        var url = params.url;
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/avatars/favicon';
+        var payload = {};
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref27 of Object.entries(Service.flatten(payload))) {
+          var _ref28 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref27, 2);
+          var key = _ref28[0];
+          var value = _ref28[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getFlag",
+      value: function getFlag(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && ('code' in paramsOrFirst || 'width' in paramsOrFirst || 'height' in paramsOrFirst || 'quality' in paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            code: paramsOrFirst,
+            width: arguments.length <= 1 ? undefined : arguments[1],
+            height: arguments.length <= 2 ? undefined : arguments[2],
+            quality: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var code = params.code;
+        var width = params.width;
+        var height = params.height;
+        var quality = params.quality;
+        if (typeof code === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "code"');
+        }
+        var apiPath = '/avatars/flags/{code}'.replace('{code}', code);
+        var payload = {};
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof quality !== 'undefined') {
+          payload['quality'] = quality;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref29 of Object.entries(Service.flatten(payload))) {
+          var _ref30 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref29, 2);
+          var key = _ref30[0];
+          var value = _ref30[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getImage",
+      value: function getImage(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            url: paramsOrFirst,
+            width: arguments.length <= 1 ? undefined : arguments[1],
+            height: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var url = params.url;
+        var width = params.width;
+        var height = params.height;
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/avatars/image';
+        var payload = {};
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref31 of Object.entries(Service.flatten(payload))) {
+          var _ref32 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref31, 2);
+          var key = _ref32[0];
+          var value = _ref32[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getInitials",
+      value: function getInitials(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            name: paramsOrFirst,
+            width: arguments.length <= 1 ? undefined : arguments[1],
+            height: arguments.length <= 2 ? undefined : arguments[2],
+            background: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var name = params.name;
+        var width = params.width;
+        var height = params.height;
+        var background = params.background;
+        var apiPath = '/avatars/initials';
+        var payload = {};
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof background !== 'undefined') {
+          payload['background'] = background;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref33 of Object.entries(Service.flatten(payload))) {
+          var _ref34 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref33, 2);
+          var key = _ref34[0];
+          var value = _ref34[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getQR",
+      value: function getQR(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            text: paramsOrFirst,
+            size: arguments.length <= 1 ? undefined : arguments[1],
+            margin: arguments.length <= 2 ? undefined : arguments[2],
+            download: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var text = params.text;
+        var size = params.size;
+        var margin = params.margin;
+        var download = params.download;
+        if (typeof text === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "text"');
+        }
+        var apiPath = '/avatars/qr';
+        var payload = {};
+        if (typeof text !== 'undefined') {
+          payload['text'] = text;
+        }
+        if (typeof size !== 'undefined') {
+          payload['size'] = size;
+        }
+        if (typeof margin !== 'undefined') {
+          payload['margin'] = margin;
+        }
+        if (typeof download !== 'undefined') {
+          payload['download'] = download;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref35 of Object.entries(Service.flatten(payload))) {
+          var _ref36 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref35, 2);
+          var key = _ref36[0];
+          var value = _ref36[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getScreenshot",
+      value: function getScreenshot(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            url: paramsOrFirst,
+            headers: arguments.length <= 1 ? undefined : arguments[1],
+            viewportWidth: arguments.length <= 2 ? undefined : arguments[2],
+            viewportHeight: arguments.length <= 3 ? undefined : arguments[3],
+            scale: arguments.length <= 4 ? undefined : arguments[4],
+            theme: arguments.length <= 5 ? undefined : arguments[5],
+            userAgent: arguments.length <= 6 ? undefined : arguments[6],
+            fullpage: arguments.length <= 7 ? undefined : arguments[7],
+            locale: arguments.length <= 8 ? undefined : arguments[8],
+            timezone: arguments.length <= 9 ? undefined : arguments[9],
+            latitude: arguments.length <= 10 ? undefined : arguments[10],
+            longitude: arguments.length <= 11 ? undefined : arguments[11],
+            accuracy: arguments.length <= 12 ? undefined : arguments[12],
+            touch: arguments.length <= 13 ? undefined : arguments[13],
+            permissions: arguments.length <= 14 ? undefined : arguments[14],
+            sleep: arguments.length <= 15 ? undefined : arguments[15],
+            width: arguments.length <= 16 ? undefined : arguments[16],
+            height: arguments.length <= 17 ? undefined : arguments[17],
+            quality: arguments.length <= 18 ? undefined : arguments[18],
+            output: arguments.length <= 19 ? undefined : arguments[19]
+          };
+        }
+        var url = params.url;
+        var headers = params.headers;
+        var viewportWidth = params.viewportWidth;
+        var viewportHeight = params.viewportHeight;
+        var scale = params.scale;
+        var theme = params.theme;
+        var userAgent = params.userAgent;
+        var fullpage = params.fullpage;
+        var locale = params.locale;
+        var timezone = params.timezone;
+        var latitude = params.latitude;
+        var longitude = params.longitude;
+        var accuracy = params.accuracy;
+        var touch = params.touch;
+        var permissions = params.permissions;
+        var sleep = params.sleep;
+        var width = params.width;
+        var height = params.height;
+        var quality = params.quality;
+        var output = params.output;
+        if (typeof url === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "url"');
+        }
+        var apiPath = '/avatars/screenshots';
+        var payload = {};
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        if (typeof headers !== 'undefined') {
+          payload['headers'] = headers;
+        }
+        if (typeof viewportWidth !== 'undefined') {
+          payload['viewportWidth'] = viewportWidth;
+        }
+        if (typeof viewportHeight !== 'undefined') {
+          payload['viewportHeight'] = viewportHeight;
+        }
+        if (typeof scale !== 'undefined') {
+          payload['scale'] = scale;
+        }
+        if (typeof theme !== 'undefined') {
+          payload['theme'] = theme;
+        }
+        if (typeof userAgent !== 'undefined') {
+          payload['userAgent'] = userAgent;
+        }
+        if (typeof fullpage !== 'undefined') {
+          payload['fullpage'] = fullpage;
+        }
+        if (typeof locale !== 'undefined') {
+          payload['locale'] = locale;
+        }
+        if (typeof timezone !== 'undefined') {
+          payload['timezone'] = timezone;
+        }
+        if (typeof latitude !== 'undefined') {
+          payload['latitude'] = latitude;
+        }
+        if (typeof longitude !== 'undefined') {
+          payload['longitude'] = longitude;
+        }
+        if (typeof accuracy !== 'undefined') {
+          payload['accuracy'] = accuracy;
+        }
+        if (typeof touch !== 'undefined') {
+          payload['touch'] = touch;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof sleep !== 'undefined') {
+          payload['sleep'] = sleep;
+        }
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof quality !== 'undefined') {
+          payload['quality'] = quality;
+        }
+        if (typeof output !== 'undefined') {
+          payload['output'] = output;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref37 of Object.entries(Service.flatten(payload))) {
+          var _ref38 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref37, 2);
+          var key = _ref38[0];
+          var value = _ref38[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }]);
+  }();
+  var Databases = /*#__PURE__*/function () {
+    function Databases(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Databases);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Databases, [{
+      key: "listTransactions",
+      value: function listTransactions(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            queries: paramsOrFirst
+          };
+        }
+        var queries = params.queries;
+        var apiPath = '/databases/transactions';
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createTransaction",
+      value: function createTransaction(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            ttl: paramsOrFirst
+          };
+        }
+        var ttl = params.ttl;
+        var apiPath = '/databases/transactions';
+        var payload = {};
+        if (typeof ttl !== 'undefined') {
+          payload['ttl'] = ttl;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getTransaction",
+      value: function getTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst
+          };
+        }
+        var transactionId = params.transactionId;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/databases/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateTransaction",
+      value: function updateTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst,
+            commit: arguments.length <= 1 ? undefined : arguments[1],
+            rollback: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var transactionId = params.transactionId;
+        var commit = params.commit;
+        var rollback = params.rollback;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/databases/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        if (typeof commit !== 'undefined') {
+          payload['commit'] = commit;
+        }
+        if (typeof rollback !== 'undefined') {
+          payload['rollback'] = rollback;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteTransaction",
+      value: function deleteTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst
+          };
+        }
+        var transactionId = params.transactionId;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/databases/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createOperations",
+      value: function createOperations(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst,
+            operations: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var transactionId = params.transactionId;
+        var operations = params.operations;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/databases/transactions/{transactionId}/operations'.replace('{transactionId}', transactionId);
+        var payload = {};
+        if (typeof operations !== 'undefined') {
+          payload['operations'] = operations;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "listDocuments",
+      value: function listDocuments(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            queries: arguments.length <= 2 ? undefined : arguments[2],
+            transactionId: arguments.length <= 3 ? undefined : arguments[3],
+            total: arguments.length <= 4 ? undefined : arguments[4]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var queries = params.queries;
+        var transactionId = params.transactionId;
+        var total = params.total;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createDocument",
+      value: function createDocument(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        if (typeof data === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "data"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId);
+        var payload = {};
+        if (typeof documentId !== 'undefined') {
+          payload['documentId'] = documentId;
+        }
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getDocument",
+      value: function getDocument(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            queries: arguments.length <= 3 ? undefined : arguments[3],
+            transactionId: arguments.length <= 4 ? undefined : arguments[4]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var queries = params.queries;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "upsertDocument",
+      value: function upsertDocument(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId);
+        var payload = {};
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateDocument",
+      value: function updateDocument(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId);
+        var payload = {};
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteDocument",
+      value: function deleteDocument(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            transactionId: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId);
+        var payload = {};
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "decrementDocumentAttribute",
+      value: function decrementDocumentAttribute(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            attribute: arguments.length <= 3 ? undefined : arguments[3],
+            value: arguments.length <= 4 ? undefined : arguments[4],
+            min: arguments.length <= 5 ? undefined : arguments[5],
+            transactionId: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var attribute = params.attribute;
+        var value = params.value;
+        var min = params.min;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        if (typeof attribute === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "attribute"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}/{attribute}/decrement'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId).replace('{attribute}', attribute);
+        var payload = {};
+        if (typeof value !== 'undefined') {
+          payload['value'] = value;
+        }
+        if (typeof min !== 'undefined') {
+          payload['min'] = min;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "incrementDocumentAttribute",
+      value: function incrementDocumentAttribute(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            collectionId: arguments.length <= 1 ? undefined : arguments[1],
+            documentId: arguments.length <= 2 ? undefined : arguments[2],
+            attribute: arguments.length <= 3 ? undefined : arguments[3],
+            value: arguments.length <= 4 ? undefined : arguments[4],
+            max: arguments.length <= 5 ? undefined : arguments[5],
+            transactionId: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var databaseId = params.databaseId;
+        var collectionId = params.collectionId;
+        var documentId = params.documentId;
+        var attribute = params.attribute;
+        var value = params.value;
+        var max = params.max;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof collectionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "collectionId"');
+        }
+        if (typeof documentId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "documentId"');
+        }
+        if (typeof attribute === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "attribute"');
+        }
+        var apiPath = '/databases/{databaseId}/collections/{collectionId}/documents/{documentId}/{attribute}/increment'.replace('{databaseId}', databaseId).replace('{collectionId}', collectionId).replace('{documentId}', documentId).replace('{attribute}', attribute);
+        var payload = {};
+        if (typeof value !== 'undefined') {
+          payload['value'] = value;
+        }
+        if (typeof max !== 'undefined') {
+          payload['max'] = max;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Functions = /*#__PURE__*/function () {
+    function Functions(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Functions);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Functions, [{
+      key: "listExecutions",
+      value: function listExecutions(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            functionId: paramsOrFirst,
+            queries: arguments.length <= 1 ? undefined : arguments[1],
+            total: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var functionId = params.functionId;
+        var queries = params.queries;
+        var total = params.total;
+        if (typeof functionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "functionId"');
+        }
+        var apiPath = '/functions/{functionId}/executions'.replace('{functionId}', functionId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createExecution",
+      value: function createExecution(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            functionId: paramsOrFirst,
+            body: arguments.length <= 1 ? undefined : arguments[1],
+            async: arguments.length <= 2 ? undefined : arguments[2],
+            xpath: arguments.length <= 3 ? undefined : arguments[3],
+            method: arguments.length <= 4 ? undefined : arguments[4],
+            headers: arguments.length <= 5 ? undefined : arguments[5],
+            scheduledAt: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var functionId = params.functionId;
+        var body = params.body;
+        var async = params.async;
+        var xpath = params.xpath;
+        var method = params.method;
+        var headers = params.headers;
+        var scheduledAt = params.scheduledAt;
+        if (typeof functionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "functionId"');
+        }
+        var apiPath = '/functions/{functionId}/executions'.replace('{functionId}', functionId);
+        var payload = {};
+        if (typeof body !== 'undefined') {
+          payload['body'] = body;
+        }
+        if (typeof async !== 'undefined') {
+          payload['async'] = async;
+        }
+        if (typeof xpath !== 'undefined') {
+          payload['path'] = xpath;
+        }
+        if (typeof method !== 'undefined') {
+          payload['method'] = method;
+        }
+        if (typeof headers !== 'undefined') {
+          payload['headers'] = headers;
+        }
+        if (typeof scheduledAt !== 'undefined') {
+          payload['scheduledAt'] = scheduledAt;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getExecution",
+      value: function getExecution(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            functionId: paramsOrFirst,
+            executionId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var functionId = params.functionId;
+        var executionId = params.executionId;
+        if (typeof functionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "functionId"');
+        }
+        if (typeof executionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "executionId"');
+        }
+        var apiPath = '/functions/{functionId}/executions/{executionId}'.replace('{functionId}', functionId).replace('{executionId}', executionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Graphql = /*#__PURE__*/function () {
+    function Graphql(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Graphql);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Graphql, [{
+      key: "query",
+      value: function query(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'query' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            query: paramsOrFirst
+          };
+        }
+        var query = params.query;
+        if (typeof query === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "query"');
+        }
+        var apiPath = '/graphql';
+        var payload = {};
+        if (typeof query !== 'undefined') {
+          payload['query'] = query;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'x-sdk-graphql': 'true',
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "mutation",
+      value: function mutation(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst) && 'query' in paramsOrFirst) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            query: paramsOrFirst
+          };
+        }
+        var query = params.query;
+        if (typeof query === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "query"');
+        }
+        var apiPath = '/graphql/mutation';
+        var payload = {};
+        if (typeof query !== 'undefined') {
+          payload['query'] = query;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'x-sdk-graphql': 'true',
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Locale = /*#__PURE__*/function () {
+    function Locale(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Locale);
+      this.client = client;
+    }
+    /**
+     * Get the current user location based on IP. Returns an object with user country code, country name, continent name, continent code, ip address and suggested currency. You can use the locale header to get the data in a supported language.
+     *
+     * ([IP Geolocation by DB-IP](https://db-ip.com))
+     *
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.Locale>}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Locale, [{
+      key: "get",
+      value: function get() {
+        var apiPath = '/locale';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all locale codes in [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.LocaleCodeList>}
+       */
+    }, {
+      key: "listCodes",
+      value: function listCodes() {
+        var apiPath = '/locale/codes';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all continents. You can use the locale header to get the data in a supported language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.ContinentList>}
+       */
+    }, {
+      key: "listContinents",
+      value: function listContinents() {
+        var apiPath = '/locale/continents';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all countries. You can use the locale header to get the data in a supported language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.CountryList>}
+       */
+    }, {
+      key: "listCountries",
+      value: function listCountries() {
+        var apiPath = '/locale/countries';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all countries that are currently members of the EU. You can use the locale header to get the data in a supported language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.CountryList>}
+       */
+    }, {
+      key: "listCountriesEU",
+      value: function listCountriesEU() {
+        var apiPath = '/locale/countries/eu';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all countries phone codes. You can use the locale header to get the data in a supported language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.PhoneList>}
+       */
+    }, {
+      key: "listCountriesPhones",
+      value: function listCountriesPhones() {
+        var apiPath = '/locale/countries/phones';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all currencies, including currency symbol, name, plural, and decimal digits for all major and minor currencies. You can use the locale header to get the data in a supported language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.CurrencyList>}
+       */
+    }, {
+      key: "listCurrencies",
+      value: function listCurrencies() {
+        var apiPath = '/locale/currencies';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+      /**
+       * List of all languages classified by ISO 639-1 including 2-letter code, name in English, and name in the respective language.
+       *
+       * @throws {AppwriteException}
+       * @returns {Promise<Models.LanguageList>}
+       */
+    }, {
+      key: "listLanguages",
+      value: function listLanguages() {
+        var apiPath = '/locale/languages';
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Messaging = /*#__PURE__*/function () {
+    function Messaging(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Messaging);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Messaging, [{
+      key: "createSubscriber",
+      value: function createSubscriber(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            topicId: paramsOrFirst,
+            subscriberId: arguments.length <= 1 ? undefined : arguments[1],
+            targetId: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var topicId = params.topicId;
+        var subscriberId = params.subscriberId;
+        var targetId = params.targetId;
+        if (typeof topicId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "topicId"');
+        }
+        if (typeof subscriberId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "subscriberId"');
+        }
+        if (typeof targetId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "targetId"');
+        }
+        var apiPath = '/messaging/topics/{topicId}/subscribers'.replace('{topicId}', topicId);
+        var payload = {};
+        if (typeof subscriberId !== 'undefined') {
+          payload['subscriberId'] = subscriberId;
+        }
+        if (typeof targetId !== 'undefined') {
+          payload['targetId'] = targetId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteSubscriber",
+      value: function deleteSubscriber(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            topicId: paramsOrFirst,
+            subscriberId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var topicId = params.topicId;
+        var subscriberId = params.subscriberId;
+        if (typeof topicId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "topicId"');
+        }
+        if (typeof subscriberId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "subscriberId"');
+        }
+        var apiPath = '/messaging/topics/{topicId}/subscribers/{subscriberId}'.replace('{topicId}', topicId).replace('{subscriberId}', subscriberId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Storage = /*#__PURE__*/function () {
+    function Storage(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Storage);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Storage, [{
+      key: "listFiles",
+      value: function listFiles(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            queries: arguments.length <= 1 ? undefined : arguments[1],
+            search: arguments.length <= 2 ? undefined : arguments[2],
+            total: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var bucketId = params.bucketId;
+        var queries = params.queries;
+        var search = params.search;
+        var total = params.total;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files'.replace('{bucketId}', bucketId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof search !== 'undefined') {
+          payload['search'] = search;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createFile",
+      value: function createFile(paramsOrFirst) {
+        var params;
+        var onProgress;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+          onProgress = paramsOrFirst === null || paramsOrFirst === void 0 ? void 0 : paramsOrFirst.onProgress;
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1],
+            file: arguments.length <= 2 ? undefined : arguments[2],
+            permissions: arguments.length <= 3 ? undefined : arguments[3]
+          };
+          onProgress = arguments.length <= 4 ? undefined : arguments[4];
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        var file = params.file;
+        var permissions = params.permissions;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        if (typeof file === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "file"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files'.replace('{bucketId}', bucketId);
+        var payload = {};
+        if (typeof fileId !== 'undefined') {
+          payload['fileId'] = fileId;
+        }
+        if (typeof file !== 'undefined') {
+          payload['file'] = file;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'multipart/form-data'
+        };
+        return this.client.chunkedUpload('post', uri, apiHeaders, payload, onProgress);
+      }
+    }, {
+      key: "getFile",
+      value: function getFile(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateFile",
+      value: function updateFile(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1],
+            name: arguments.length <= 2 ? undefined : arguments[2],
+            permissions: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        var name = params.name;
+        var permissions = params.permissions;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteFile",
+      value: function deleteFile(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getFileDownload",
+      value: function getFileDownload(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1],
+            token: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        var token = params.token;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}/download'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        if (typeof token !== 'undefined') {
+          payload['token'] = token;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref39 of Object.entries(Service.flatten(payload))) {
+          var _ref40 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref39, 2);
+          var key = _ref40[0];
+          var value = _ref40[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getFilePreview",
+      value: function getFilePreview(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1],
+            width: arguments.length <= 2 ? undefined : arguments[2],
+            height: arguments.length <= 3 ? undefined : arguments[3],
+            gravity: arguments.length <= 4 ? undefined : arguments[4],
+            quality: arguments.length <= 5 ? undefined : arguments[5],
+            borderWidth: arguments.length <= 6 ? undefined : arguments[6],
+            borderColor: arguments.length <= 7 ? undefined : arguments[7],
+            borderRadius: arguments.length <= 8 ? undefined : arguments[8],
+            opacity: arguments.length <= 9 ? undefined : arguments[9],
+            rotation: arguments.length <= 10 ? undefined : arguments[10],
+            background: arguments.length <= 11 ? undefined : arguments[11],
+            output: arguments.length <= 12 ? undefined : arguments[12],
+            token: arguments.length <= 13 ? undefined : arguments[13]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        var width = params.width;
+        var height = params.height;
+        var gravity = params.gravity;
+        var quality = params.quality;
+        var borderWidth = params.borderWidth;
+        var borderColor = params.borderColor;
+        var borderRadius = params.borderRadius;
+        var opacity = params.opacity;
+        var rotation = params.rotation;
+        var background = params.background;
+        var output = params.output;
+        var token = params.token;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}/preview'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        if (typeof width !== 'undefined') {
+          payload['width'] = width;
+        }
+        if (typeof height !== 'undefined') {
+          payload['height'] = height;
+        }
+        if (typeof gravity !== 'undefined') {
+          payload['gravity'] = gravity;
+        }
+        if (typeof quality !== 'undefined') {
+          payload['quality'] = quality;
+        }
+        if (typeof borderWidth !== 'undefined') {
+          payload['borderWidth'] = borderWidth;
+        }
+        if (typeof borderColor !== 'undefined') {
+          payload['borderColor'] = borderColor;
+        }
+        if (typeof borderRadius !== 'undefined') {
+          payload['borderRadius'] = borderRadius;
+        }
+        if (typeof opacity !== 'undefined') {
+          payload['opacity'] = opacity;
+        }
+        if (typeof rotation !== 'undefined') {
+          payload['rotation'] = rotation;
+        }
+        if (typeof background !== 'undefined') {
+          payload['background'] = background;
+        }
+        if (typeof output !== 'undefined') {
+          payload['output'] = output;
+        }
+        if (typeof token !== 'undefined') {
+          payload['token'] = token;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref41 of Object.entries(Service.flatten(payload))) {
+          var _ref42 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref41, 2);
+          var key = _ref42[0];
+          var value = _ref42[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }, {
+      key: "getFileView",
+      value: function getFileView(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            bucketId: paramsOrFirst,
+            fileId: arguments.length <= 1 ? undefined : arguments[1],
+            token: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var bucketId = params.bucketId;
+        var fileId = params.fileId;
+        var token = params.token;
+        if (typeof bucketId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "bucketId"');
+        }
+        if (typeof fileId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "fileId"');
+        }
+        var apiPath = '/storage/buckets/{bucketId}/files/{fileId}/view'.replace('{bucketId}', bucketId).replace('{fileId}', fileId);
+        var payload = {};
+        if (typeof token !== 'undefined') {
+          payload['token'] = token;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        payload['project'] = this.client.config.project;
+        for (var _ref43 of Object.entries(Service.flatten(payload))) {
+          var _ref44 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref43, 2);
+          var key = _ref44[0];
+          var value = _ref44[1];
+          uri.searchParams.append(key, value);
+        }
+        return uri.toString();
+      }
+    }]);
+  }();
+  var TablesDB = /*#__PURE__*/function () {
+    function TablesDB(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, TablesDB);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(TablesDB, [{
+      key: "listTransactions",
+      value: function listTransactions(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            queries: paramsOrFirst
+          };
+        }
+        var queries = params.queries;
+        var apiPath = '/tablesdb/transactions';
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createTransaction",
+      value: function createTransaction(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            ttl: paramsOrFirst
+          };
+        }
+        var ttl = params.ttl;
+        var apiPath = '/tablesdb/transactions';
+        var payload = {};
+        if (typeof ttl !== 'undefined') {
+          payload['ttl'] = ttl;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getTransaction",
+      value: function getTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst
+          };
+        }
+        var transactionId = params.transactionId;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/tablesdb/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateTransaction",
+      value: function updateTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst,
+            commit: arguments.length <= 1 ? undefined : arguments[1],
+            rollback: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var transactionId = params.transactionId;
+        var commit = params.commit;
+        var rollback = params.rollback;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/tablesdb/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        if (typeof commit !== 'undefined') {
+          payload['commit'] = commit;
+        }
+        if (typeof rollback !== 'undefined') {
+          payload['rollback'] = rollback;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteTransaction",
+      value: function deleteTransaction(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst
+          };
+        }
+        var transactionId = params.transactionId;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/tablesdb/transactions/{transactionId}'.replace('{transactionId}', transactionId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createOperations",
+      value: function createOperations(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            transactionId: paramsOrFirst,
+            operations: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var transactionId = params.transactionId;
+        var operations = params.operations;
+        if (typeof transactionId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "transactionId"');
+        }
+        var apiPath = '/tablesdb/transactions/{transactionId}/operations'.replace('{transactionId}', transactionId);
+        var payload = {};
+        if (typeof operations !== 'undefined') {
+          payload['operations'] = operations;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "listRows",
+      value: function listRows(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            queries: arguments.length <= 2 ? undefined : arguments[2],
+            transactionId: arguments.length <= 3 ? undefined : arguments[3],
+            total: arguments.length <= 4 ? undefined : arguments[4]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var queries = params.queries;
+        var transactionId = params.transactionId;
+        var total = params.total;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows'.replace('{databaseId}', databaseId).replace('{tableId}', tableId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createRow",
+      value: function createRow(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        if (typeof data === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "data"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows'.replace('{databaseId}', databaseId).replace('{tableId}', tableId);
+        var payload = {};
+        if (typeof rowId !== 'undefined') {
+          payload['rowId'] = rowId;
+        }
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getRow",
+      value: function getRow(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            queries: arguments.length <= 3 ? undefined : arguments[3],
+            transactionId: arguments.length <= 4 ? undefined : arguments[4]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var queries = params.queries;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "upsertRow",
+      value: function upsertRow(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId);
+        var payload = {};
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateRow",
+      value: function updateRow(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            data: arguments.length <= 3 ? undefined : arguments[3],
+            permissions: arguments.length <= 4 ? undefined : arguments[4],
+            transactionId: arguments.length <= 5 ? undefined : arguments[5]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var data = params.data;
+        var permissions = params.permissions;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId);
+        var payload = {};
+        if (typeof data !== 'undefined') {
+          payload['data'] = data;
+        }
+        if (typeof permissions !== 'undefined') {
+          payload['permissions'] = permissions;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteRow",
+      value: function deleteRow(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            transactionId: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId);
+        var payload = {};
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "decrementRowColumn",
+      value: function decrementRowColumn(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            column: arguments.length <= 3 ? undefined : arguments[3],
+            value: arguments.length <= 4 ? undefined : arguments[4],
+            min: arguments.length <= 5 ? undefined : arguments[5],
+            transactionId: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var column = params.column;
+        var value = params.value;
+        var min = params.min;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        if (typeof column === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "column"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}/{column}/decrement'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId).replace('{column}', column);
+        var payload = {};
+        if (typeof value !== 'undefined') {
+          payload['value'] = value;
+        }
+        if (typeof min !== 'undefined') {
+          payload['min'] = min;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "incrementRowColumn",
+      value: function incrementRowColumn(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            databaseId: paramsOrFirst,
+            tableId: arguments.length <= 1 ? undefined : arguments[1],
+            rowId: arguments.length <= 2 ? undefined : arguments[2],
+            column: arguments.length <= 3 ? undefined : arguments[3],
+            value: arguments.length <= 4 ? undefined : arguments[4],
+            max: arguments.length <= 5 ? undefined : arguments[5],
+            transactionId: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var databaseId = params.databaseId;
+        var tableId = params.tableId;
+        var rowId = params.rowId;
+        var column = params.column;
+        var value = params.value;
+        var max = params.max;
+        var transactionId = params.transactionId;
+        if (typeof databaseId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "databaseId"');
+        }
+        if (typeof tableId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "tableId"');
+        }
+        if (typeof rowId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "rowId"');
+        }
+        if (typeof column === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "column"');
+        }
+        var apiPath = '/tablesdb/{databaseId}/tables/{tableId}/rows/{rowId}/{column}/increment'.replace('{databaseId}', databaseId).replace('{tableId}', tableId).replace('{rowId}', rowId).replace('{column}', column);
+        var payload = {};
+        if (typeof value !== 'undefined') {
+          payload['value'] = value;
+        }
+        if (typeof max !== 'undefined') {
+          payload['max'] = max;
+        }
+        if (typeof transactionId !== 'undefined') {
+          payload['transactionId'] = transactionId;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var Teams = /*#__PURE__*/function () {
+    function Teams(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Teams);
+      this.client = client;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Teams, [{
+      key: "list",
+      value: function list(paramsOrFirst) {
+        var params;
+        if (!paramsOrFirst || paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            queries: paramsOrFirst,
+            search: arguments.length <= 1 ? undefined : arguments[1],
+            total: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var queries = params.queries;
+        var search = params.search;
+        var total = params.total;
+        var apiPath = '/teams';
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof search !== 'undefined') {
+          payload['search'] = search;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "create",
+      value: function create(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            name: arguments.length <= 1 ? undefined : arguments[1],
+            roles: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var teamId = params.teamId;
+        var name = params.name;
+        var roles = params.roles;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof name === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "name"');
+        }
+        var apiPath = '/teams';
+        var payload = {};
+        if (typeof teamId !== 'undefined') {
+          payload['teamId'] = teamId;
+        }
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        if (typeof roles !== 'undefined') {
+          payload['roles'] = roles;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "get",
+      value: function get(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst
+          };
+        }
+        var teamId = params.teamId;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        var apiPath = '/teams/{teamId}'.replace('{teamId}', teamId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateName",
+      value: function updateName(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            name: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var teamId = params.teamId;
+        var name = params.name;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof name === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "name"');
+        }
+        var apiPath = '/teams/{teamId}'.replace('{teamId}', teamId);
+        var payload = {};
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "delete",
+      value: function _delete(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst
+          };
+        }
+        var teamId = params.teamId;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        var apiPath = '/teams/{teamId}'.replace('{teamId}', teamId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "listMemberships",
+      value: function listMemberships(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            queries: arguments.length <= 1 ? undefined : arguments[1],
+            search: arguments.length <= 2 ? undefined : arguments[2],
+            total: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var teamId = params.teamId;
+        var queries = params.queries;
+        var search = params.search;
+        var total = params.total;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        var apiPath = '/teams/{teamId}/memberships'.replace('{teamId}', teamId);
+        var payload = {};
+        if (typeof queries !== 'undefined') {
+          payload['queries'] = queries;
+        }
+        if (typeof search !== 'undefined') {
+          payload['search'] = search;
+        }
+        if (typeof total !== 'undefined') {
+          payload['total'] = total;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "createMembership",
+      value: function createMembership(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            roles: arguments.length <= 1 ? undefined : arguments[1],
+            email: arguments.length <= 2 ? undefined : arguments[2],
+            userId: arguments.length <= 3 ? undefined : arguments[3],
+            phone: arguments.length <= 4 ? undefined : arguments[4],
+            url: arguments.length <= 5 ? undefined : arguments[5],
+            name: arguments.length <= 6 ? undefined : arguments[6]
+          };
+        }
+        var teamId = params.teamId;
+        var roles = params.roles;
+        var email = params.email;
+        var userId = params.userId;
+        var phone = params.phone;
+        var url = params.url;
+        var name = params.name;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof roles === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "roles"');
+        }
+        var apiPath = '/teams/{teamId}/memberships'.replace('{teamId}', teamId);
+        var payload = {};
+        if (typeof email !== 'undefined') {
+          payload['email'] = email;
+        }
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof phone !== 'undefined') {
+          payload['phone'] = phone;
+        }
+        if (typeof roles !== 'undefined') {
+          payload['roles'] = roles;
+        }
+        if (typeof url !== 'undefined') {
+          payload['url'] = url;
+        }
+        if (typeof name !== 'undefined') {
+          payload['name'] = name;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('post', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getMembership",
+      value: function getMembership(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            membershipId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var teamId = params.teamId;
+        var membershipId = params.membershipId;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof membershipId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "membershipId"');
+        }
+        var apiPath = '/teams/{teamId}/memberships/{membershipId}'.replace('{teamId}', teamId).replace('{membershipId}', membershipId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMembership",
+      value: function updateMembership(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            membershipId: arguments.length <= 1 ? undefined : arguments[1],
+            roles: arguments.length <= 2 ? undefined : arguments[2]
+          };
+        }
+        var teamId = params.teamId;
+        var membershipId = params.membershipId;
+        var roles = params.roles;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof membershipId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "membershipId"');
+        }
+        if (typeof roles === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "roles"');
+        }
+        var apiPath = '/teams/{teamId}/memberships/{membershipId}'.replace('{teamId}', teamId).replace('{membershipId}', membershipId);
+        var payload = {};
+        if (typeof roles !== 'undefined') {
+          payload['roles'] = roles;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "deleteMembership",
+      value: function deleteMembership(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            membershipId: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var teamId = params.teamId;
+        var membershipId = params.membershipId;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof membershipId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "membershipId"');
+        }
+        var apiPath = '/teams/{teamId}/memberships/{membershipId}'.replace('{teamId}', teamId).replace('{membershipId}', membershipId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('delete', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updateMembershipStatus",
+      value: function updateMembershipStatus(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            membershipId: arguments.length <= 1 ? undefined : arguments[1],
+            userId: arguments.length <= 2 ? undefined : arguments[2],
+            secret: arguments.length <= 3 ? undefined : arguments[3]
+          };
+        }
+        var teamId = params.teamId;
+        var membershipId = params.membershipId;
+        var userId = params.userId;
+        var secret = params.secret;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof membershipId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "membershipId"');
+        }
+        if (typeof userId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        if (typeof secret === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        var apiPath = '/teams/{teamId}/memberships/{membershipId}/status'.replace('{teamId}', teamId).replace('{membershipId}', membershipId);
+        var payload = {};
+        if (typeof userId !== 'undefined') {
+          payload['userId'] = userId;
+        }
+        if (typeof secret !== 'undefined') {
+          payload['secret'] = secret;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('patch', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "getPrefs",
+      value: function getPrefs(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst
+          };
+        }
+        var teamId = params.teamId;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        var apiPath = '/teams/{teamId}/prefs'.replace('{teamId}', teamId);
+        var payload = {};
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {};
+        return this.client.call('get', uri, apiHeaders, payload);
+      }
+    }, {
+      key: "updatePrefs",
+      value: function updatePrefs(paramsOrFirst) {
+        var params;
+        if (paramsOrFirst && typeof paramsOrFirst === 'object' && !Array.isArray(paramsOrFirst)) {
+          params = paramsOrFirst || {};
+        } else {
+          params = {
+            teamId: paramsOrFirst,
+            prefs: arguments.length <= 1 ? undefined : arguments[1]
+          };
+        }
+        var teamId = params.teamId;
+        var prefs = params.prefs;
+        if (typeof teamId === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+        if (typeof prefs === 'undefined') {
+          throw new AppwriteException('Missing required parameter: "prefs"');
+        }
+        var apiPath = '/teams/{teamId}/prefs'.replace('{teamId}', teamId);
+        var payload = {};
+        if (typeof prefs !== 'undefined') {
+          payload['prefs'] = prefs;
+        }
+        var uri = new URL(this.client.config.endpoint + apiPath);
+        var apiHeaders = {
+          'content-type': 'application/json'
+        };
+        return this.client.call('put', uri, apiHeaders, payload);
+      }
+    }]);
+  }();
+  var RealtimeCode;
+  (function (RealtimeCode) {
+    RealtimeCode[RealtimeCode["NORMAL_CLOSURE"] = 1000] = "NORMAL_CLOSURE";
+    RealtimeCode[RealtimeCode["POLICY_VIOLATION"] = 1008] = "POLICY_VIOLATION";
+    RealtimeCode[RealtimeCode["UNKNOWN_ERROR"] = -1] = "UNKNOWN_ERROR";
+  })(RealtimeCode || (RealtimeCode = {}));
+  var Realtime = /*#__PURE__*/function () {
+    function Realtime(client) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Realtime);
+      this.TYPE_ERROR = 'error';
+      this.TYPE_EVENT = 'event';
+      this.TYPE_PONG = 'pong';
+      this.TYPE_CONNECTED = 'connected';
+      this.DEBOUNCE_MS = 1;
+      this.HEARTBEAT_INTERVAL = 20000; // 20 seconds in milliseconds
+      // Slot-centric state: Map<slot, { channels: Set<string>, queries: string[], callback: Function }>
+      this.activeSubscriptions = new Map();
+      // Map slot index -> subscriptionId (from backend)
+      this.slotToSubscriptionId = new Map();
+      // Inverse map: subscriptionId -> slot index (for O(1) lookup)
+      this.subscriptionIdToSlot = new Map();
+      this.subCallDepth = 0;
+      this.reconnectAttempts = 0;
+      this.subscriptionsCounter = 0;
+      this.connectionId = 0;
+      this.reconnect = true;
+      this.onErrorCallbacks = [];
+      this.onCloseCallbacks = [];
+      this.onOpenCallbacks = [];
+      this.client = client;
+    }
+    /**
+     * Register a callback function to be called when an error occurs
+     *
+     * @param {Function} callback - Callback function to handle errors
+     * @returns {void}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Realtime, [{
+      key: "onError",
+      value: function onError(callback) {
+        this.onErrorCallbacks.push(callback);
+      }
+      /**
+       * Register a callback function to be called when the connection closes
+       *
+       * @param {Function} callback - Callback function to handle connection close
+       * @returns {void}
+       */
+    }, {
+      key: "onClose",
+      value: function onClose(callback) {
+        this.onCloseCallbacks.push(callback);
+      }
+      /**
+       * Register a callback function to be called when the connection opens
+       *
+       * @param {Function} callback - Callback function to handle connection open
+       * @returns {void}
+       */
+    }, {
+      key: "onOpen",
+      value: function onOpen(callback) {
+        this.onOpenCallbacks.push(callback);
+      }
+    }, {
+      key: "startHeartbeat",
+      value: function startHeartbeat() {
+        var _this4 = this;
+        this.stopHeartbeat();
+        this.heartbeatTimer = window.setInterval(function () {
+          if (_this4.socket && _this4.socket.readyState === WebSocket.OPEN) {
+            _this4.socket.send(JSON.stringify({
+              type: 'ping'
+            }));
+          }
+        }, this.HEARTBEAT_INTERVAL);
+      }
+    }, {
+      key: "stopHeartbeat",
+      value: function stopHeartbeat() {
+        if (this.heartbeatTimer) {
+          window.clearInterval(this.heartbeatTimer);
+          this.heartbeatTimer = undefined;
+        }
+      }
+    }, {
+      key: "createSocket",
+      value: function createSocket() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this5 = this;
+          if (this.activeSubscriptions.size === 0) {
+            this.reconnect = false;
+            yield this.closeSocket();
+            return;
+          }
+          var projectId = this.client.config.project;
+          if (!projectId) {
+            throw new AppwriteException('Missing project ID');
+          }
+          // Collect all unique channels from all slots
+          var allChannels = new Set();
+          for (var subscription of this.activeSubscriptions.values()) {
+            for (var channel of subscription.channels) {
+              allChannels.add(channel);
+            }
+          }
+          var queryParams = `project=${projectId}`;
+          for (var _channel of allChannels) {
+            queryParams += `&channels[]=${encodeURIComponent(_channel)}`;
+          }
+          // Build query string from slots → channels → queries
+          // Format: channel[slot][]=query
+          // For each slot, repeat its queries under each channel it subscribes to
+          // Example: slot 1 → channels [tests, prod], queries [q1, q2]
+          //   Produces: tests[1][]=q1&tests[1][]=q2&prod[1][]=q1&prod[1][]=q2
+          var selectAllQuery = Query.select(['*']).toString();
+          for (var _ref45 of this.activeSubscriptions) {
+            var _ref46 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref45, 2);
+            var slot = _ref46[0];
+            var _subscription = _ref46[1];
+            // queries is string[] - iterate over each query string
+            var queries = _subscription.queries.length === 0 ? [selectAllQuery] : _subscription.queries;
+            // Repeat this slot's queries under each channel it subscribes to
+            // Each query is sent as a separate parameter: channel[slot][]=q1&channel[slot][]=q2
+            for (var _channel2 of _subscription.channels) {
+              for (var query of queries) {
+                queryParams += `&${encodeURIComponent(_channel2)}[${slot}][]=${encodeURIComponent(query)}`;
+              }
+            }
+          }
+          var endpoint = this.client.config.endpointRealtime !== '' ? this.client.config.endpointRealtime : this.client.config.endpoint || '';
+          var realtimeEndpoint = endpoint.replace('https://', 'wss://').replace('http://', 'ws://');
+          var url = `${realtimeEndpoint}/realtime?${queryParams}`;
+          if (this.socket) {
+            this.reconnect = false;
+            if (this.socket.readyState < WebSocket.CLOSING) {
+              yield this.closeSocket();
+            }
+            // Ensure reconnect isn't stuck false if close event was missed.
+            this.reconnect = true;
+          }
+          return new Promise(function (resolve, reject) {
+            try {
+              var connectionId = ++_this5.connectionId;
+              var socket = _this5.socket = new WebSocket(url);
+              socket.addEventListener('open', function () {
+                if (connectionId !== _this5.connectionId) {
+                  return;
+                }
+                _this5.reconnectAttempts = 0;
+                _this5.onOpenCallbacks.forEach(function (callback) {
+                  return callback();
+                });
+                _this5.startHeartbeat();
+                resolve();
+              });
+              socket.addEventListener('message', function (event) {
+                if (connectionId !== _this5.connectionId) {
+                  return;
+                }
+                try {
+                  var message = JSON.parse(event.data);
+                  _this5.handleMessage(message);
+                } catch (error) {
+                  console.error('Failed to parse message:', error);
+                }
+              });
+              socket.addEventListener('close', function (event) {
+                return __awaiter(_this5, void 0, void 0, function* () {
+                  if (connectionId !== this.connectionId || socket !== this.socket) {
+                    return;
+                  }
+                  this.stopHeartbeat();
+                  this.onCloseCallbacks.forEach(function (callback) {
+                    return callback();
+                  });
+                  if (!this.reconnect || event.code === RealtimeCode.POLICY_VIOLATION) {
+                    this.reconnect = true;
+                    return;
+                  }
+                  var timeout = this.getTimeout();
+                  console.log(`Realtime disconnected. Re-connecting in ${timeout / 1000} seconds.`);
+                  yield this.sleep(timeout);
+                  this.reconnectAttempts++;
+                  try {
+                    yield this.createSocket();
+                  } catch (error) {
+                    console.error('Failed to reconnect:', error);
+                  }
+                });
+              });
+              socket.addEventListener('error', function (event) {
+                if (connectionId !== _this5.connectionId || socket !== _this5.socket) {
+                  return;
+                }
+                _this5.stopHeartbeat();
+                var error = new Error('WebSocket error');
+                console.error('WebSocket error:', error.message);
+                _this5.onErrorCallbacks.forEach(function (callback) {
+                  return callback(error);
+                });
+                reject(error);
+              });
+            } catch (error) {
+              reject(error);
+            }
+          });
+        });
+      }
+    }, {
+      key: "closeSocket",
+      value: function closeSocket() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this6 = this;
+          this.stopHeartbeat();
+          if (this.socket) {
+            return new Promise(function (resolve) {
+              if (!_this6.socket) {
+                resolve();
+                return;
+              }
+              if (_this6.socket.readyState === WebSocket.OPEN || _this6.socket.readyState === WebSocket.CONNECTING) {
+                _this6.socket.addEventListener('close', function () {
+                  resolve();
+                }, {
+                  once: true
+                });
+                _this6.socket.close(RealtimeCode.NORMAL_CLOSURE);
+              } else {
+                resolve();
+              }
+            });
+          }
+        });
+      }
+    }, {
+      key: "getTimeout",
+      value: function getTimeout() {
+        if (this.reconnectAttempts < 5) {
+          return 1000;
+        } else if (this.reconnectAttempts < 15) {
+          return 5000;
+        } else if (this.reconnectAttempts < 100) {
+          return 10000;
+        } else {
+          return 60000;
+        }
+      }
+    }, {
+      key: "sleep",
+      value: function sleep(ms) {
+        return new Promise(function (resolve) {
+          return setTimeout(resolve, ms);
+        });
+      }
+      /**
+       * Convert a channel value to a string
+       *
+       * @private
+       * @param {string | Channel<any> | ActionableChannel | ResolvedChannel} channel - Channel value (string or Channel builder instance)
+       * @returns {string} Channel string representation
+       */
+    }, {
+      key: "channelToString",
+      value: function channelToString(channel) {
+        if (typeof channel === 'string') {
+          return channel;
+        }
+        // All Channel instances have toString() method
+        if (channel && typeof channel.toString === 'function') {
+          return channel.toString();
+        }
+        return String(channel);
+      }
+    }, {
+      key: "subscribe",
+      value: function subscribe(channelsOrChannel, callback) {
+        var queries = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this7 = this;
+          var channelArray = Array.isArray(channelsOrChannel) ? channelsOrChannel : [channelsOrChannel];
+          // Convert all channels to strings
+          var channelStrings = channelArray.map(function (ch) {
+            return _this7.channelToString(ch);
+          });
+          var channels = new Set(channelStrings);
+          // Convert queries to array of strings
+          // Ensure each query is a separate string in the array
+          var queryStrings = [];
+          for (var q of queries !== null && queries !== void 0 ? queries : []) {
+            if (Array.isArray(q)) {
+              // Handle nested arrays: [[q1, q2]] -> [q1, q2]
+              for (var inner of q) {
+                queryStrings.push(typeof inner === 'string' ? inner : inner.toString());
+              }
+            } else {
+              queryStrings.push(typeof q === 'string' ? q : q.toString());
+            }
+          }
+          // Allocate a new slot index
+          this.subscriptionsCounter++;
+          var slot = this.subscriptionsCounter;
+          // Store slot-centric data: channels, queries, and callback belong to the slot
+          // queries is stored as string[] (array of query strings)
+          // No channel mutation occurs here - channels are derived from slots in createSocket()
+          this.activeSubscriptions.set(slot, {
+            channels: channels,
+            queries: queryStrings,
+            callback: callback
+          });
+          this.subCallDepth++;
+          yield this.sleep(this.DEBOUNCE_MS);
+          if (this.subCallDepth === 1) {
+            yield this.createSocket();
+          }
+          this.subCallDepth--;
+          return {
+            close: function close() {
+              return __awaiter(_this7, void 0, void 0, function* () {
+                var subscriptionId = this.slotToSubscriptionId.get(slot);
+                this.activeSubscriptions.delete(slot);
+                this.slotToSubscriptionId.delete(slot);
+                if (subscriptionId) {
+                  this.subscriptionIdToSlot.delete(subscriptionId);
+                }
+                yield this.createSocket();
+              });
+            }
+          };
+        });
+      }
+      // cleanUp is no longer needed - slots are removed directly in subscribe().close()
+      // Channels are automatically rebuilt from remaining slots in createSocket()
+    }, {
+      key: "handleMessage",
+      value: function handleMessage(message) {
+        if (!message.type) {
+          return;
+        }
+        switch (message.type) {
+          case this.TYPE_CONNECTED:
+            this.handleResponseConnected(message);
+            break;
+          case this.TYPE_ERROR:
+            this.handleResponseError(message);
+            break;
+          case this.TYPE_EVENT:
+            this.handleResponseEvent(message);
+            break;
+          case this.TYPE_PONG:
+            // Handle pong response if needed
+            break;
+        }
+      }
+    }, {
+      key: "handleResponseConnected",
+      value: function handleResponseConnected(message) {
+        var _a, _b;
+        if (!message.data) {
+          return;
+        }
+        var messageData = message.data;
+        // Store subscription ID mappings from backend
+        // Format: { "0": "sub_a1f9", "1": "sub_b83c", ... }
+        if (messageData.subscriptions) {
+          this.slotToSubscriptionId.clear();
+          this.subscriptionIdToSlot.clear();
+          for (var _ref47 of Object.entries(messageData.subscriptions)) {
+            var _ref48 = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/slicedToArray")(_ref47, 2);
+            var slotStr = _ref48[0];
+            var subscriptionId = _ref48[1];
+            var slot = Number(slotStr);
+            if (!isNaN(slot)) {
+              this.slotToSubscriptionId.set(slot, subscriptionId);
+              this.subscriptionIdToSlot.set(subscriptionId, slot);
+            }
+          }
+        }
+        var session = this.client.config.session;
+        if (!session) {
+          try {
+            var cookie = JSON.parse((_a = window.localStorage.getItem('cookieFallback')) !== null && _a !== void 0 ? _a : '{}');
+            session = cookie === null || cookie === void 0 ? void 0 : cookie[`a_session_${this.client.config.project}`];
+          } catch (error) {
+            console.error('Failed to parse cookie fallback:', error);
+          }
+        }
+        if (session && !messageData.user) {
+          (_b = this.socket) === null || _b === void 0 ? void 0 : _b.send(JSON.stringify({
+            type: 'authentication',
+            data: {
+              session: session
+            }
+          }));
+        }
+      }
+    }, {
+      key: "handleResponseError",
+      value: function handleResponseError(message) {
+        var _a, _b;
+        var error = new AppwriteException(((_a = message.data) === null || _a === void 0 ? void 0 : _a.message) || 'Unknown error');
+        var statusCode = (_b = message.data) === null || _b === void 0 ? void 0 : _b.code;
+        this.onErrorCallbacks.forEach(function (callback) {
+          return callback(error, statusCode);
+        });
+      }
+    }, {
+      key: "handleResponseEvent",
+      value: function handleResponseEvent(message) {
+        var data = message.data;
+        if (!data) {
+          return;
+        }
+        var channels = data.channels;
+        var events = data.events;
+        var payload = data.payload;
+        var timestamp = data.timestamp;
+        var subscriptions = data.subscriptions;
+        if (!channels || !events || !payload || !subscriptions || subscriptions.length === 0) {
+          return;
+        }
+        // Iterate over all matching subscriptionIds and call callback for each
+        for (var subscriptionId of subscriptions) {
+          // O(1) lookup using subscriptionId
+          var slot = this.subscriptionIdToSlot.get(subscriptionId);
+          if (slot !== undefined) {
+            var subscription = this.activeSubscriptions.get(slot);
+            if (subscription) {
+              var response = {
+                events: events,
+                channels: channels,
+                timestamp: timestamp,
+                payload: payload,
+                subscriptions: subscriptions
+              };
+              subscription.callback(response);
+            }
+          }
+        }
+      }
+    }]);
+  }();
+  /**
+   * Helper class to generate permission strings for resources.
+   */
+  var Permission = /*#__PURE__*/_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(function Permission() {
+    _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Permission);
+  });
+  /**
+   * Generate read permission string for the provided role.
+   *
+   * @param {string} role
+   * @returns {string}
+   */
+  Permission.read = function (role) {
+    return `read("${role}")`;
+  };
+  /**
+   * Generate write permission string for the provided role.
+   *
+   * This is an alias of update, delete, and possibly create.
+   * Don't use write in combination with update, delete, or create.
+   *
+   * @param {string} role
+   * @returns {string}
+   */
+  Permission.write = function (role) {
+    return `write("${role}")`;
+  };
+  /**
+   * Generate create permission string for the provided role.
+   *
+   * @param {string} role
+   * @returns {string}
+   */
+  Permission.create = function (role) {
+    return `create("${role}")`;
+  };
+  /**
+   * Generate update permission string for the provided role.
+   *
+   * @param {string} role
+   * @returns {string}
+   */
+  Permission.update = function (role) {
+    return `update("${role}")`;
+  };
+  /**
+   * Generate delete permission string for the provided role.
+   *
+   * @param {string} role
+   * @returns {string}
+   */
+  Permission.delete = function (role) {
+    return `delete("${role}")`;
+  };
+
+  /**
+   * Helper class to generate role strings for `Permission`.
+   */
+  var Role = /*#__PURE__*/function () {
+    function Role() {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Role);
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Role, null, [{
+      key: "any",
+      value:
+      /**
+       * Grants access to anyone.
+       *
+       * This includes authenticated and unauthenticated users.
+       *
+       * @returns {string}
+       */
+      function any() {
+        return 'any';
+      }
+      /**
+       * Grants access to a specific user by user ID.
+       *
+       * You can optionally pass verified or unverified for
+       * `status` to target specific types of users.
+       *
+       * @param {string} id
+       * @param {string} status
+       * @returns {string}
+       */
+    }, {
+      key: "user",
+      value: function user(id) {
+        var status = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        if (status === '') {
+          return `user:${id}`;
+        }
+        return `user:${id}/${status}`;
+      }
+      /**
+       * Grants access to any authenticated or anonymous user.
+       *
+       * You can optionally pass verified or unverified for
+       * `status` to target specific types of users.
+       *
+       * @param {string} status
+       * @returns {string}
+       */
+    }, {
+      key: "users",
+      value: function users() {
+        var status = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+        if (status === '') {
+          return 'users';
+        }
+        return `users/${status}`;
+      }
+      /**
+       * Grants access to any guest user without a session.
+       *
+       * Authenticated users don't have access to this role.
+       *
+       * @returns {string}
+       */
+    }, {
+      key: "guests",
+      value: function guests() {
+        return 'guests';
+      }
+      /**
+       * Grants access to a team by team ID.
+       *
+       * You can optionally pass a role for `role` to target
+       * team members with the specified role.
+       *
+       * @param {string} id
+       * @param {string} role
+       * @returns {string}
+       */
+    }, {
+      key: "team",
+      value: function team(id) {
+        var role = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        if (role === '') {
+          return `team:${id}`;
+        }
+        return `team:${id}/${role}`;
+      }
+      /**
+       * Grants access to a specific member of a team.
+       *
+       * When the member is removed from the team, they will
+       * no longer have access.
+       *
+       * @param {string} id
+       * @returns {string}
+       */
+    }, {
+      key: "member",
+      value: function member(id) {
+        return `member:${id}`;
+      }
+      /**
+       * Grants access to a user with the specified label.
+       *
+       * @param {string} name
+       * @returns  {string}
+       */
+    }, {
+      key: "label",
+      value: function label(name) {
+        return `label:${name}`;
+      }
+    }]);
+  }();
+  var _a, _ID_hexTimestamp;
+  /**
+   * Helper class to generate ID strings for resources.
+   */
+  var ID = /*#__PURE__*/function () {
+    function ID() {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, ID);
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(ID, null, [{
+      key: "custom",
+      value:
+      /**
+       * Uses the provided ID as the ID for the resource.
+       *
+       * @param {string} id
+       * @returns {string}
+       */
+      function custom(id) {
+        return id;
+      }
+      /**
+       * Have Appwrite generate a unique ID for you.
+       *
+       * @param {number} padding. Default is 7.
+       * @returns {string}
+       */
+    }, {
+      key: "unique",
+      value: function unique() {
+        var padding = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 7;
+        // Generate a unique ID with padding to have a longer ID
+        var baseId = __classPrivateFieldGet(ID, _a, "m", _ID_hexTimestamp).call(ID);
+        var randomPadding = '';
+        for (var i = 0; i < padding; i++) {
+          var randomHexDigit = Math.floor(Math.random() * 16).toString(16);
+          randomPadding += randomHexDigit;
+        }
+        return baseId + randomPadding;
+      }
+    }]);
+  }();
+  _a = ID, _ID_hexTimestamp = function _ID_hexTimestamp() {
+    var now = new Date();
+    var sec = Math.floor(now.getTime() / 1000);
+    var msec = now.getMilliseconds();
+    // Convert to hexadecimal
+    var hexTimestamp = sec.toString(16) + msec.toString(16).padStart(5, '0');
+    return hexTimestamp;
+  };
+  function normalize(id) {
+    var trimmed = id.trim();
+    return trimmed === "" ? "*" : trimmed;
+  }
+  var Channel = /*#__PURE__*/function () {
+    function Channel(segments) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Channel);
+      this.segments = segments;
+    }
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Channel, [{
+      key: "next",
+      value: function next(segment, id) {
+        var segments = id === undefined ? [].concat(_$$_REQUIRE(_dependencyMap[8], "@babel/runtime/helpers/toConsumableArray")(this.segments), [segment]) : [].concat(_$$_REQUIRE(_dependencyMap[8], "@babel/runtime/helpers/toConsumableArray")(this.segments), [segment, normalize(id)]);
+        return new Channel(segments);
+      }
+    }, {
+      key: "resolve",
+      value: function resolve(action) {
+        return new Channel([].concat(_$$_REQUIRE(_dependencyMap[8], "@babel/runtime/helpers/toConsumableArray")(this.segments), [action]));
+      }
+    }, {
+      key: "toString",
+      value: function toString() {
+        return this.segments.join(".");
+      }
+      // --- DATABASE ROUTE ---
+      // Only available on Channel<Database>
+    }, {
+      key: "collection",
+      value: function collection(id) {
+        // Default: wildcard collection ID
+        return this.next("collections", id !== null && id !== void 0 ? id : "*");
+      }
+      // Only available on Channel<Collection>
+    }, {
+      key: "document",
+      value: function document(id) {
+        // Default: no document ID segment
+        return this.next("documents", id);
+      }
+      // --- TABLESDB ROUTE ---
+    }, {
+      key: "table",
+      value: function table(id) {
+        // Default: wildcard table ID
+        return this.next("tables", id !== null && id !== void 0 ? id : "*");
+      }
+    }, {
+      key: "row",
+      value: function row(id) {
+        // Default: no row ID segment
+        return this.next("rows", id);
+      }
+      // --- BUCKET ROUTE ---
+    }, {
+      key: "file",
+      value: function file(id) {
+        // Default: no file ID segment
+        return this.next("files", id);
+      }
+      // --- TERMINAL ACTIONS ---
+      // Restricted to the Actionable union
+    }, {
+      key: "create",
+      value: function create() {
+        return this.resolve("create");
+      }
+    }, {
+      key: "upsert",
+      value: function upsert() {
+        return this.resolve("upsert");
+      }
+    }, {
+      key: "update",
+      value: function update() {
+        return this.resolve("update");
+      }
+    }, {
+      key: "delete",
+      value: function _delete() {
+        return this.resolve("delete");
+      }
+      // --- ROOT FACTORIES ---
+    }], [{
+      key: "database",
+      value: function database() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["databases", normalize(id)]);
+      }
+    }, {
+      key: "execution",
+      value: function execution() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["executions", normalize(id)]);
+      }
+    }, {
+      key: "tablesdb",
+      value: function tablesdb() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["tablesdb", normalize(id)]);
+      }
+    }, {
+      key: "bucket",
+      value: function bucket() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["buckets", normalize(id)]);
+      }
+    }, {
+      key: "function",
+      value: function _function() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["functions", normalize(id)]);
+      }
+    }, {
+      key: "team",
+      value: function team() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["teams", normalize(id)]);
+      }
+    }, {
+      key: "membership",
+      value: function membership() {
+        var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "*";
+        return new Channel(["memberships", normalize(id)]);
+      }
+    }, {
+      key: "account",
+      value: function account() {
+        return "account";
+      }
+      // Global events
+    }, {
+      key: "documents",
+      value: function documents() {
+        return "documents";
+      }
+    }, {
+      key: "rows",
+      value: function rows() {
+        return "rows";
+      }
+    }, {
+      key: "files",
+      value: function files() {
+        return "files";
+      }
+    }, {
+      key: "executions",
+      value: function executions() {
+        return "executions";
+      }
+    }, {
+      key: "teams",
+      value: function teams() {
+        return "teams";
+      }
+    }, {
+      key: "memberships",
+      value: function memberships() {
+        return "memberships";
+      }
+    }]);
+  }();
+  exports.Condition = void 0;
+  (function (Condition) {
+    Condition["Equal"] = "equal";
+    Condition["NotEqual"] = "notEqual";
+    Condition["GreaterThan"] = "greaterThan";
+    Condition["GreaterThanEqual"] = "greaterThanEqual";
+    Condition["LessThan"] = "lessThan";
+    Condition["LessThanEqual"] = "lessThanEqual";
+    Condition["Contains"] = "contains";
+    Condition["IsNull"] = "isNull";
+    Condition["IsNotNull"] = "isNotNull";
+  })(exports.Condition || (exports.Condition = {}));
+  /**
+   * Helper class to generate operator strings for atomic operations.
+   */
+  var Operator = /*#__PURE__*/function () {
+    /**
+     * Constructor for Operator class.
+     *
+     * @param {string} method
+     * @param {OperatorValues} values
+     */
+    function Operator(method, values) {
+      _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck")(this, Operator);
+      this.method = method;
+      if (values !== undefined) {
+        if (Array.isArray(values)) {
+          this.values = values;
+        } else {
+          this.values = [values];
+        }
+      }
+    }
+    /**
+     * Convert the operator object to a JSON string.
+     *
+     * @returns {string}
+     */
+    return _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass")(Operator, [{
+      key: "toString",
+      value: function toString() {
+        return JSON.stringify({
+          method: this.method,
+          values: this.values
+        });
+      }
+    }]);
+  }();
+  /**
+   * Increment a numeric attribute by a specified value.
+   *
+   * @param {number} value
+   * @param {number} max
+   * @returns {string}
+   */
+  Operator.increment = function () {
+    var value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+    var max = arguments.length > 1 ? arguments[1] : undefined;
+    if (isNaN(value) || !isFinite(value)) {
+      throw new Error("Value cannot be NaN or Infinity");
+    }
+    if (max !== undefined && (isNaN(max) || !isFinite(max))) {
+      throw new Error("Max cannot be NaN or Infinity");
+    }
+    var values = [value];
+    if (max !== undefined) {
+      values.push(max);
+    }
+    return new Operator("increment", values).toString();
+  };
+  /**
+   * Decrement a numeric attribute by a specified value.
+   *
+   * @param {number} value
+   * @param {number} min
+   * @returns {string}
+   */
+  Operator.decrement = function () {
+    var value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+    var min = arguments.length > 1 ? arguments[1] : undefined;
+    if (isNaN(value) || !isFinite(value)) {
+      throw new Error("Value cannot be NaN or Infinity");
+    }
+    if (min !== undefined && (isNaN(min) || !isFinite(min))) {
+      throw new Error("Min cannot be NaN or Infinity");
+    }
+    var values = [value];
+    if (min !== undefined) {
+      values.push(min);
+    }
+    return new Operator("decrement", values).toString();
+  };
+  /**
+   * Multiply a numeric attribute by a specified factor.
+   *
+   * @param {number} factor
+   * @param {number} max
+   * @returns {string}
+   */
+  Operator.multiply = function (factor, max) {
+    if (isNaN(factor) || !isFinite(factor)) {
+      throw new Error("Factor cannot be NaN or Infinity");
+    }
+    if (max !== undefined && (isNaN(max) || !isFinite(max))) {
+      throw new Error("Max cannot be NaN or Infinity");
+    }
+    var values = [factor];
+    if (max !== undefined) {
+      values.push(max);
+    }
+    return new Operator("multiply", values).toString();
+  };
+  /**
+   * Divide a numeric attribute by a specified divisor.
+   *
+   * @param {number} divisor
+   * @param {number} min
+   * @returns {string}
+   */
+  Operator.divide = function (divisor, min) {
+    if (isNaN(divisor) || !isFinite(divisor)) {
+      throw new Error("Divisor cannot be NaN or Infinity");
+    }
+    if (min !== undefined && (isNaN(min) || !isFinite(min))) {
+      throw new Error("Min cannot be NaN or Infinity");
+    }
+    if (divisor === 0) {
+      throw new Error("Divisor cannot be zero");
+    }
+    var values = [divisor];
+    if (min !== undefined) {
+      values.push(min);
+    }
+    return new Operator("divide", values).toString();
+  };
+  /**
+   * Apply modulo operation on a numeric attribute.
+   *
+   * @param {number} divisor
+   * @returns {string}
+   */
+  Operator.modulo = function (divisor) {
+    if (isNaN(divisor) || !isFinite(divisor)) {
+      throw new Error("Divisor cannot be NaN or Infinity");
+    }
+    if (divisor === 0) {
+      throw new Error("Divisor cannot be zero");
+    }
+    return new Operator("modulo", [divisor]).toString();
+  };
+  /**
+   * Raise a numeric attribute to a specified power.
+   *
+   * @param {number} exponent
+   * @param {number} max
+   * @returns {string}
+   */
+  Operator.power = function (exponent, max) {
+    if (isNaN(exponent) || !isFinite(exponent)) {
+      throw new Error("Exponent cannot be NaN or Infinity");
+    }
+    if (max !== undefined && (isNaN(max) || !isFinite(max))) {
+      throw new Error("Max cannot be NaN or Infinity");
+    }
+    var values = [exponent];
+    if (max !== undefined) {
+      values.push(max);
+    }
+    return new Operator("power", values).toString();
+  };
+  /**
+   * Append values to an array attribute.
+   *
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Operator.arrayAppend = function (values) {
+    return new Operator("arrayAppend", values).toString();
+  };
+  /**
+   * Prepend values to an array attribute.
+   *
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Operator.arrayPrepend = function (values) {
+    return new Operator("arrayPrepend", values).toString();
+  };
+  /**
+   * Insert a value at a specific index in an array attribute.
+   *
+   * @param {number} index
+   * @param {any} value
+   * @returns {string}
+   */
+  Operator.arrayInsert = function (index, value) {
+    return new Operator("arrayInsert", [index, value]).toString();
+  };
+  /**
+   * Remove a value from an array attribute.
+   *
+   * @param {any} value
+   * @returns {string}
+   */
+  Operator.arrayRemove = function (value) {
+    return new Operator("arrayRemove", [value]).toString();
+  };
+  /**
+   * Remove duplicate values from an array attribute.
+   *
+   * @returns {string}
+   */
+  Operator.arrayUnique = function () {
+    return new Operator("arrayUnique", []).toString();
+  };
+  /**
+   * Keep only values that exist in both the current array and the provided array.
+   *
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Operator.arrayIntersect = function (values) {
+    return new Operator("arrayIntersect", values).toString();
+  };
+  /**
+   * Remove values from the array that exist in the provided array.
+   *
+   * @param {any[]} values
+   * @returns {string}
+   */
+  Operator.arrayDiff = function (values) {
+    return new Operator("arrayDiff", values).toString();
+  };
+  /**
+   * Filter array values based on a condition.
+   *
+   * @param {Condition} condition
+   * @param {any} value
+   * @returns {string}
+   */
+  Operator.arrayFilter = function (condition, value) {
+    var values = [condition, value === undefined ? null : value];
+    return new Operator("arrayFilter", values).toString();
+  };
+  /**
+   * Concatenate a value to a string or array attribute.
+   *
+   * @param {any} value
+   * @returns {string}
+   */
+  Operator.stringConcat = function (value) {
+    return new Operator("stringConcat", [value]).toString();
+  };
+  /**
+   * Replace occurrences of a search string with a replacement string.
+   *
+   * @param {string} search
+   * @param {string} replace
+   * @returns {string}
+   */
+  Operator.stringReplace = function (search, replace) {
+    return new Operator("stringReplace", [search, replace]).toString();
+  };
+  /**
+   * Toggle a boolean attribute.
+   *
+   * @returns {string}
+   */
+  Operator.toggle = function () {
+    return new Operator("toggle", []).toString();
+  };
+  /**
+   * Add days to a date attribute.
+   *
+   * @param {number} days
+   * @returns {string}
+   */
+  Operator.dateAddDays = function (days) {
+    return new Operator("dateAddDays", [days]).toString();
+  };
+  /**
+   * Subtract days from a date attribute.
+   *
+   * @param {number} days
+   * @returns {string}
+   */
+  Operator.dateSubDays = function (days) {
+    return new Operator("dateSubDays", [days]).toString();
+  };
+  /**
+   * Set a date attribute to the current date and time.
+   *
+   * @returns {string}
+   */
+  Operator.dateSetNow = function () {
+    return new Operator("dateSetNow", []).toString();
+  };
+  exports.AuthenticatorType = void 0;
+  (function (AuthenticatorType) {
+    AuthenticatorType["Totp"] = "totp";
+  })(exports.AuthenticatorType || (exports.AuthenticatorType = {}));
+  exports.AuthenticationFactor = void 0;
+  (function (AuthenticationFactor) {
+    AuthenticationFactor["Email"] = "email";
+    AuthenticationFactor["Phone"] = "phone";
+    AuthenticationFactor["Totp"] = "totp";
+    AuthenticationFactor["Recoverycode"] = "recoverycode";
+  })(exports.AuthenticationFactor || (exports.AuthenticationFactor = {}));
+  exports.OAuthProvider = void 0;
+  (function (OAuthProvider) {
+    OAuthProvider["Amazon"] = "amazon";
+    OAuthProvider["Apple"] = "apple";
+    OAuthProvider["Auth0"] = "auth0";
+    OAuthProvider["Authentik"] = "authentik";
+    OAuthProvider["Autodesk"] = "autodesk";
+    OAuthProvider["Bitbucket"] = "bitbucket";
+    OAuthProvider["Bitly"] = "bitly";
+    OAuthProvider["Box"] = "box";
+    OAuthProvider["Dailymotion"] = "dailymotion";
+    OAuthProvider["Discord"] = "discord";
+    OAuthProvider["Disqus"] = "disqus";
+    OAuthProvider["Dropbox"] = "dropbox";
+    OAuthProvider["Etsy"] = "etsy";
+    OAuthProvider["Facebook"] = "facebook";
+    OAuthProvider["Figma"] = "figma";
+    OAuthProvider["Github"] = "github";
+    OAuthProvider["Gitlab"] = "gitlab";
+    OAuthProvider["Google"] = "google";
+    OAuthProvider["Linkedin"] = "linkedin";
+    OAuthProvider["Microsoft"] = "microsoft";
+    OAuthProvider["Notion"] = "notion";
+    OAuthProvider["Oidc"] = "oidc";
+    OAuthProvider["Okta"] = "okta";
+    OAuthProvider["Paypal"] = "paypal";
+    OAuthProvider["PaypalSandbox"] = "paypalSandbox";
+    OAuthProvider["Podio"] = "podio";
+    OAuthProvider["Salesforce"] = "salesforce";
+    OAuthProvider["Slack"] = "slack";
+    OAuthProvider["Spotify"] = "spotify";
+    OAuthProvider["Stripe"] = "stripe";
+    OAuthProvider["Tradeshift"] = "tradeshift";
+    OAuthProvider["TradeshiftBox"] = "tradeshiftBox";
+    OAuthProvider["Twitch"] = "twitch";
+    OAuthProvider["Wordpress"] = "wordpress";
+    OAuthProvider["Yahoo"] = "yahoo";
+    OAuthProvider["Yammer"] = "yammer";
+    OAuthProvider["Yandex"] = "yandex";
+    OAuthProvider["Zoho"] = "zoho";
+    OAuthProvider["Zoom"] = "zoom";
+  })(exports.OAuthProvider || (exports.OAuthProvider = {}));
+  exports.Browser = void 0;
+  (function (Browser) {
+    Browser["AvantBrowser"] = "aa";
+    Browser["AndroidWebViewBeta"] = "an";
+    Browser["GoogleChrome"] = "ch";
+    Browser["GoogleChromeIOS"] = "ci";
+    Browser["GoogleChromeMobile"] = "cm";
+    Browser["Chromium"] = "cr";
+    Browser["MozillaFirefox"] = "ff";
+    Browser["Safari"] = "sf";
+    Browser["MobileSafari"] = "mf";
+    Browser["MicrosoftEdge"] = "ps";
+    Browser["MicrosoftEdgeIOS"] = "oi";
+    Browser["OperaMini"] = "om";
+    Browser["Opera"] = "op";
+    Browser["OperaNext"] = "on";
+  })(exports.Browser || (exports.Browser = {}));
+  exports.CreditCard = void 0;
+  (function (CreditCard) {
+    CreditCard["AmericanExpress"] = "amex";
+    CreditCard["Argencard"] = "argencard";
+    CreditCard["Cabal"] = "cabal";
+    CreditCard["Cencosud"] = "cencosud";
+    CreditCard["DinersClub"] = "diners";
+    CreditCard["Discover"] = "discover";
+    CreditCard["Elo"] = "elo";
+    CreditCard["Hipercard"] = "hipercard";
+    CreditCard["JCB"] = "jcb";
+    CreditCard["Mastercard"] = "mastercard";
+    CreditCard["Naranja"] = "naranja";
+    CreditCard["TarjetaShopping"] = "targeta-shopping";
+    CreditCard["UnionPay"] = "unionpay";
+    CreditCard["Visa"] = "visa";
+    CreditCard["MIR"] = "mir";
+    CreditCard["Maestro"] = "maestro";
+    CreditCard["Rupay"] = "rupay";
+  })(exports.CreditCard || (exports.CreditCard = {}));
+  exports.Flag = void 0;
+  (function (Flag) {
+    Flag["Afghanistan"] = "af";
+    Flag["Angola"] = "ao";
+    Flag["Albania"] = "al";
+    Flag["Andorra"] = "ad";
+    Flag["UnitedArabEmirates"] = "ae";
+    Flag["Argentina"] = "ar";
+    Flag["Armenia"] = "am";
+    Flag["AntiguaAndBarbuda"] = "ag";
+    Flag["Australia"] = "au";
+    Flag["Austria"] = "at";
+    Flag["Azerbaijan"] = "az";
+    Flag["Burundi"] = "bi";
+    Flag["Belgium"] = "be";
+    Flag["Benin"] = "bj";
+    Flag["BurkinaFaso"] = "bf";
+    Flag["Bangladesh"] = "bd";
+    Flag["Bulgaria"] = "bg";
+    Flag["Bahrain"] = "bh";
+    Flag["Bahamas"] = "bs";
+    Flag["BosniaAndHerzegovina"] = "ba";
+    Flag["Belarus"] = "by";
+    Flag["Belize"] = "bz";
+    Flag["Bolivia"] = "bo";
+    Flag["Brazil"] = "br";
+    Flag["Barbados"] = "bb";
+    Flag["BruneiDarussalam"] = "bn";
+    Flag["Bhutan"] = "bt";
+    Flag["Botswana"] = "bw";
+    Flag["CentralAfricanRepublic"] = "cf";
+    Flag["Canada"] = "ca";
+    Flag["Switzerland"] = "ch";
+    Flag["Chile"] = "cl";
+    Flag["China"] = "cn";
+    Flag["CoteDIvoire"] = "ci";
+    Flag["Cameroon"] = "cm";
+    Flag["DemocraticRepublicOfTheCongo"] = "cd";
+    Flag["RepublicOfTheCongo"] = "cg";
+    Flag["Colombia"] = "co";
+    Flag["Comoros"] = "km";
+    Flag["CapeVerde"] = "cv";
+    Flag["CostaRica"] = "cr";
+    Flag["Cuba"] = "cu";
+    Flag["Cyprus"] = "cy";
+    Flag["CzechRepublic"] = "cz";
+    Flag["Germany"] = "de";
+    Flag["Djibouti"] = "dj";
+    Flag["Dominica"] = "dm";
+    Flag["Denmark"] = "dk";
+    Flag["DominicanRepublic"] = "do";
+    Flag["Algeria"] = "dz";
+    Flag["Ecuador"] = "ec";
+    Flag["Egypt"] = "eg";
+    Flag["Eritrea"] = "er";
+    Flag["Spain"] = "es";
+    Flag["Estonia"] = "ee";
+    Flag["Ethiopia"] = "et";
+    Flag["Finland"] = "fi";
+    Flag["Fiji"] = "fj";
+    Flag["France"] = "fr";
+    Flag["MicronesiaFederatedStatesOf"] = "fm";
+    Flag["Gabon"] = "ga";
+    Flag["UnitedKingdom"] = "gb";
+    Flag["Georgia"] = "ge";
+    Flag["Ghana"] = "gh";
+    Flag["Guinea"] = "gn";
+    Flag["Gambia"] = "gm";
+    Flag["GuineaBissau"] = "gw";
+    Flag["EquatorialGuinea"] = "gq";
+    Flag["Greece"] = "gr";
+    Flag["Grenada"] = "gd";
+    Flag["Guatemala"] = "gt";
+    Flag["Guyana"] = "gy";
+    Flag["Honduras"] = "hn";
+    Flag["Croatia"] = "hr";
+    Flag["Haiti"] = "ht";
+    Flag["Hungary"] = "hu";
+    Flag["Indonesia"] = "id";
+    Flag["India"] = "in";
+    Flag["Ireland"] = "ie";
+    Flag["IranIslamicRepublicOf"] = "ir";
+    Flag["Iraq"] = "iq";
+    Flag["Iceland"] = "is";
+    Flag["Israel"] = "il";
+    Flag["Italy"] = "it";
+    Flag["Jamaica"] = "jm";
+    Flag["Jordan"] = "jo";
+    Flag["Japan"] = "jp";
+    Flag["Kazakhstan"] = "kz";
+    Flag["Kenya"] = "ke";
+    Flag["Kyrgyzstan"] = "kg";
+    Flag["Cambodia"] = "kh";
+    Flag["Kiribati"] = "ki";
+    Flag["SaintKittsAndNevis"] = "kn";
+    Flag["SouthKorea"] = "kr";
+    Flag["Kuwait"] = "kw";
+    Flag["LaoPeopleSDemocraticRepublic"] = "la";
+    Flag["Lebanon"] = "lb";
+    Flag["Liberia"] = "lr";
+    Flag["Libya"] = "ly";
+    Flag["SaintLucia"] = "lc";
+    Flag["Liechtenstein"] = "li";
+    Flag["SriLanka"] = "lk";
+    Flag["Lesotho"] = "ls";
+    Flag["Lithuania"] = "lt";
+    Flag["Luxembourg"] = "lu";
+    Flag["Latvia"] = "lv";
+    Flag["Morocco"] = "ma";
+    Flag["Monaco"] = "mc";
+    Flag["Moldova"] = "md";
+    Flag["Madagascar"] = "mg";
+    Flag["Maldives"] = "mv";
+    Flag["Mexico"] = "mx";
+    Flag["MarshallIslands"] = "mh";
+    Flag["NorthMacedonia"] = "mk";
+    Flag["Mali"] = "ml";
+    Flag["Malta"] = "mt";
+    Flag["Myanmar"] = "mm";
+    Flag["Montenegro"] = "me";
+    Flag["Mongolia"] = "mn";
+    Flag["Mozambique"] = "mz";
+    Flag["Mauritania"] = "mr";
+    Flag["Mauritius"] = "mu";
+    Flag["Malawi"] = "mw";
+    Flag["Malaysia"] = "my";
+    Flag["Namibia"] = "na";
+    Flag["Niger"] = "ne";
+    Flag["Nigeria"] = "ng";
+    Flag["Nicaragua"] = "ni";
+    Flag["Netherlands"] = "nl";
+    Flag["Norway"] = "no";
+    Flag["Nepal"] = "np";
+    Flag["Nauru"] = "nr";
+    Flag["NewZealand"] = "nz";
+    Flag["Oman"] = "om";
+    Flag["Pakistan"] = "pk";
+    Flag["Panama"] = "pa";
+    Flag["Peru"] = "pe";
+    Flag["Philippines"] = "ph";
+    Flag["Palau"] = "pw";
+    Flag["PapuaNewGuinea"] = "pg";
+    Flag["Poland"] = "pl";
+    Flag["FrenchPolynesia"] = "pf";
+    Flag["NorthKorea"] = "kp";
+    Flag["Portugal"] = "pt";
+    Flag["Paraguay"] = "py";
+    Flag["Qatar"] = "qa";
+    Flag["Romania"] = "ro";
+    Flag["Russia"] = "ru";
+    Flag["Rwanda"] = "rw";
+    Flag["SaudiArabia"] = "sa";
+    Flag["Sudan"] = "sd";
+    Flag["Senegal"] = "sn";
+    Flag["Singapore"] = "sg";
+    Flag["SolomonIslands"] = "sb";
+    Flag["SierraLeone"] = "sl";
+    Flag["ElSalvador"] = "sv";
+    Flag["SanMarino"] = "sm";
+    Flag["Somalia"] = "so";
+    Flag["Serbia"] = "rs";
+    Flag["SouthSudan"] = "ss";
+    Flag["SaoTomeAndPrincipe"] = "st";
+    Flag["Suriname"] = "sr";
+    Flag["Slovakia"] = "sk";
+    Flag["Slovenia"] = "si";
+    Flag["Sweden"] = "se";
+    Flag["Eswatini"] = "sz";
+    Flag["Seychelles"] = "sc";
+    Flag["Syria"] = "sy";
+    Flag["Chad"] = "td";
+    Flag["Togo"] = "tg";
+    Flag["Thailand"] = "th";
+    Flag["Tajikistan"] = "tj";
+    Flag["Turkmenistan"] = "tm";
+    Flag["TimorLeste"] = "tl";
+    Flag["Tonga"] = "to";
+    Flag["TrinidadAndTobago"] = "tt";
+    Flag["Tunisia"] = "tn";
+    Flag["Turkey"] = "tr";
+    Flag["Tuvalu"] = "tv";
+    Flag["Tanzania"] = "tz";
+    Flag["Uganda"] = "ug";
+    Flag["Ukraine"] = "ua";
+    Flag["Uruguay"] = "uy";
+    Flag["UnitedStates"] = "us";
+    Flag["Uzbekistan"] = "uz";
+    Flag["VaticanCity"] = "va";
+    Flag["SaintVincentAndTheGrenadines"] = "vc";
+    Flag["Venezuela"] = "ve";
+    Flag["Vietnam"] = "vn";
+    Flag["Vanuatu"] = "vu";
+    Flag["Samoa"] = "ws";
+    Flag["Yemen"] = "ye";
+    Flag["SouthAfrica"] = "za";
+    Flag["Zambia"] = "zm";
+    Flag["Zimbabwe"] = "zw";
+  })(exports.Flag || (exports.Flag = {}));
+  exports.Theme = void 0;
+  (function (Theme) {
+    Theme["Light"] = "light";
+    Theme["Dark"] = "dark";
+  })(exports.Theme || (exports.Theme = {}));
+  exports.Timezone = void 0;
+  (function (Timezone) {
+    Timezone["AfricaAbidjan"] = "africa/abidjan";
+    Timezone["AfricaAccra"] = "africa/accra";
+    Timezone["AfricaAddisAbaba"] = "africa/addis_ababa";
+    Timezone["AfricaAlgiers"] = "africa/algiers";
+    Timezone["AfricaAsmara"] = "africa/asmara";
+    Timezone["AfricaBamako"] = "africa/bamako";
+    Timezone["AfricaBangui"] = "africa/bangui";
+    Timezone["AfricaBanjul"] = "africa/banjul";
+    Timezone["AfricaBissau"] = "africa/bissau";
+    Timezone["AfricaBlantyre"] = "africa/blantyre";
+    Timezone["AfricaBrazzaville"] = "africa/brazzaville";
+    Timezone["AfricaBujumbura"] = "africa/bujumbura";
+    Timezone["AfricaCairo"] = "africa/cairo";
+    Timezone["AfricaCasablanca"] = "africa/casablanca";
+    Timezone["AfricaCeuta"] = "africa/ceuta";
+    Timezone["AfricaConakry"] = "africa/conakry";
+    Timezone["AfricaDakar"] = "africa/dakar";
+    Timezone["AfricaDarEsSalaam"] = "africa/dar_es_salaam";
+    Timezone["AfricaDjibouti"] = "africa/djibouti";
+    Timezone["AfricaDouala"] = "africa/douala";
+    Timezone["AfricaElAaiun"] = "africa/el_aaiun";
+    Timezone["AfricaFreetown"] = "africa/freetown";
+    Timezone["AfricaGaborone"] = "africa/gaborone";
+    Timezone["AfricaHarare"] = "africa/harare";
+    Timezone["AfricaJohannesburg"] = "africa/johannesburg";
+    Timezone["AfricaJuba"] = "africa/juba";
+    Timezone["AfricaKampala"] = "africa/kampala";
+    Timezone["AfricaKhartoum"] = "africa/khartoum";
+    Timezone["AfricaKigali"] = "africa/kigali";
+    Timezone["AfricaKinshasa"] = "africa/kinshasa";
+    Timezone["AfricaLagos"] = "africa/lagos";
+    Timezone["AfricaLibreville"] = "africa/libreville";
+    Timezone["AfricaLome"] = "africa/lome";
+    Timezone["AfricaLuanda"] = "africa/luanda";
+    Timezone["AfricaLubumbashi"] = "africa/lubumbashi";
+    Timezone["AfricaLusaka"] = "africa/lusaka";
+    Timezone["AfricaMalabo"] = "africa/malabo";
+    Timezone["AfricaMaputo"] = "africa/maputo";
+    Timezone["AfricaMaseru"] = "africa/maseru";
+    Timezone["AfricaMbabane"] = "africa/mbabane";
+    Timezone["AfricaMogadishu"] = "africa/mogadishu";
+    Timezone["AfricaMonrovia"] = "africa/monrovia";
+    Timezone["AfricaNairobi"] = "africa/nairobi";
+    Timezone["AfricaNdjamena"] = "africa/ndjamena";
+    Timezone["AfricaNiamey"] = "africa/niamey";
+    Timezone["AfricaNouakchott"] = "africa/nouakchott";
+    Timezone["AfricaOuagadougou"] = "africa/ouagadougou";
+    Timezone["AfricaPortonovo"] = "africa/porto-novo";
+    Timezone["AfricaSaoTome"] = "africa/sao_tome";
+    Timezone["AfricaTripoli"] = "africa/tripoli";
+    Timezone["AfricaTunis"] = "africa/tunis";
+    Timezone["AfricaWindhoek"] = "africa/windhoek";
+    Timezone["AmericaAdak"] = "america/adak";
+    Timezone["AmericaAnchorage"] = "america/anchorage";
+    Timezone["AmericaAnguilla"] = "america/anguilla";
+    Timezone["AmericaAntigua"] = "america/antigua";
+    Timezone["AmericaAraguaina"] = "america/araguaina";
+    Timezone["AmericaArgentinaBuenosAires"] = "america/argentina/buenos_aires";
+    Timezone["AmericaArgentinaCatamarca"] = "america/argentina/catamarca";
+    Timezone["AmericaArgentinaCordoba"] = "america/argentina/cordoba";
+    Timezone["AmericaArgentinaJujuy"] = "america/argentina/jujuy";
+    Timezone["AmericaArgentinaLaRioja"] = "america/argentina/la_rioja";
+    Timezone["AmericaArgentinaMendoza"] = "america/argentina/mendoza";
+    Timezone["AmericaArgentinaRioGallegos"] = "america/argentina/rio_gallegos";
+    Timezone["AmericaArgentinaSalta"] = "america/argentina/salta";
+    Timezone["AmericaArgentinaSanJuan"] = "america/argentina/san_juan";
+    Timezone["AmericaArgentinaSanLuis"] = "america/argentina/san_luis";
+    Timezone["AmericaArgentinaTucuman"] = "america/argentina/tucuman";
+    Timezone["AmericaArgentinaUshuaia"] = "america/argentina/ushuaia";
+    Timezone["AmericaAruba"] = "america/aruba";
+    Timezone["AmericaAsuncion"] = "america/asuncion";
+    Timezone["AmericaAtikokan"] = "america/atikokan";
+    Timezone["AmericaBahia"] = "america/bahia";
+    Timezone["AmericaBahiaBanderas"] = "america/bahia_banderas";
+    Timezone["AmericaBarbados"] = "america/barbados";
+    Timezone["AmericaBelem"] = "america/belem";
+    Timezone["AmericaBelize"] = "america/belize";
+    Timezone["AmericaBlancsablon"] = "america/blanc-sablon";
+    Timezone["AmericaBoaVista"] = "america/boa_vista";
+    Timezone["AmericaBogota"] = "america/bogota";
+    Timezone["AmericaBoise"] = "america/boise";
+    Timezone["AmericaCambridgeBay"] = "america/cambridge_bay";
+    Timezone["AmericaCampoGrande"] = "america/campo_grande";
+    Timezone["AmericaCancun"] = "america/cancun";
+    Timezone["AmericaCaracas"] = "america/caracas";
+    Timezone["AmericaCayenne"] = "america/cayenne";
+    Timezone["AmericaCayman"] = "america/cayman";
+    Timezone["AmericaChicago"] = "america/chicago";
+    Timezone["AmericaChihuahua"] = "america/chihuahua";
+    Timezone["AmericaCiudadJuarez"] = "america/ciudad_juarez";
+    Timezone["AmericaCostaRica"] = "america/costa_rica";
+    Timezone["AmericaCoyhaique"] = "america/coyhaique";
+    Timezone["AmericaCreston"] = "america/creston";
+    Timezone["AmericaCuiaba"] = "america/cuiaba";
+    Timezone["AmericaCuracao"] = "america/curacao";
+    Timezone["AmericaDanmarkshavn"] = "america/danmarkshavn";
+    Timezone["AmericaDawson"] = "america/dawson";
+    Timezone["AmericaDawsonCreek"] = "america/dawson_creek";
+    Timezone["AmericaDenver"] = "america/denver";
+    Timezone["AmericaDetroit"] = "america/detroit";
+    Timezone["AmericaDominica"] = "america/dominica";
+    Timezone["AmericaEdmonton"] = "america/edmonton";
+    Timezone["AmericaEirunepe"] = "america/eirunepe";
+    Timezone["AmericaElSalvador"] = "america/el_salvador";
+    Timezone["AmericaFortNelson"] = "america/fort_nelson";
+    Timezone["AmericaFortaleza"] = "america/fortaleza";
+    Timezone["AmericaGlaceBay"] = "america/glace_bay";
+    Timezone["AmericaGooseBay"] = "america/goose_bay";
+    Timezone["AmericaGrandTurk"] = "america/grand_turk";
+    Timezone["AmericaGrenada"] = "america/grenada";
+    Timezone["AmericaGuadeloupe"] = "america/guadeloupe";
+    Timezone["AmericaGuatemala"] = "america/guatemala";
+    Timezone["AmericaGuayaquil"] = "america/guayaquil";
+    Timezone["AmericaGuyana"] = "america/guyana";
+    Timezone["AmericaHalifax"] = "america/halifax";
+    Timezone["AmericaHavana"] = "america/havana";
+    Timezone["AmericaHermosillo"] = "america/hermosillo";
+    Timezone["AmericaIndianaIndianapolis"] = "america/indiana/indianapolis";
+    Timezone["AmericaIndianaKnox"] = "america/indiana/knox";
+    Timezone["AmericaIndianaMarengo"] = "america/indiana/marengo";
+    Timezone["AmericaIndianaPetersburg"] = "america/indiana/petersburg";
+    Timezone["AmericaIndianaTellCity"] = "america/indiana/tell_city";
+    Timezone["AmericaIndianaVevay"] = "america/indiana/vevay";
+    Timezone["AmericaIndianaVincennes"] = "america/indiana/vincennes";
+    Timezone["AmericaIndianaWinamac"] = "america/indiana/winamac";
+    Timezone["AmericaInuvik"] = "america/inuvik";
+    Timezone["AmericaIqaluit"] = "america/iqaluit";
+    Timezone["AmericaJamaica"] = "america/jamaica";
+    Timezone["AmericaJuneau"] = "america/juneau";
+    Timezone["AmericaKentuckyLouisville"] = "america/kentucky/louisville";
+    Timezone["AmericaKentuckyMonticello"] = "america/kentucky/monticello";
+    Timezone["AmericaKralendijk"] = "america/kralendijk";
+    Timezone["AmericaLaPaz"] = "america/la_paz";
+    Timezone["AmericaLima"] = "america/lima";
+    Timezone["AmericaLosAngeles"] = "america/los_angeles";
+    Timezone["AmericaLowerPrinces"] = "america/lower_princes";
+    Timezone["AmericaMaceio"] = "america/maceio";
+    Timezone["AmericaManagua"] = "america/managua";
+    Timezone["AmericaManaus"] = "america/manaus";
+    Timezone["AmericaMarigot"] = "america/marigot";
+    Timezone["AmericaMartinique"] = "america/martinique";
+    Timezone["AmericaMatamoros"] = "america/matamoros";
+    Timezone["AmericaMazatlan"] = "america/mazatlan";
+    Timezone["AmericaMenominee"] = "america/menominee";
+    Timezone["AmericaMerida"] = "america/merida";
+    Timezone["AmericaMetlakatla"] = "america/metlakatla";
+    Timezone["AmericaMexicoCity"] = "america/mexico_city";
+    Timezone["AmericaMiquelon"] = "america/miquelon";
+    Timezone["AmericaMoncton"] = "america/moncton";
+    Timezone["AmericaMonterrey"] = "america/monterrey";
+    Timezone["AmericaMontevideo"] = "america/montevideo";
+    Timezone["AmericaMontserrat"] = "america/montserrat";
+    Timezone["AmericaNassau"] = "america/nassau";
+    Timezone["AmericaNewYork"] = "america/new_york";
+    Timezone["AmericaNome"] = "america/nome";
+    Timezone["AmericaNoronha"] = "america/noronha";
+    Timezone["AmericaNorthDakotaBeulah"] = "america/north_dakota/beulah";
+    Timezone["AmericaNorthDakotaCenter"] = "america/north_dakota/center";
+    Timezone["AmericaNorthDakotaNewSalem"] = "america/north_dakota/new_salem";
+    Timezone["AmericaNuuk"] = "america/nuuk";
+    Timezone["AmericaOjinaga"] = "america/ojinaga";
+    Timezone["AmericaPanama"] = "america/panama";
+    Timezone["AmericaParamaribo"] = "america/paramaribo";
+    Timezone["AmericaPhoenix"] = "america/phoenix";
+    Timezone["AmericaPortauprince"] = "america/port-au-prince";
+    Timezone["AmericaPortOfSpain"] = "america/port_of_spain";
+    Timezone["AmericaPortoVelho"] = "america/porto_velho";
+    Timezone["AmericaPuertoRico"] = "america/puerto_rico";
+    Timezone["AmericaPuntaArenas"] = "america/punta_arenas";
+    Timezone["AmericaRankinInlet"] = "america/rankin_inlet";
+    Timezone["AmericaRecife"] = "america/recife";
+    Timezone["AmericaRegina"] = "america/regina";
+    Timezone["AmericaResolute"] = "america/resolute";
+    Timezone["AmericaRioBranco"] = "america/rio_branco";
+    Timezone["AmericaSantarem"] = "america/santarem";
+    Timezone["AmericaSantiago"] = "america/santiago";
+    Timezone["AmericaSantoDomingo"] = "america/santo_domingo";
+    Timezone["AmericaSaoPaulo"] = "america/sao_paulo";
+    Timezone["AmericaScoresbysund"] = "america/scoresbysund";
+    Timezone["AmericaSitka"] = "america/sitka";
+    Timezone["AmericaStBarthelemy"] = "america/st_barthelemy";
+    Timezone["AmericaStJohns"] = "america/st_johns";
+    Timezone["AmericaStKitts"] = "america/st_kitts";
+    Timezone["AmericaStLucia"] = "america/st_lucia";
+    Timezone["AmericaStThomas"] = "america/st_thomas";
+    Timezone["AmericaStVincent"] = "america/st_vincent";
+    Timezone["AmericaSwiftCurrent"] = "america/swift_current";
+    Timezone["AmericaTegucigalpa"] = "america/tegucigalpa";
+    Timezone["AmericaThule"] = "america/thule";
+    Timezone["AmericaTijuana"] = "america/tijuana";
+    Timezone["AmericaToronto"] = "america/toronto";
+    Timezone["AmericaTortola"] = "america/tortola";
+    Timezone["AmericaVancouver"] = "america/vancouver";
+    Timezone["AmericaWhitehorse"] = "america/whitehorse";
+    Timezone["AmericaWinnipeg"] = "america/winnipeg";
+    Timezone["AmericaYakutat"] = "america/yakutat";
+    Timezone["AntarcticaCasey"] = "antarctica/casey";
+    Timezone["AntarcticaDavis"] = "antarctica/davis";
+    Timezone["AntarcticaDumontdurville"] = "antarctica/dumontdurville";
+    Timezone["AntarcticaMacquarie"] = "antarctica/macquarie";
+    Timezone["AntarcticaMawson"] = "antarctica/mawson";
+    Timezone["AntarcticaMcmurdo"] = "antarctica/mcmurdo";
+    Timezone["AntarcticaPalmer"] = "antarctica/palmer";
+    Timezone["AntarcticaRothera"] = "antarctica/rothera";
+    Timezone["AntarcticaSyowa"] = "antarctica/syowa";
+    Timezone["AntarcticaTroll"] = "antarctica/troll";
+    Timezone["AntarcticaVostok"] = "antarctica/vostok";
+    Timezone["ArcticLongyearbyen"] = "arctic/longyearbyen";
+    Timezone["AsiaAden"] = "asia/aden";
+    Timezone["AsiaAlmaty"] = "asia/almaty";
+    Timezone["AsiaAmman"] = "asia/amman";
+    Timezone["AsiaAnadyr"] = "asia/anadyr";
+    Timezone["AsiaAqtau"] = "asia/aqtau";
+    Timezone["AsiaAqtobe"] = "asia/aqtobe";
+    Timezone["AsiaAshgabat"] = "asia/ashgabat";
+    Timezone["AsiaAtyrau"] = "asia/atyrau";
+    Timezone["AsiaBaghdad"] = "asia/baghdad";
+    Timezone["AsiaBahrain"] = "asia/bahrain";
+    Timezone["AsiaBaku"] = "asia/baku";
+    Timezone["AsiaBangkok"] = "asia/bangkok";
+    Timezone["AsiaBarnaul"] = "asia/barnaul";
+    Timezone["AsiaBeirut"] = "asia/beirut";
+    Timezone["AsiaBishkek"] = "asia/bishkek";
+    Timezone["AsiaBrunei"] = "asia/brunei";
+    Timezone["AsiaChita"] = "asia/chita";
+    Timezone["AsiaColombo"] = "asia/colombo";
+    Timezone["AsiaDamascus"] = "asia/damascus";
+    Timezone["AsiaDhaka"] = "asia/dhaka";
+    Timezone["AsiaDili"] = "asia/dili";
+    Timezone["AsiaDubai"] = "asia/dubai";
+    Timezone["AsiaDushanbe"] = "asia/dushanbe";
+    Timezone["AsiaFamagusta"] = "asia/famagusta";
+    Timezone["AsiaGaza"] = "asia/gaza";
+    Timezone["AsiaHebron"] = "asia/hebron";
+    Timezone["AsiaHoChiMinh"] = "asia/ho_chi_minh";
+    Timezone["AsiaHongKong"] = "asia/hong_kong";
+    Timezone["AsiaHovd"] = "asia/hovd";
+    Timezone["AsiaIrkutsk"] = "asia/irkutsk";
+    Timezone["AsiaJakarta"] = "asia/jakarta";
+    Timezone["AsiaJayapura"] = "asia/jayapura";
+    Timezone["AsiaJerusalem"] = "asia/jerusalem";
+    Timezone["AsiaKabul"] = "asia/kabul";
+    Timezone["AsiaKamchatka"] = "asia/kamchatka";
+    Timezone["AsiaKarachi"] = "asia/karachi";
+    Timezone["AsiaKathmandu"] = "asia/kathmandu";
+    Timezone["AsiaKhandyga"] = "asia/khandyga";
+    Timezone["AsiaKolkata"] = "asia/kolkata";
+    Timezone["AsiaKrasnoyarsk"] = "asia/krasnoyarsk";
+    Timezone["AsiaKualaLumpur"] = "asia/kuala_lumpur";
+    Timezone["AsiaKuching"] = "asia/kuching";
+    Timezone["AsiaKuwait"] = "asia/kuwait";
+    Timezone["AsiaMacau"] = "asia/macau";
+    Timezone["AsiaMagadan"] = "asia/magadan";
+    Timezone["AsiaMakassar"] = "asia/makassar";
+    Timezone["AsiaManila"] = "asia/manila";
+    Timezone["AsiaMuscat"] = "asia/muscat";
+    Timezone["AsiaNicosia"] = "asia/nicosia";
+    Timezone["AsiaNovokuznetsk"] = "asia/novokuznetsk";
+    Timezone["AsiaNovosibirsk"] = "asia/novosibirsk";
+    Timezone["AsiaOmsk"] = "asia/omsk";
+    Timezone["AsiaOral"] = "asia/oral";
+    Timezone["AsiaPhnomPenh"] = "asia/phnom_penh";
+    Timezone["AsiaPontianak"] = "asia/pontianak";
+    Timezone["AsiaPyongyang"] = "asia/pyongyang";
+    Timezone["AsiaQatar"] = "asia/qatar";
+    Timezone["AsiaQostanay"] = "asia/qostanay";
+    Timezone["AsiaQyzylorda"] = "asia/qyzylorda";
+    Timezone["AsiaRiyadh"] = "asia/riyadh";
+    Timezone["AsiaSakhalin"] = "asia/sakhalin";
+    Timezone["AsiaSamarkand"] = "asia/samarkand";
+    Timezone["AsiaSeoul"] = "asia/seoul";
+    Timezone["AsiaShanghai"] = "asia/shanghai";
+    Timezone["AsiaSingapore"] = "asia/singapore";
+    Timezone["AsiaSrednekolymsk"] = "asia/srednekolymsk";
+    Timezone["AsiaTaipei"] = "asia/taipei";
+    Timezone["AsiaTashkent"] = "asia/tashkent";
+    Timezone["AsiaTbilisi"] = "asia/tbilisi";
+    Timezone["AsiaTehran"] = "asia/tehran";
+    Timezone["AsiaThimphu"] = "asia/thimphu";
+    Timezone["AsiaTokyo"] = "asia/tokyo";
+    Timezone["AsiaTomsk"] = "asia/tomsk";
+    Timezone["AsiaUlaanbaatar"] = "asia/ulaanbaatar";
+    Timezone["AsiaUrumqi"] = "asia/urumqi";
+    Timezone["AsiaUstnera"] = "asia/ust-nera";
+    Timezone["AsiaVientiane"] = "asia/vientiane";
+    Timezone["AsiaVladivostok"] = "asia/vladivostok";
+    Timezone["AsiaYakutsk"] = "asia/yakutsk";
+    Timezone["AsiaYangon"] = "asia/yangon";
+    Timezone["AsiaYekaterinburg"] = "asia/yekaterinburg";
+    Timezone["AsiaYerevan"] = "asia/yerevan";
+    Timezone["AtlanticAzores"] = "atlantic/azores";
+    Timezone["AtlanticBermuda"] = "atlantic/bermuda";
+    Timezone["AtlanticCanary"] = "atlantic/canary";
+    Timezone["AtlanticCapeVerde"] = "atlantic/cape_verde";
+    Timezone["AtlanticFaroe"] = "atlantic/faroe";
+    Timezone["AtlanticMadeira"] = "atlantic/madeira";
+    Timezone["AtlanticReykjavik"] = "atlantic/reykjavik";
+    Timezone["AtlanticSouthGeorgia"] = "atlantic/south_georgia";
+    Timezone["AtlanticStHelena"] = "atlantic/st_helena";
+    Timezone["AtlanticStanley"] = "atlantic/stanley";
+    Timezone["AustraliaAdelaide"] = "australia/adelaide";
+    Timezone["AustraliaBrisbane"] = "australia/brisbane";
+    Timezone["AustraliaBrokenHill"] = "australia/broken_hill";
+    Timezone["AustraliaDarwin"] = "australia/darwin";
+    Timezone["AustraliaEucla"] = "australia/eucla";
+    Timezone["AustraliaHobart"] = "australia/hobart";
+    Timezone["AustraliaLindeman"] = "australia/lindeman";
+    Timezone["AustraliaLordHowe"] = "australia/lord_howe";
+    Timezone["AustraliaMelbourne"] = "australia/melbourne";
+    Timezone["AustraliaPerth"] = "australia/perth";
+    Timezone["AustraliaSydney"] = "australia/sydney";
+    Timezone["EuropeAmsterdam"] = "europe/amsterdam";
+    Timezone["EuropeAndorra"] = "europe/andorra";
+    Timezone["EuropeAstrakhan"] = "europe/astrakhan";
+    Timezone["EuropeAthens"] = "europe/athens";
+    Timezone["EuropeBelgrade"] = "europe/belgrade";
+    Timezone["EuropeBerlin"] = "europe/berlin";
+    Timezone["EuropeBratislava"] = "europe/bratislava";
+    Timezone["EuropeBrussels"] = "europe/brussels";
+    Timezone["EuropeBucharest"] = "europe/bucharest";
+    Timezone["EuropeBudapest"] = "europe/budapest";
+    Timezone["EuropeBusingen"] = "europe/busingen";
+    Timezone["EuropeChisinau"] = "europe/chisinau";
+    Timezone["EuropeCopenhagen"] = "europe/copenhagen";
+    Timezone["EuropeDublin"] = "europe/dublin";
+    Timezone["EuropeGibraltar"] = "europe/gibraltar";
+    Timezone["EuropeGuernsey"] = "europe/guernsey";
+    Timezone["EuropeHelsinki"] = "europe/helsinki";
+    Timezone["EuropeIsleOfMan"] = "europe/isle_of_man";
+    Timezone["EuropeIstanbul"] = "europe/istanbul";
+    Timezone["EuropeJersey"] = "europe/jersey";
+    Timezone["EuropeKaliningrad"] = "europe/kaliningrad";
+    Timezone["EuropeKirov"] = "europe/kirov";
+    Timezone["EuropeKyiv"] = "europe/kyiv";
+    Timezone["EuropeLisbon"] = "europe/lisbon";
+    Timezone["EuropeLjubljana"] = "europe/ljubljana";
+    Timezone["EuropeLondon"] = "europe/london";
+    Timezone["EuropeLuxembourg"] = "europe/luxembourg";
+    Timezone["EuropeMadrid"] = "europe/madrid";
+    Timezone["EuropeMalta"] = "europe/malta";
+    Timezone["EuropeMariehamn"] = "europe/mariehamn";
+    Timezone["EuropeMinsk"] = "europe/minsk";
+    Timezone["EuropeMonaco"] = "europe/monaco";
+    Timezone["EuropeMoscow"] = "europe/moscow";
+    Timezone["EuropeOslo"] = "europe/oslo";
+    Timezone["EuropeParis"] = "europe/paris";
+    Timezone["EuropePodgorica"] = "europe/podgorica";
+    Timezone["EuropePrague"] = "europe/prague";
+    Timezone["EuropeRiga"] = "europe/riga";
+    Timezone["EuropeRome"] = "europe/rome";
+    Timezone["EuropeSamara"] = "europe/samara";
+    Timezone["EuropeSanMarino"] = "europe/san_marino";
+    Timezone["EuropeSarajevo"] = "europe/sarajevo";
+    Timezone["EuropeSaratov"] = "europe/saratov";
+    Timezone["EuropeSimferopol"] = "europe/simferopol";
+    Timezone["EuropeSkopje"] = "europe/skopje";
+    Timezone["EuropeSofia"] = "europe/sofia";
+    Timezone["EuropeStockholm"] = "europe/stockholm";
+    Timezone["EuropeTallinn"] = "europe/tallinn";
+    Timezone["EuropeTirane"] = "europe/tirane";
+    Timezone["EuropeUlyanovsk"] = "europe/ulyanovsk";
+    Timezone["EuropeVaduz"] = "europe/vaduz";
+    Timezone["EuropeVatican"] = "europe/vatican";
+    Timezone["EuropeVienna"] = "europe/vienna";
+    Timezone["EuropeVilnius"] = "europe/vilnius";
+    Timezone["EuropeVolgograd"] = "europe/volgograd";
+    Timezone["EuropeWarsaw"] = "europe/warsaw";
+    Timezone["EuropeZagreb"] = "europe/zagreb";
+    Timezone["EuropeZurich"] = "europe/zurich";
+    Timezone["IndianAntananarivo"] = "indian/antananarivo";
+    Timezone["IndianChagos"] = "indian/chagos";
+    Timezone["IndianChristmas"] = "indian/christmas";
+    Timezone["IndianCocos"] = "indian/cocos";
+    Timezone["IndianComoro"] = "indian/comoro";
+    Timezone["IndianKerguelen"] = "indian/kerguelen";
+    Timezone["IndianMahe"] = "indian/mahe";
+    Timezone["IndianMaldives"] = "indian/maldives";
+    Timezone["IndianMauritius"] = "indian/mauritius";
+    Timezone["IndianMayotte"] = "indian/mayotte";
+    Timezone["IndianReunion"] = "indian/reunion";
+    Timezone["PacificApia"] = "pacific/apia";
+    Timezone["PacificAuckland"] = "pacific/auckland";
+    Timezone["PacificBougainville"] = "pacific/bougainville";
+    Timezone["PacificChatham"] = "pacific/chatham";
+    Timezone["PacificChuuk"] = "pacific/chuuk";
+    Timezone["PacificEaster"] = "pacific/easter";
+    Timezone["PacificEfate"] = "pacific/efate";
+    Timezone["PacificFakaofo"] = "pacific/fakaofo";
+    Timezone["PacificFiji"] = "pacific/fiji";
+    Timezone["PacificFunafuti"] = "pacific/funafuti";
+    Timezone["PacificGalapagos"] = "pacific/galapagos";
+    Timezone["PacificGambier"] = "pacific/gambier";
+    Timezone["PacificGuadalcanal"] = "pacific/guadalcanal";
+    Timezone["PacificGuam"] = "pacific/guam";
+    Timezone["PacificHonolulu"] = "pacific/honolulu";
+    Timezone["PacificKanton"] = "pacific/kanton";
+    Timezone["PacificKiritimati"] = "pacific/kiritimati";
+    Timezone["PacificKosrae"] = "pacific/kosrae";
+    Timezone["PacificKwajalein"] = "pacific/kwajalein";
+    Timezone["PacificMajuro"] = "pacific/majuro";
+    Timezone["PacificMarquesas"] = "pacific/marquesas";
+    Timezone["PacificMidway"] = "pacific/midway";
+    Timezone["PacificNauru"] = "pacific/nauru";
+    Timezone["PacificNiue"] = "pacific/niue";
+    Timezone["PacificNorfolk"] = "pacific/norfolk";
+    Timezone["PacificNoumea"] = "pacific/noumea";
+    Timezone["PacificPagoPago"] = "pacific/pago_pago";
+    Timezone["PacificPalau"] = "pacific/palau";
+    Timezone["PacificPitcairn"] = "pacific/pitcairn";
+    Timezone["PacificPohnpei"] = "pacific/pohnpei";
+    Timezone["PacificPortMoresby"] = "pacific/port_moresby";
+    Timezone["PacificRarotonga"] = "pacific/rarotonga";
+    Timezone["PacificSaipan"] = "pacific/saipan";
+    Timezone["PacificTahiti"] = "pacific/tahiti";
+    Timezone["PacificTarawa"] = "pacific/tarawa";
+    Timezone["PacificTongatapu"] = "pacific/tongatapu";
+    Timezone["PacificWake"] = "pacific/wake";
+    Timezone["PacificWallis"] = "pacific/wallis";
+    Timezone["Utc"] = "utc";
+  })(exports.Timezone || (exports.Timezone = {}));
+  exports.BrowserPermission = void 0;
+  (function (BrowserPermission) {
+    BrowserPermission["Geolocation"] = "geolocation";
+    BrowserPermission["Camera"] = "camera";
+    BrowserPermission["Microphone"] = "microphone";
+    BrowserPermission["Notifications"] = "notifications";
+    BrowserPermission["Midi"] = "midi";
+    BrowserPermission["Push"] = "push";
+    BrowserPermission["Clipboardread"] = "clipboard-read";
+    BrowserPermission["Clipboardwrite"] = "clipboard-write";
+    BrowserPermission["Paymenthandler"] = "payment-handler";
+    BrowserPermission["Usb"] = "usb";
+    BrowserPermission["Bluetooth"] = "bluetooth";
+    BrowserPermission["Accelerometer"] = "accelerometer";
+    BrowserPermission["Gyroscope"] = "gyroscope";
+    BrowserPermission["Magnetometer"] = "magnetometer";
+    BrowserPermission["Ambientlightsensor"] = "ambient-light-sensor";
+    BrowserPermission["Backgroundsync"] = "background-sync";
+    BrowserPermission["Persistentstorage"] = "persistent-storage";
+    BrowserPermission["Screenwakelock"] = "screen-wake-lock";
+    BrowserPermission["Webshare"] = "web-share";
+    BrowserPermission["Xrspatialtracking"] = "xr-spatial-tracking";
+  })(exports.BrowserPermission || (exports.BrowserPermission = {}));
+  exports.ImageFormat = void 0;
+  (function (ImageFormat) {
+    ImageFormat["Jpg"] = "jpg";
+    ImageFormat["Jpeg"] = "jpeg";
+    ImageFormat["Png"] = "png";
+    ImageFormat["Webp"] = "webp";
+    ImageFormat["Heic"] = "heic";
+    ImageFormat["Avif"] = "avif";
+    ImageFormat["Gif"] = "gif";
+  })(exports.ImageFormat || (exports.ImageFormat = {}));
+  exports.ExecutionMethod = void 0;
+  (function (ExecutionMethod) {
+    ExecutionMethod["GET"] = "GET";
+    ExecutionMethod["POST"] = "POST";
+    ExecutionMethod["PUT"] = "PUT";
+    ExecutionMethod["PATCH"] = "PATCH";
+    ExecutionMethod["DELETE"] = "DELETE";
+    ExecutionMethod["OPTIONS"] = "OPTIONS";
+    ExecutionMethod["HEAD"] = "HEAD";
+  })(exports.ExecutionMethod || (exports.ExecutionMethod = {}));
+  exports.ImageGravity = void 0;
+  (function (ImageGravity) {
+    ImageGravity["Center"] = "center";
+    ImageGravity["Topleft"] = "top-left";
+    ImageGravity["Top"] = "top";
+    ImageGravity["Topright"] = "top-right";
+    ImageGravity["Left"] = "left";
+    ImageGravity["Right"] = "right";
+    ImageGravity["Bottomleft"] = "bottom-left";
+    ImageGravity["Bottom"] = "bottom";
+    ImageGravity["Bottomright"] = "bottom-right";
+  })(exports.ImageGravity || (exports.ImageGravity = {}));
+  exports.ExecutionTrigger = void 0;
+  (function (ExecutionTrigger) {
+    ExecutionTrigger["Http"] = "http";
+    ExecutionTrigger["Schedule"] = "schedule";
+    ExecutionTrigger["Event"] = "event";
+  })(exports.ExecutionTrigger || (exports.ExecutionTrigger = {}));
+  exports.ExecutionStatus = void 0;
+  (function (ExecutionStatus) {
+    ExecutionStatus["Waiting"] = "waiting";
+    ExecutionStatus["Processing"] = "processing";
+    ExecutionStatus["Completed"] = "completed";
+    ExecutionStatus["Failed"] = "failed";
+    ExecutionStatus["Scheduled"] = "scheduled";
+  })(exports.ExecutionStatus || (exports.ExecutionStatus = {}));
+  exports.Account = Account;
+  exports.AppwriteException = AppwriteException;
+  exports.Avatars = Avatars;
+  exports.Channel = Channel;
+  exports.Client = Client;
+  exports.Databases = Databases;
+  exports.Functions = Functions;
+  exports.Graphql = Graphql;
+  exports.ID = ID;
+  exports.Locale = Locale;
+  exports.Messaging = Messaging;
+  exports.Operator = Operator;
+  exports.Permission = Permission;
+  exports.Query = Query;
+  exports.Realtime = Realtime;
+  exports.Role = Role;
+  exports.Storage = Storage;
+  exports.TablesDB = TablesDB;
+  exports.Teams = Teams;
+},552,[52,50,553,13,14,53,70,25,7],"node_modules\\appwrite\\dist\\cjs\\sdk.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = function (options) {
+    return {
+      parse: _$$_REQUIRE(_dependencyMap[0], "./lib/parse.js")(options),
+      stringify: _$$_REQUIRE(_dependencyMap[1], "./lib/stringify.js").stringify
+    };
+  };
+  //create the default method members with no options applied for backwards compatibility
+  module.exports.parse = _$$_REQUIRE(_dependencyMap[0], "./lib/parse.js")();
+  module.exports.stringify = _$$_REQUIRE(_dependencyMap[1], "./lib/stringify.js").stringify;
+},553,[554,556],"node_modules\\json-bigint\\index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var BigNumber = null;
+
+  // regexpxs extracted from
+  // (c) BSD-3-Clause
+  // https://github.com/fastify/secure-json-parse/graphs/contributors and https://github.com/hapijs/bourne/graphs/contributors
+
+  var suspectProtoRx = /(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])/;
+  var suspectConstructorRx = /(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)/;
+
+  /*
+      json_parse.js
+      2012-06-20
+  
+      Public Domain.
+  
+      NO WARRANTY EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
+  
+      This file creates a json_parse function.
+      During create you can (optionally) specify some behavioural switches
+  
+          require('json-bigint')(options)
+  
+              The optional options parameter holds switches that drive certain
+              aspects of the parsing process:
+              * options.strict = true will warn about duplicate-key usage in the json.
+                The default (strict = false) will silently ignore those and overwrite
+                values for keys that are in duplicate use.
+  
+      The resulting function follows this signature:
+          json_parse(text, reviver)
+              This method parses a JSON text to produce an object or array.
+              It can throw a SyntaxError exception.
+  
+              The optional reviver parameter is a function that can filter and
+              transform the results. It receives each of the keys and values,
+              and its return value is used instead of the original value.
+              If it returns what it received, then the structure is not modified.
+              If it returns undefined then the member is deleted.
+  
+              Example:
+  
+              // Parse the text. Values that look like ISO date strings will
+              // be converted to Date objects.
+  
+              myData = json_parse(text, function (key, value) {
+                  var a;
+                  if (typeof value === 'string') {
+                      a =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}(?:\.\d*)?)Z$/.exec(value);
+                      if (a) {
+                          return new Date(Date.UTC(+a[1], +a[2] - 1, +a[3], +a[4],
+                              +a[5], +a[6]));
+                      }
+                  }
+                  return value;
+              });
+  
+      This is a reference implementation. You are free to copy, modify, or
+      redistribute.
+  
+      This code should be minified before deployment.
+      See http://javascript.crockford.com/jsmin.html
+  
+      USE YOUR OWN COPY. IT IS EXTREMELY UNWISE TO LOAD CODE FROM SERVERS YOU DO
+      NOT CONTROL.
+  */
+
+  /*members "", "\"", "\/", "\\", at, b, call, charAt, f, fromCharCode,
+      hasOwnProperty, message, n, name, prototype, push, r, t, text
+  */
+
+  var json_parse = function json_parse(options) {
+    'use strict';
+
+    // This is a function that can parse a JSON text, producing a JavaScript
+    // data structure. It is a simple, recursive descent parser. It does not use
+    // eval or regular expressions, so it can be used as a model for implementing
+    // a JSON parser in other languages.
+
+    // We are defining the function inside of another function to avoid creating
+    // global variables.
+
+    // Default options one can override by passing options to the parse()
+    var _options = {
+      strict: false,
+      // not being strict means do not generate syntax errors for "duplicate key"
+      storeAsString: false,
+      // toggles whether the values should be stored as BigNumber (default) or a string
+      alwaysParseAsBig: false,
+      // toggles whether all numbers should be Big
+      useNativeBigInt: false,
+      // toggles whether to use native BigInt instead of bignumber.js
+      protoAction: 'error',
+      constructorAction: 'error'
+    };
+
+    // If there are options, then use them to override the default _options
+    if (options !== undefined && options !== null) {
+      if (options.strict === true) {
+        _options.strict = true;
+      }
+      if (options.storeAsString === true) {
+        _options.storeAsString = true;
+      }
+      _options.alwaysParseAsBig = options.alwaysParseAsBig === true ? options.alwaysParseAsBig : false;
+      _options.useNativeBigInt = options.useNativeBigInt === true ? options.useNativeBigInt : false;
+      if (typeof options.constructorAction !== 'undefined') {
+        if (options.constructorAction === 'error' || options.constructorAction === 'ignore' || options.constructorAction === 'preserve') {
+          _options.constructorAction = options.constructorAction;
+        } else {
+          throw new Error(`Incorrect value for constructorAction option, must be "error", "ignore" or undefined but passed ${options.constructorAction}`);
+        }
+      }
+      if (typeof options.protoAction !== 'undefined') {
+        if (options.protoAction === 'error' || options.protoAction === 'ignore' || options.protoAction === 'preserve') {
+          _options.protoAction = options.protoAction;
+        } else {
+          throw new Error(`Incorrect value for protoAction option, must be "error", "ignore" or undefined but passed ${options.protoAction}`);
+        }
+      }
+    }
+    var at,
+      // The index of the current character
+      ch,
+      // The current character
+      escapee = {
+        '"': '"',
+        '\\': '\\',
+        '/': '/',
+        b: '\b',
+        f: '\f',
+        n: '\n',
+        r: '\r',
+        t: '\t'
+      },
+      text,
+      error = function error(m) {
+        // Call error when something is wrong.
+
+        throw {
+          name: 'SyntaxError',
+          message: m,
+          at: at,
+          text: text
+        };
+      },
+      next = function next(c) {
+        // If a c parameter is provided, verify that it matches the current character.
+
+        if (c && c !== ch) {
+          error("Expected '" + c + "' instead of '" + ch + "'");
+        }
+
+        // Get the next character. When there are no more characters,
+        // return the empty string.
+
+        ch = text.charAt(at);
+        at += 1;
+        return ch;
+      },
+      number = function number() {
+        // Parse a number value.
+
+        var number,
+          string = '';
+        if (ch === '-') {
+          string = '-';
+          next('-');
+        }
+        while (ch >= '0' && ch <= '9') {
+          string += ch;
+          next();
+        }
+        if (ch === '.') {
+          string += '.';
+          while (next() && ch >= '0' && ch <= '9') {
+            string += ch;
+          }
+        }
+        if (ch === 'e' || ch === 'E') {
+          string += ch;
+          next();
+          if (ch === '-' || ch === '+') {
+            string += ch;
+            next();
+          }
+          while (ch >= '0' && ch <= '9') {
+            string += ch;
+            next();
+          }
+        }
+        number = +string;
+        if (!isFinite(number)) {
+          error('Bad number');
+        } else {
+          if (BigNumber == null) BigNumber = _$$_REQUIRE(_dependencyMap[0], "bignumber.js");
+          //if (number > 9007199254740992 || number < -9007199254740992)
+          // Bignumber has stricter check: everything with length > 15 digits disallowed
+          if (string.length > 15) return _options.storeAsString ? string : _options.useNativeBigInt ? BigInt(string) : new BigNumber(string);else return !_options.alwaysParseAsBig ? number : _options.useNativeBigInt ? BigInt(number) : new BigNumber(number);
+        }
+      },
+      string = function string() {
+        // Parse a string value.
+
+        var hex,
+          i,
+          string = '',
+          uffff;
+
+        // When parsing for string values, we must look for " and \ characters.
+
+        if (ch === '"') {
+          var startAt = at;
+          while (next()) {
+            if (ch === '"') {
+              if (at - 1 > startAt) string += text.substring(startAt, at - 1);
+              next();
+              return string;
+            }
+            if (ch === '\\') {
+              if (at - 1 > startAt) string += text.substring(startAt, at - 1);
+              next();
+              if (ch === 'u') {
+                uffff = 0;
+                for (i = 0; i < 4; i += 1) {
+                  hex = parseInt(next(), 16);
+                  if (!isFinite(hex)) {
+                    break;
+                  }
+                  uffff = uffff * 16 + hex;
+                }
+                string += String.fromCharCode(uffff);
+              } else if (typeof escapee[ch] === 'string') {
+                string += escapee[ch];
+              } else {
+                break;
+              }
+              startAt = at;
+            }
+          }
+        }
+        error('Bad string');
+      },
+      white = function white() {
+        // Skip whitespace.
+
+        while (ch && ch <= ' ') {
+          next();
+        }
+      },
+      word = function word() {
+        // true, false, or null.
+
+        switch (ch) {
+          case 't':
+            next('t');
+            next('r');
+            next('u');
+            next('e');
+            return true;
+          case 'f':
+            next('f');
+            next('a');
+            next('l');
+            next('s');
+            next('e');
+            return false;
+          case 'n':
+            next('n');
+            next('u');
+            next('l');
+            next('l');
+            return null;
+        }
+        error("Unexpected '" + ch + "'");
+      },
+      value,
+      // Place holder for the value function.
+      array = function array() {
+        // Parse an array value.
+
+        var array = [];
+        if (ch === '[') {
+          next('[');
+          white();
+          if (ch === ']') {
+            next(']');
+            return array; // empty array
+          }
+          while (ch) {
+            array.push(value());
+            white();
+            if (ch === ']') {
+              next(']');
+              return array;
+            }
+            next(',');
+            white();
+          }
+        }
+        error('Bad array');
+      },
+      object = function object() {
+        // Parse an object value.
+
+        var key,
+          object = Object.create(null);
+        if (ch === '{') {
+          next('{');
+          white();
+          if (ch === '}') {
+            next('}');
+            return object; // empty object
+          }
+          while (ch) {
+            key = string();
+            white();
+            next(':');
+            if (_options.strict === true && Object.hasOwnProperty.call(object, key)) {
+              error('Duplicate key "' + key + '"');
+            }
+            if (suspectProtoRx.test(key) === true) {
+              if (_options.protoAction === 'error') {
+                error('Object contains forbidden prototype property');
+              } else if (_options.protoAction === 'ignore') {
+                value();
+              } else {
+                object[key] = value();
+              }
+            } else if (suspectConstructorRx.test(key) === true) {
+              if (_options.constructorAction === 'error') {
+                error('Object contains forbidden constructor property');
+              } else if (_options.constructorAction === 'ignore') {
+                value();
+              } else {
+                object[key] = value();
+              }
+            } else {
+              object[key] = value();
+            }
+            white();
+            if (ch === '}') {
+              next('}');
+              return object;
+            }
+            next(',');
+            white();
+          }
+        }
+        error('Bad object');
+      };
+    value = function value() {
+      // Parse a JSON value. It could be an object, an array, a string, a number,
+      // or a word.
+
+      white();
+      switch (ch) {
+        case '{':
+          return object();
+        case '[':
+          return array();
+        case '"':
+          return string();
+        case '-':
+          return number();
+        default:
+          return ch >= '0' && ch <= '9' ? number() : word();
+      }
+    };
+
+    // Return the json_parse function. It will have access to all of the above
+    // functions and variables.
+
+    return function (source, reviver) {
+      var result;
+      text = source + '';
+      at = 0;
+      ch = ' ';
+      result = value();
+      white();
+      if (ch) {
+        error('Syntax error');
+      }
+
+      // If there is a reviver function, we recursively walk the new structure,
+      // passing each name/value pair to the reviver function for possible
+      // transformation, starting with a temporary root object that holds the result
+      // in an empty key. If there is not a reviver function, we simply return the
+      // result.
+
+      return typeof reviver === 'function' ? function walk(holder, key) {
+        var k,
+          v,
+          value = holder[key];
+        if (value && typeof value === 'object') {
+          Object.keys(value).forEach(function (k) {
+            v = walk(value, k);
+            if (v !== undefined) {
+              value[k] = v;
+            } else {
+              delete value[k];
+            }
+          });
+        }
+        return reviver.call(holder, key, value);
+      }({
+        '': result
+      }, '') : result;
+    };
+  };
+  module.exports = json_parse;
+},554,[555],"node_modules\\json-bigint\\lib\\parse.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  ;
+  (function (globalObject) {
+    'use strict';
+
+    /*
+     *      bignumber.js v9.3.1
+     *      A JavaScript library for arbitrary-precision arithmetic.
+     *      https://github.com/MikeMcl/bignumber.js
+     *      Copyright (c) 2025 Michael Mclaughlin <M8ch88l@gmail.com>
+     *      MIT Licensed.
+     *
+     *      BigNumber.prototype methods     |  BigNumber methods
+     *                                      |
+     *      absoluteValue            abs    |  clone
+     *      comparedTo                      |  config               set
+     *      decimalPlaces            dp     |      DECIMAL_PLACES
+     *      dividedBy                div    |      ROUNDING_MODE
+     *      dividedToIntegerBy       idiv   |      EXPONENTIAL_AT
+     *      exponentiatedBy          pow    |      RANGE
+     *      integerValue                    |      CRYPTO
+     *      isEqualTo                eq     |      MODULO_MODE
+     *      isFinite                        |      POW_PRECISION
+     *      isGreaterThan            gt     |      FORMAT
+     *      isGreaterThanOrEqualTo   gte    |      ALPHABET
+     *      isInteger                       |  isBigNumber
+     *      isLessThan               lt     |  maximum              max
+     *      isLessThanOrEqualTo      lte    |  minimum              min
+     *      isNaN                           |  random
+     *      isNegative                      |  sum
+     *      isPositive                      |
+     *      isZero                          |
+     *      minus                           |
+     *      modulo                   mod    |
+     *      multipliedBy             times  |
+     *      negated                         |
+     *      plus                            |
+     *      precision                sd     |
+     *      shiftedBy                       |
+     *      squareRoot               sqrt   |
+     *      toExponential                   |
+     *      toFixed                         |
+     *      toFormat                        |
+     *      toFraction                      |
+     *      toJSON                          |
+     *      toNumber                        |
+     *      toPrecision                     |
+     *      toString                        |
+     *      valueOf                         |
+     *
+     */
+    var BigNumber,
+      isNumeric = /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i,
+      mathceil = Math.ceil,
+      mathfloor = Math.floor,
+      bignumberError = '[BigNumber Error] ',
+      tooManyDigits = bignumberError + 'Number primitive has more than 15 significant digits: ',
+      BASE = 1e14,
+      LOG_BASE = 14,
+      MAX_SAFE_INTEGER = 0x1fffffffffffff,
+      // 2^53 - 1
+      // MAX_INT32 = 0x7fffffff,                   // 2^31 - 1
+      POWS_TEN = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13],
+      SQRT_BASE = 1e7,
+      // EDITABLE
+      // The limit on the value of DECIMAL_PLACES, TO_EXP_NEG, TO_EXP_POS, MIN_EXP, MAX_EXP, and
+      // the arguments to toExponential, toFixed, toFormat, and toPrecision.
+      MAX = 1E9; // 0 to MAX_INT32
+
+    /*
+     * Create and return a BigNumber constructor.
+     */
+    function clone(configObject) {
+      var div,
+        convertBase,
+        parseNumeric,
+        P = BigNumber.prototype = {
+          constructor: BigNumber,
+          toString: null,
+          valueOf: null
+        },
+        ONE = new BigNumber(1),
+        //----------------------------- EDITABLE CONFIG DEFAULTS -------------------------------
+
+        // The default values below must be integers within the inclusive ranges stated.
+        // The values can also be changed at run-time using BigNumber.set.
+
+        // The maximum number of decimal places for operations involving division.
+        DECIMAL_PLACES = 20,
+        // 0 to MAX
+
+        // The rounding mode used when rounding to the above decimal places, and when using
+        // toExponential, toFixed, toFormat and toPrecision, and round (default value).
+        // UP         0 Away from zero.
+        // DOWN       1 Towards zero.
+        // CEIL       2 Towards +Infinity.
+        // FLOOR      3 Towards -Infinity.
+        // HALF_UP    4 Towards nearest neighbour. If equidistant, up.
+        // HALF_DOWN  5 Towards nearest neighbour. If equidistant, down.
+        // HALF_EVEN  6 Towards nearest neighbour. If equidistant, towards even neighbour.
+        // HALF_CEIL  7 Towards nearest neighbour. If equidistant, towards +Infinity.
+        // HALF_FLOOR 8 Towards nearest neighbour. If equidistant, towards -Infinity.
+        ROUNDING_MODE = 4,
+        // 0 to 8
+
+        // EXPONENTIAL_AT : [TO_EXP_NEG , TO_EXP_POS]
+
+        // The exponent value at and beneath which toString returns exponential notation.
+        // Number type: -7
+        TO_EXP_NEG = -7,
+        // 0 to -MAX
+
+        // The exponent value at and above which toString returns exponential notation.
+        // Number type: 21
+        TO_EXP_POS = 21,
+        // 0 to MAX
+
+        // RANGE : [MIN_EXP, MAX_EXP]
+
+        // The minimum exponent value, beneath which underflow to zero occurs.
+        // Number type: -324  (5e-324)
+        MIN_EXP = -1e7,
+        // -1 to -MAX
+
+        // The maximum exponent value, above which overflow to Infinity occurs.
+        // Number type:  308  (1.7976931348623157e+308)
+        // For MAX_EXP > 1e7, e.g. new BigNumber('1e100000000').plus(1) may be slow.
+        MAX_EXP = 1e7,
+        // 1 to MAX
+
+        // Whether to use cryptographically-secure random number generation, if available.
+        CRYPTO = false,
+        // true or false
+
+        // The modulo mode used when calculating the modulus: a mod n.
+        // The quotient (q = a / n) is calculated according to the corresponding rounding mode.
+        // The remainder (r) is calculated as: r = a - n * q.
+        //
+        // UP        0 The remainder is positive if the dividend is negative, else is negative.
+        // DOWN      1 The remainder has the same sign as the dividend.
+        //             This modulo mode is commonly known as 'truncated division' and is
+        //             equivalent to (a % n) in JavaScript.
+        // FLOOR     3 The remainder has the same sign as the divisor (Python %).
+        // HALF_EVEN 6 This modulo mode implements the IEEE 754 remainder function.
+        // EUCLID    9 Euclidian division. q = sign(n) * floor(a / abs(n)).
+        //             The remainder is always positive.
+        //
+        // The truncated division, floored division, Euclidian division and IEEE 754 remainder
+        // modes are commonly used for the modulus operation.
+        // Although the other rounding modes can also be used, they may not give useful results.
+        MODULO_MODE = 1,
+        // 0 to 9
+
+        // The maximum number of significant digits of the result of the exponentiatedBy operation.
+        // If POW_PRECISION is 0, there will be unlimited significant digits.
+        POW_PRECISION = 0,
+        // 0 to MAX
+
+        // The format specification used by the BigNumber.prototype.toFormat method.
+        FORMAT = {
+          prefix: '',
+          groupSize: 3,
+          secondaryGroupSize: 0,
+          groupSeparator: ',',
+          decimalSeparator: '.',
+          fractionGroupSize: 0,
+          fractionGroupSeparator: '\xA0',
+          // non-breaking space
+          suffix: ''
+        },
+        // The alphabet used for base conversion. It must be at least 2 characters long, with no '+',
+        // '-', '.', whitespace, or repeated character.
+        // '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ$_'
+        ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz',
+        alphabetHasNormalDecimalDigits = true;
+
+      //------------------------------------------------------------------------------------------
+
+      // CONSTRUCTOR
+
+      /*
+       * The BigNumber constructor and exported function.
+       * Create and return a new instance of a BigNumber object.
+       *
+       * v {number|string|BigNumber} A numeric value.
+       * [b] {number} The base of v. Integer, 2 to ALPHABET.length inclusive.
+       */
+      function BigNumber(v, b) {
+        var alphabet,
+          c,
+          caseChanged,
+          e,
+          i,
+          isNum,
+          len,
+          str,
+          x = this;
+
+        // Enable constructor call without `new`.
+        if (!(x instanceof BigNumber)) return new BigNumber(v, b);
+        if (b == null) {
+          if (v && v._isBigNumber === true) {
+            x.s = v.s;
+            if (!v.c || v.e > MAX_EXP) {
+              x.c = x.e = null;
+            } else if (v.e < MIN_EXP) {
+              x.c = [x.e = 0];
+            } else {
+              x.e = v.e;
+              x.c = v.c.slice();
+            }
+            return;
+          }
+          if ((isNum = typeof v == 'number') && v * 0 == 0) {
+            // Use `1 / n` to handle minus zero also.
+            x.s = 1 / v < 0 ? (v = -v, -1) : 1;
+
+            // Fast path for integers, where n < 2147483648 (2**31).
+            if (v === ~~v) {
+              for (e = 0, i = v; i >= 10; i /= 10, e++);
+              if (e > MAX_EXP) {
+                x.c = x.e = null;
+              } else {
+                x.e = e;
+                x.c = [v];
+              }
+              return;
+            }
+            str = String(v);
+          } else {
+            if (!isNumeric.test(str = String(v))) return parseNumeric(x, str, isNum);
+            x.s = str.charCodeAt(0) == 45 ? (str = str.slice(1), -1) : 1;
+          }
+
+          // Decimal point?
+          if ((e = str.indexOf('.')) > -1) str = str.replace('.', '');
+
+          // Exponential form?
+          if ((i = str.search(/e/i)) > 0) {
+            // Determine exponent.
+            if (e < 0) e = i;
+            e += +str.slice(i + 1);
+            str = str.substring(0, i);
+          } else if (e < 0) {
+            // Integer.
+            e = str.length;
+          }
+        } else {
+          // '[BigNumber Error] Base {not a primitive number|not an integer|out of range}: {b}'
+          intCheck(b, 2, ALPHABET.length, 'Base');
+
+          // Allow exponential notation to be used with base 10 argument, while
+          // also rounding to DECIMAL_PLACES as with other bases.
+          if (b == 10 && alphabetHasNormalDecimalDigits) {
+            x = new BigNumber(v);
+            return round(x, DECIMAL_PLACES + x.e + 1, ROUNDING_MODE);
+          }
+          str = String(v);
+          if (isNum = typeof v == 'number') {
+            // Avoid potential interpretation of Infinity and NaN as base 44+ values.
+            if (v * 0 != 0) return parseNumeric(x, str, isNum, b);
+            x.s = 1 / v < 0 ? (str = str.slice(1), -1) : 1;
+
+            // '[BigNumber Error] Number primitive has more than 15 significant digits: {n}'
+            if (BigNumber.DEBUG && str.replace(/^0\.0*|\./, '').length > 15) {
+              throw Error(tooManyDigits + v);
+            }
+          } else {
+            x.s = str.charCodeAt(0) === 45 ? (str = str.slice(1), -1) : 1;
+          }
+          alphabet = ALPHABET.slice(0, b);
+          e = i = 0;
+
+          // Check that str is a valid base b number.
+          // Don't use RegExp, so alphabet can contain special characters.
+          for (len = str.length; i < len; i++) {
+            if (alphabet.indexOf(c = str.charAt(i)) < 0) {
+              if (c == '.') {
+                // If '.' is not the first character and it has not be found before.
+                if (i > e) {
+                  e = len;
+                  continue;
+                }
+              } else if (!caseChanged) {
+                // Allow e.g. hexadecimal 'FF' as well as 'ff'.
+                if (str == str.toUpperCase() && (str = str.toLowerCase()) || str == str.toLowerCase() && (str = str.toUpperCase())) {
+                  caseChanged = true;
+                  i = -1;
+                  e = 0;
+                  continue;
+                }
+              }
+              return parseNumeric(x, String(v), isNum, b);
+            }
+          }
+
+          // Prevent later check for length on converted number.
+          isNum = false;
+          str = convertBase(str, b, 10, x.s);
+
+          // Decimal point?
+          if ((e = str.indexOf('.')) > -1) str = str.replace('.', '');else e = str.length;
+        }
+
+        // Determine leading zeros.
+        for (i = 0; str.charCodeAt(i) === 48; i++);
+
+        // Determine trailing zeros.
+        for (len = str.length; str.charCodeAt(--len) === 48;);
+        if (str = str.slice(i, ++len)) {
+          len -= i;
+
+          // '[BigNumber Error] Number primitive has more than 15 significant digits: {n}'
+          if (isNum && BigNumber.DEBUG && len > 15 && (v > MAX_SAFE_INTEGER || v !== mathfloor(v))) {
+            throw Error(tooManyDigits + x.s * v);
+          }
+
+          // Overflow?
+          if ((e = e - i - 1) > MAX_EXP) {
+            // Infinity.
+            x.c = x.e = null;
+
+            // Underflow?
+          } else if (e < MIN_EXP) {
+            // Zero.
+            x.c = [x.e = 0];
+          } else {
+            x.e = e;
+            x.c = [];
+
+            // Transform base
+
+            // e is the base 10 exponent.
+            // i is where to slice str to get the first element of the coefficient array.
+            i = (e + 1) % LOG_BASE;
+            if (e < 0) i += LOG_BASE; // i < 1
+
+            if (i < len) {
+              if (i) x.c.push(+str.slice(0, i));
+              for (len -= LOG_BASE; i < len;) {
+                x.c.push(+str.slice(i, i += LOG_BASE));
+              }
+              i = LOG_BASE - (str = str.slice(i)).length;
+            } else {
+              i -= len;
+            }
+            for (; i--; str += '0');
+            x.c.push(+str);
+          }
+        } else {
+          // Zero.
+          x.c = [x.e = 0];
+        }
+      }
+
+      // CONSTRUCTOR PROPERTIES
+
+      BigNumber.clone = clone;
+      BigNumber.ROUND_UP = 0;
+      BigNumber.ROUND_DOWN = 1;
+      BigNumber.ROUND_CEIL = 2;
+      BigNumber.ROUND_FLOOR = 3;
+      BigNumber.ROUND_HALF_UP = 4;
+      BigNumber.ROUND_HALF_DOWN = 5;
+      BigNumber.ROUND_HALF_EVEN = 6;
+      BigNumber.ROUND_HALF_CEIL = 7;
+      BigNumber.ROUND_HALF_FLOOR = 8;
+      BigNumber.EUCLID = 9;
+
+      /*
+       * Configure infrequently-changing library-wide settings.
+       *
+       * Accept an object with the following optional properties (if the value of a property is
+       * a number, it must be an integer within the inclusive range stated):
+       *
+       *   DECIMAL_PLACES   {number}           0 to MAX
+       *   ROUNDING_MODE    {number}           0 to 8
+       *   EXPONENTIAL_AT   {number|number[]}  -MAX to MAX  or  [-MAX to 0, 0 to MAX]
+       *   RANGE            {number|number[]}  -MAX to MAX (not zero)  or  [-MAX to -1, 1 to MAX]
+       *   CRYPTO           {boolean}          true or false
+       *   MODULO_MODE      {number}           0 to 9
+       *   POW_PRECISION       {number}           0 to MAX
+       *   ALPHABET         {string}           A string of two or more unique characters which does
+       *                                       not contain '.'.
+       *   FORMAT           {object}           An object with some of the following properties:
+       *     prefix                 {string}
+       *     groupSize              {number}
+       *     secondaryGroupSize     {number}
+       *     groupSeparator         {string}
+       *     decimalSeparator       {string}
+       *     fractionGroupSize      {number}
+       *     fractionGroupSeparator {string}
+       *     suffix                 {string}
+       *
+       * (The values assigned to the above FORMAT object properties are not checked for validity.)
+       *
+       * E.g.
+       * BigNumber.config({ DECIMAL_PLACES : 20, ROUNDING_MODE : 4 })
+       *
+       * Ignore properties/parameters set to null or undefined, except for ALPHABET.
+       *
+       * Return an object with the properties current values.
+       */
+      BigNumber.config = BigNumber.set = function (obj) {
+        var p, v;
+        if (obj != null) {
+          if (typeof obj == 'object') {
+            // DECIMAL_PLACES {number} Integer, 0 to MAX inclusive.
+            // '[BigNumber Error] DECIMAL_PLACES {not a primitive number|not an integer|out of range}: {v}'
+            if (obj.hasOwnProperty(p = 'DECIMAL_PLACES')) {
+              v = obj[p];
+              intCheck(v, 0, MAX, p);
+              DECIMAL_PLACES = v;
+            }
+
+            // ROUNDING_MODE {number} Integer, 0 to 8 inclusive.
+            // '[BigNumber Error] ROUNDING_MODE {not a primitive number|not an integer|out of range}: {v}'
+            if (obj.hasOwnProperty(p = 'ROUNDING_MODE')) {
+              v = obj[p];
+              intCheck(v, 0, 8, p);
+              ROUNDING_MODE = v;
+            }
+
+            // EXPONENTIAL_AT {number|number[]}
+            // Integer, -MAX to MAX inclusive or
+            // [integer -MAX to 0 inclusive, 0 to MAX inclusive].
+            // '[BigNumber Error] EXPONENTIAL_AT {not a primitive number|not an integer|out of range}: {v}'
+            if (obj.hasOwnProperty(p = 'EXPONENTIAL_AT')) {
+              v = obj[p];
+              if (v && v.pop) {
+                intCheck(v[0], -MAX, 0, p);
+                intCheck(v[1], 0, MAX, p);
+                TO_EXP_NEG = v[0];
+                TO_EXP_POS = v[1];
+              } else {
+                intCheck(v, -MAX, MAX, p);
+                TO_EXP_NEG = -(TO_EXP_POS = v < 0 ? -v : v);
+              }
+            }
+
+            // RANGE {number|number[]} Non-zero integer, -MAX to MAX inclusive or
+            // [integer -MAX to -1 inclusive, integer 1 to MAX inclusive].
+            // '[BigNumber Error] RANGE {not a primitive number|not an integer|out of range|cannot be zero}: {v}'
+            if (obj.hasOwnProperty(p = 'RANGE')) {
+              v = obj[p];
+              if (v && v.pop) {
+                intCheck(v[0], -MAX, -1, p);
+                intCheck(v[1], 1, MAX, p);
+                MIN_EXP = v[0];
+                MAX_EXP = v[1];
+              } else {
+                intCheck(v, -MAX, MAX, p);
+                if (v) {
+                  MIN_EXP = -(MAX_EXP = v < 0 ? -v : v);
+                } else {
+                  throw Error(bignumberError + p + ' cannot be zero: ' + v);
+                }
+              }
+            }
+
+            // CRYPTO {boolean} true or false.
+            // '[BigNumber Error] CRYPTO not true or false: {v}'
+            // '[BigNumber Error] crypto unavailable'
+            if (obj.hasOwnProperty(p = 'CRYPTO')) {
+              v = obj[p];
+              if (v === !!v) {
+                if (v) {
+                  if (typeof crypto != 'undefined' && crypto && (crypto.getRandomValues || crypto.randomBytes)) {
+                    CRYPTO = v;
+                  } else {
+                    CRYPTO = !v;
+                    throw Error(bignumberError + 'crypto unavailable');
+                  }
+                } else {
+                  CRYPTO = v;
+                }
+              } else {
+                throw Error(bignumberError + p + ' not true or false: ' + v);
+              }
+            }
+
+            // MODULO_MODE {number} Integer, 0 to 9 inclusive.
+            // '[BigNumber Error] MODULO_MODE {not a primitive number|not an integer|out of range}: {v}'
+            if (obj.hasOwnProperty(p = 'MODULO_MODE')) {
+              v = obj[p];
+              intCheck(v, 0, 9, p);
+              MODULO_MODE = v;
+            }
+
+            // POW_PRECISION {number} Integer, 0 to MAX inclusive.
+            // '[BigNumber Error] POW_PRECISION {not a primitive number|not an integer|out of range}: {v}'
+            if (obj.hasOwnProperty(p = 'POW_PRECISION')) {
+              v = obj[p];
+              intCheck(v, 0, MAX, p);
+              POW_PRECISION = v;
+            }
+
+            // FORMAT {object}
+            // '[BigNumber Error] FORMAT not an object: {v}'
+            if (obj.hasOwnProperty(p = 'FORMAT')) {
+              v = obj[p];
+              if (typeof v == 'object') FORMAT = v;else throw Error(bignumberError + p + ' not an object: ' + v);
+            }
+
+            // ALPHABET {string}
+            // '[BigNumber Error] ALPHABET invalid: {v}'
+            if (obj.hasOwnProperty(p = 'ALPHABET')) {
+              v = obj[p];
+
+              // Disallow if less than two characters,
+              // or if it contains '+', '-', '.', whitespace, or a repeated character.
+              if (typeof v == 'string' && !/^.?$|[+\-.\s]|(.).*\1/.test(v)) {
+                alphabetHasNormalDecimalDigits = v.slice(0, 10) == '0123456789';
+                ALPHABET = v;
+              } else {
+                throw Error(bignumberError + p + ' invalid: ' + v);
+              }
+            }
+          } else {
+            // '[BigNumber Error] Object expected: {v}'
+            throw Error(bignumberError + 'Object expected: ' + obj);
+          }
+        }
+        return {
+          DECIMAL_PLACES: DECIMAL_PLACES,
+          ROUNDING_MODE: ROUNDING_MODE,
+          EXPONENTIAL_AT: [TO_EXP_NEG, TO_EXP_POS],
+          RANGE: [MIN_EXP, MAX_EXP],
+          CRYPTO: CRYPTO,
+          MODULO_MODE: MODULO_MODE,
+          POW_PRECISION: POW_PRECISION,
+          FORMAT: FORMAT,
+          ALPHABET: ALPHABET
+        };
+      };
+
+      /*
+       * Return true if v is a BigNumber instance, otherwise return false.
+       *
+       * If BigNumber.DEBUG is true, throw if a BigNumber instance is not well-formed.
+       *
+       * v {any}
+       *
+       * '[BigNumber Error] Invalid BigNumber: {v}'
+       */
+      BigNumber.isBigNumber = function (v) {
+        if (!v || v._isBigNumber !== true) return false;
+        if (!BigNumber.DEBUG) return true;
+        var i,
+          n,
+          c = v.c,
+          e = v.e,
+          s = v.s;
+        out: if ({}.toString.call(c) == '[object Array]') {
+          if ((s === 1 || s === -1) && e >= -MAX && e <= MAX && e === mathfloor(e)) {
+            // If the first element is zero, the BigNumber value must be zero.
+            if (c[0] === 0) {
+              if (e === 0 && c.length === 1) return true;
+              break out;
+            }
+
+            // Calculate number of digits that c[0] should have, based on the exponent.
+            i = (e + 1) % LOG_BASE;
+            if (i < 1) i += LOG_BASE;
+
+            // Calculate number of digits of c[0].
+            //if (Math.ceil(Math.log(c[0] + 1) / Math.LN10) == i) {
+            if (String(c[0]).length == i) {
+              for (i = 0; i < c.length; i++) {
+                n = c[i];
+                if (n < 0 || n >= BASE || n !== mathfloor(n)) break out;
+              }
+
+              // Last element cannot be zero, unless it is the only element.
+              if (n !== 0) return true;
+            }
+          }
+
+          // Infinity/NaN
+        } else if (c === null && e === null && (s === null || s === 1 || s === -1)) {
+          return true;
+        }
+        throw Error(bignumberError + 'Invalid BigNumber: ' + v);
+      };
+
+      /*
+       * Return a new BigNumber whose value is the maximum of the arguments.
+       *
+       * arguments {number|string|BigNumber}
+       */
+      BigNumber.maximum = BigNumber.max = function () {
+        return maxOrMin(arguments, -1);
+      };
+
+      /*
+       * Return a new BigNumber whose value is the minimum of the arguments.
+       *
+       * arguments {number|string|BigNumber}
+       */
+      BigNumber.minimum = BigNumber.min = function () {
+        return maxOrMin(arguments, 1);
+      };
+
+      /*
+       * Return a new BigNumber with a random value equal to or greater than 0 and less than 1,
+       * and with dp, or DECIMAL_PLACES if dp is omitted, decimal places (or less if trailing
+       * zeros are produced).
+       *
+       * [dp] {number} Decimal places. Integer, 0 to MAX inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {dp}'
+       * '[BigNumber Error] crypto unavailable'
+       */
+      BigNumber.random = function () {
+        var pow2_53 = 0x20000000000000;
+
+        // Return a 53 bit integer n, where 0 <= n < 9007199254740992.
+        // Check if Math.random() produces more than 32 bits of randomness.
+        // If it does, assume at least 53 bits are produced, otherwise assume at least 30 bits.
+        // 0x40000000 is 2^30, 0x800000 is 2^23, 0x1fffff is 2^21 - 1.
+        var random53bitInt = Math.random() * pow2_53 & 0x1fffff ? function () {
+          return mathfloor(Math.random() * pow2_53);
+        } : function () {
+          return (Math.random() * 0x40000000 | 0) * 0x800000 + (Math.random() * 0x800000 | 0);
+        };
+        return function (dp) {
+          var a,
+            b,
+            e,
+            k,
+            v,
+            i = 0,
+            c = [],
+            rand = new BigNumber(ONE);
+          if (dp == null) dp = DECIMAL_PLACES;else intCheck(dp, 0, MAX);
+          k = mathceil(dp / LOG_BASE);
+          if (CRYPTO) {
+            // Browsers supporting crypto.getRandomValues.
+            if (crypto.getRandomValues) {
+              a = crypto.getRandomValues(new Uint32Array(k *= 2));
+              for (; i < k;) {
+                // 53 bits:
+                // ((Math.pow(2, 32) - 1) * Math.pow(2, 21)).toString(2)
+                // 11111 11111111 11111111 11111111 11100000 00000000 00000000
+                // ((Math.pow(2, 32) - 1) >>> 11).toString(2)
+                //                                     11111 11111111 11111111
+                // 0x20000 is 2^21.
+                v = a[i] * 0x20000 + (a[i + 1] >>> 11);
+
+                // Rejection sampling:
+                // 0 <= v < 9007199254740992
+                // Probability that v >= 9e15, is
+                // 7199254740992 / 9007199254740992 ~= 0.0008, i.e. 1 in 1251
+                if (v >= 9e15) {
+                  b = crypto.getRandomValues(new Uint32Array(2));
+                  a[i] = b[0];
+                  a[i + 1] = b[1];
+                } else {
+                  // 0 <= v <= 8999999999999999
+                  // 0 <= (v % 1e14) <= 99999999999999
+                  c.push(v % 1e14);
+                  i += 2;
+                }
+              }
+              i = k / 2;
+
+              // Node.js supporting crypto.randomBytes.
+            } else if (crypto.randomBytes) {
+              // buffer
+              a = crypto.randomBytes(k *= 7);
+              for (; i < k;) {
+                // 0x1000000000000 is 2^48, 0x10000000000 is 2^40
+                // 0x100000000 is 2^32, 0x1000000 is 2^24
+                // 11111 11111111 11111111 11111111 11111111 11111111 11111111
+                // 0 <= v < 9007199254740992
+                v = (a[i] & 31) * 0x1000000000000 + a[i + 1] * 0x10000000000 + a[i + 2] * 0x100000000 + a[i + 3] * 0x1000000 + (a[i + 4] << 16) + (a[i + 5] << 8) + a[i + 6];
+                if (v >= 9e15) {
+                  crypto.randomBytes(7).copy(a, i);
+                } else {
+                  // 0 <= (v % 1e14) <= 99999999999999
+                  c.push(v % 1e14);
+                  i += 7;
+                }
+              }
+              i = k / 7;
+            } else {
+              CRYPTO = false;
+              throw Error(bignumberError + 'crypto unavailable');
+            }
+          }
+
+          // Use Math.random.
+          if (!CRYPTO) {
+            for (; i < k;) {
+              v = random53bitInt();
+              if (v < 9e15) c[i++] = v % 1e14;
+            }
+          }
+          k = c[--i];
+          dp %= LOG_BASE;
+
+          // Convert trailing digits to zeros according to dp.
+          if (k && dp) {
+            v = POWS_TEN[LOG_BASE - dp];
+            c[i] = mathfloor(k / v) * v;
+          }
+
+          // Remove trailing elements which are zero.
+          for (; c[i] === 0; c.pop(), i--);
+
+          // Zero?
+          if (i < 0) {
+            c = [e = 0];
+          } else {
+            // Remove leading elements which are zero and adjust exponent accordingly.
+            for (e = -1; c[0] === 0; c.splice(0, 1), e -= LOG_BASE);
+
+            // Count the digits of the first element of c to determine leading zeros, and...
+            for (i = 1, v = c[0]; v >= 10; v /= 10, i++);
+
+            // adjust the exponent accordingly.
+            if (i < LOG_BASE) e -= LOG_BASE - i;
+          }
+          rand.e = e;
+          rand.c = c;
+          return rand;
+        };
+      }();
+
+      /*
+       * Return a BigNumber whose value is the sum of the arguments.
+       *
+       * arguments {number|string|BigNumber}
+       */
+      BigNumber.sum = function () {
+        var i = 1,
+          args = arguments,
+          sum = new BigNumber(args[0]);
+        for (; i < args.length;) sum = sum.plus(args[i++]);
+        return sum;
+      };
+
+      // PRIVATE FUNCTIONS
+
+      // Called by BigNumber and BigNumber.prototype.toString.
+      convertBase = function () {
+        var decimal = '0123456789';
+
+        /*
+         * Convert string of baseIn to an array of numbers of baseOut.
+         * Eg. toBaseOut('255', 10, 16) returns [15, 15].
+         * Eg. toBaseOut('ff', 16, 10) returns [2, 5, 5].
+         */
+        function toBaseOut(str, baseIn, baseOut, alphabet) {
+          var j,
+            arr = [0],
+            arrL,
+            i = 0,
+            len = str.length;
+          for (; i < len;) {
+            for (arrL = arr.length; arrL--; arr[arrL] *= baseIn);
+            arr[0] += alphabet.indexOf(str.charAt(i++));
+            for (j = 0; j < arr.length; j++) {
+              if (arr[j] > baseOut - 1) {
+                if (arr[j + 1] == null) arr[j + 1] = 0;
+                arr[j + 1] += arr[j] / baseOut | 0;
+                arr[j] %= baseOut;
+              }
+            }
+          }
+          return arr.reverse();
+        }
+
+        // Convert a numeric string of baseIn to a numeric string of baseOut.
+        // If the caller is toString, we are converting from base 10 to baseOut.
+        // If the caller is BigNumber, we are converting from baseIn to base 10.
+        return function (str, baseIn, baseOut, sign, callerIsToString) {
+          var alphabet,
+            d,
+            e,
+            k,
+            r,
+            x,
+            xc,
+            y,
+            i = str.indexOf('.'),
+            dp = DECIMAL_PLACES,
+            rm = ROUNDING_MODE;
+
+          // Non-integer.
+          if (i >= 0) {
+            k = POW_PRECISION;
+
+            // Unlimited precision.
+            POW_PRECISION = 0;
+            str = str.replace('.', '');
+            y = new BigNumber(baseIn);
+            x = y.pow(str.length - i);
+            POW_PRECISION = k;
+
+            // Convert str as if an integer, then restore the fraction part by dividing the
+            // result by its base raised to a power.
+
+            y.c = toBaseOut(toFixedPoint(coeffToString(x.c), x.e, '0'), 10, baseOut, decimal);
+            y.e = y.c.length;
+          }
+
+          // Convert the number as integer.
+
+          xc = toBaseOut(str, baseIn, baseOut, callerIsToString ? (alphabet = ALPHABET, decimal) : (alphabet = decimal, ALPHABET));
+
+          // xc now represents str as an integer and converted to baseOut. e is the exponent.
+          e = k = xc.length;
+
+          // Remove trailing zeros.
+          for (; xc[--k] == 0; xc.pop());
+
+          // Zero?
+          if (!xc[0]) return alphabet.charAt(0);
+
+          // Does str represent an integer? If so, no need for the division.
+          if (i < 0) {
+            --e;
+          } else {
+            x.c = xc;
+            x.e = e;
+
+            // The sign is needed for correct rounding.
+            x.s = sign;
+            x = div(x, y, dp, rm, baseOut);
+            xc = x.c;
+            r = x.r;
+            e = x.e;
+          }
+
+          // xc now represents str converted to baseOut.
+
+          // The index of the rounding digit.
+          d = e + dp + 1;
+
+          // The rounding digit: the digit to the right of the digit that may be rounded up.
+          i = xc[d];
+
+          // Look at the rounding digits and mode to determine whether to round up.
+
+          k = baseOut / 2;
+          r = r || d < 0 || xc[d + 1] != null;
+          r = rm < 4 ? (i != null || r) && (rm == 0 || rm == (x.s < 0 ? 3 : 2)) : i > k || i == k && (rm == 4 || r || rm == 6 && xc[d - 1] & 1 || rm == (x.s < 0 ? 8 : 7));
+
+          // If the index of the rounding digit is not greater than zero, or xc represents
+          // zero, then the result of the base conversion is zero or, if rounding up, a value
+          // such as 0.00001.
+          if (d < 1 || !xc[0]) {
+            // 1^-dp or 0
+            str = r ? toFixedPoint(alphabet.charAt(1), -dp, alphabet.charAt(0)) : alphabet.charAt(0);
+          } else {
+            // Truncate xc to the required number of decimal places.
+            xc.length = d;
+
+            // Round up?
+            if (r) {
+              // Rounding up may mean the previous digit has to be rounded up and so on.
+              for (--baseOut; ++xc[--d] > baseOut;) {
+                xc[d] = 0;
+                if (!d) {
+                  ++e;
+                  xc = [1].concat(xc);
+                }
+              }
+            }
+
+            // Determine trailing zeros.
+            for (k = xc.length; !xc[--k];);
+
+            // E.g. [4, 11, 15] becomes 4bf.
+            for (i = 0, str = ''; i <= k; str += alphabet.charAt(xc[i++]));
+
+            // Add leading zeros, decimal point and trailing zeros as required.
+            str = toFixedPoint(str, e, alphabet.charAt(0));
+          }
+
+          // The caller will add the sign.
+          return str;
+        };
+      }();
+
+      // Perform division in the specified base. Called by div and convertBase.
+      div = function () {
+        // Assume non-zero x and k.
+        function multiply(x, k, base) {
+          var m,
+            temp,
+            xlo,
+            xhi,
+            carry = 0,
+            i = x.length,
+            klo = k % SQRT_BASE,
+            khi = k / SQRT_BASE | 0;
+          for (x = x.slice(); i--;) {
+            xlo = x[i] % SQRT_BASE;
+            xhi = x[i] / SQRT_BASE | 0;
+            m = khi * xlo + xhi * klo;
+            temp = klo * xlo + m % SQRT_BASE * SQRT_BASE + carry;
+            carry = (temp / base | 0) + (m / SQRT_BASE | 0) + khi * xhi;
+            x[i] = temp % base;
+          }
+          if (carry) x = [carry].concat(x);
+          return x;
+        }
+        function compare(a, b, aL, bL) {
+          var i, cmp;
+          if (aL != bL) {
+            cmp = aL > bL ? 1 : -1;
+          } else {
+            for (i = cmp = 0; i < aL; i++) {
+              if (a[i] != b[i]) {
+                cmp = a[i] > b[i] ? 1 : -1;
+                break;
+              }
+            }
+          }
+          return cmp;
+        }
+        function subtract(a, b, aL, base) {
+          var i = 0;
+
+          // Subtract b from a.
+          for (; aL--;) {
+            a[aL] -= i;
+            i = a[aL] < b[aL] ? 1 : 0;
+            a[aL] = i * base + a[aL] - b[aL];
+          }
+
+          // Remove leading zeros.
+          for (; !a[0] && a.length > 1; a.splice(0, 1));
+        }
+
+        // x: dividend, y: divisor.
+        return function (x, y, dp, rm, base) {
+          var cmp,
+            e,
+            i,
+            more,
+            n,
+            prod,
+            prodL,
+            q,
+            qc,
+            rem,
+            remL,
+            rem0,
+            xi,
+            xL,
+            yc0,
+            yL,
+            yz,
+            s = x.s == y.s ? 1 : -1,
+            xc = x.c,
+            yc = y.c;
+
+          // Either NaN, Infinity or 0?
+          if (!xc || !xc[0] || !yc || !yc[0]) {
+            return new BigNumber(
+            // Return NaN if either NaN, or both Infinity or 0.
+            !x.s || !y.s || (xc ? yc && xc[0] == yc[0] : !yc) ? NaN :
+            // Return ±0 if x is ±0 or y is ±Infinity, or return ±Infinity as y is ±0.
+            xc && xc[0] == 0 || !yc ? s * 0 : s / 0);
+          }
+          q = new BigNumber(s);
+          qc = q.c = [];
+          e = x.e - y.e;
+          s = dp + e + 1;
+          if (!base) {
+            base = BASE;
+            e = bitFloor(x.e / LOG_BASE) - bitFloor(y.e / LOG_BASE);
+            s = s / LOG_BASE | 0;
+          }
+
+          // Result exponent may be one less then the current value of e.
+          // The coefficients of the BigNumbers from convertBase may have trailing zeros.
+          for (i = 0; yc[i] == (xc[i] || 0); i++);
+          if (yc[i] > (xc[i] || 0)) e--;
+          if (s < 0) {
+            qc.push(1);
+            more = true;
+          } else {
+            xL = xc.length;
+            yL = yc.length;
+            i = 0;
+            s += 2;
+
+            // Normalise xc and yc so highest order digit of yc is >= base / 2.
+
+            n = mathfloor(base / (yc[0] + 1));
+
+            // Not necessary, but to handle odd bases where yc[0] == (base / 2) - 1.
+            // if (n > 1 || n++ == 1 && yc[0] < base / 2) {
+            if (n > 1) {
+              yc = multiply(yc, n, base);
+              xc = multiply(xc, n, base);
+              yL = yc.length;
+              xL = xc.length;
+            }
+            xi = yL;
+            rem = xc.slice(0, yL);
+            remL = rem.length;
+
+            // Add zeros to make remainder as long as divisor.
+            for (; remL < yL; rem[remL++] = 0);
+            yz = yc.slice();
+            yz = [0].concat(yz);
+            yc0 = yc[0];
+            if (yc[1] >= base / 2) yc0++;
+            // Not necessary, but to prevent trial digit n > base, when using base 3.
+            // else if (base == 3 && yc0 == 1) yc0 = 1 + 1e-15;
+
+            do {
+              n = 0;
+
+              // Compare divisor and remainder.
+              cmp = compare(yc, rem, yL, remL);
+
+              // If divisor < remainder.
+              if (cmp < 0) {
+                // Calculate trial digit, n.
+
+                rem0 = rem[0];
+                if (yL != remL) rem0 = rem0 * base + (rem[1] || 0);
+
+                // n is how many times the divisor goes into the current remainder.
+                n = mathfloor(rem0 / yc0);
+
+                //  Algorithm:
+                //  product = divisor multiplied by trial digit (n).
+                //  Compare product and remainder.
+                //  If product is greater than remainder:
+                //    Subtract divisor from product, decrement trial digit.
+                //  Subtract product from remainder.
+                //  If product was less than remainder at the last compare:
+                //    Compare new remainder and divisor.
+                //    If remainder is greater than divisor:
+                //      Subtract divisor from remainder, increment trial digit.
+
+                if (n > 1) {
+                  // n may be > base only when base is 3.
+                  if (n >= base) n = base - 1;
+
+                  // product = divisor * trial digit.
+                  prod = multiply(yc, n, base);
+                  prodL = prod.length;
+                  remL = rem.length;
+
+                  // Compare product and remainder.
+                  // If product > remainder then trial digit n too high.
+                  // n is 1 too high about 5% of the time, and is not known to have
+                  // ever been more than 1 too high.
+                  while (compare(prod, rem, prodL, remL) == 1) {
+                    n--;
+
+                    // Subtract divisor from product.
+                    subtract(prod, yL < prodL ? yz : yc, prodL, base);
+                    prodL = prod.length;
+                    cmp = 1;
+                  }
+                } else {
+                  // n is 0 or 1, cmp is -1.
+                  // If n is 0, there is no need to compare yc and rem again below,
+                  // so change cmp to 1 to avoid it.
+                  // If n is 1, leave cmp as -1, so yc and rem are compared again.
+                  if (n == 0) {
+                    // divisor < remainder, so n must be at least 1.
+                    cmp = n = 1;
+                  }
+
+                  // product = divisor
+                  prod = yc.slice();
+                  prodL = prod.length;
+                }
+                if (prodL < remL) prod = [0].concat(prod);
+
+                // Subtract product from remainder.
+                subtract(rem, prod, remL, base);
+                remL = rem.length;
+
+                // If product was < remainder.
+                if (cmp == -1) {
+                  // Compare divisor and new remainder.
+                  // If divisor < new remainder, subtract divisor from remainder.
+                  // Trial digit n too low.
+                  // n is 1 too low about 5% of the time, and very rarely 2 too low.
+                  while (compare(yc, rem, yL, remL) < 1) {
+                    n++;
+
+                    // Subtract divisor from remainder.
+                    subtract(rem, yL < remL ? yz : yc, remL, base);
+                    remL = rem.length;
+                  }
+                }
+              } else if (cmp === 0) {
+                n++;
+                rem = [0];
+              } // else cmp === 1 and n will be 0
+
+              // Add the next digit, n, to the result array.
+              qc[i++] = n;
+
+              // Update the remainder.
+              if (rem[0]) {
+                rem[remL++] = xc[xi] || 0;
+              } else {
+                rem = [xc[xi]];
+                remL = 1;
+              }
+            } while ((xi++ < xL || rem[0] != null) && s--);
+            more = rem[0] != null;
+
+            // Leading zero?
+            if (!qc[0]) qc.splice(0, 1);
+          }
+          if (base == BASE) {
+            // To calculate q.e, first get the number of digits of qc[0].
+            for (i = 1, s = qc[0]; s >= 10; s /= 10, i++);
+            round(q, dp + (q.e = i + e * LOG_BASE - 1) + 1, rm, more);
+
+            // Caller is convertBase.
+          } else {
+            q.e = e;
+            q.r = +more;
+          }
+          return q;
+        };
+      }();
+
+      /*
+       * Return a string representing the value of BigNumber n in fixed-point or exponential
+       * notation rounded to the specified decimal places or significant digits.
+       *
+       * n: a BigNumber.
+       * i: the index of the last digit required (i.e. the digit that may be rounded up).
+       * rm: the rounding mode.
+       * id: 1 (toExponential) or 2 (toPrecision).
+       */
+      function format(n, i, rm, id) {
+        var c0, e, ne, len, str;
+        if (rm == null) rm = ROUNDING_MODE;else intCheck(rm, 0, 8);
+        if (!n.c) return n.toString();
+        c0 = n.c[0];
+        ne = n.e;
+        if (i == null) {
+          str = coeffToString(n.c);
+          str = id == 1 || id == 2 && (ne <= TO_EXP_NEG || ne >= TO_EXP_POS) ? toExponential(str, ne) : toFixedPoint(str, ne, '0');
+        } else {
+          n = round(new BigNumber(n), i, rm);
+
+          // n.e may have changed if the value was rounded up.
+          e = n.e;
+          str = coeffToString(n.c);
+          len = str.length;
+
+          // toPrecision returns exponential notation if the number of significant digits
+          // specified is less than the number of digits necessary to represent the integer
+          // part of the value in fixed-point notation.
+
+          // Exponential notation.
+          if (id == 1 || id == 2 && (i <= e || e <= TO_EXP_NEG)) {
+            // Append zeros?
+            for (; len < i; str += '0', len++);
+            str = toExponential(str, e);
+
+            // Fixed-point notation.
+          } else {
+            i -= ne + (id === 2 && e > ne);
+            str = toFixedPoint(str, e, '0');
+
+            // Append zeros?
+            if (e + 1 > len) {
+              if (--i > 0) for (str += '.'; i--; str += '0');
+            } else {
+              i += e - len;
+              if (i > 0) {
+                if (e + 1 == len) str += '.';
+                for (; i--; str += '0');
+              }
+            }
+          }
+        }
+        return n.s < 0 && c0 ? '-' + str : str;
+      }
+
+      // Handle BigNumber.max and BigNumber.min.
+      // If any number is NaN, return NaN.
+      function maxOrMin(args, n) {
+        var k,
+          y,
+          i = 1,
+          x = new BigNumber(args[0]);
+        for (; i < args.length; i++) {
+          y = new BigNumber(args[i]);
+          if (!y.s || (k = compare(x, y)) === n || k === 0 && x.s === n) {
+            x = y;
+          }
+        }
+        return x;
+      }
+
+      /*
+       * Strip trailing zeros, calculate base 10 exponent and check against MIN_EXP and MAX_EXP.
+       * Called by minus, plus and times.
+       */
+      function normalise(n, c, e) {
+        var i = 1,
+          j = c.length;
+
+        // Remove trailing zeros.
+        for (; !c[--j]; c.pop());
+
+        // Calculate the base 10 exponent. First get the number of digits of c[0].
+        for (j = c[0]; j >= 10; j /= 10, i++);
+
+        // Overflow?
+        if ((e = i + e * LOG_BASE - 1) > MAX_EXP) {
+          // Infinity.
+          n.c = n.e = null;
+
+          // Underflow?
+        } else if (e < MIN_EXP) {
+          // Zero.
+          n.c = [n.e = 0];
+        } else {
+          n.e = e;
+          n.c = c;
+        }
+        return n;
+      }
+
+      // Handle values that fail the validity test in BigNumber.
+      parseNumeric = function () {
+        var basePrefix = /^(-?)0([xbo])(?=\w[\w.]*$)/i,
+          dotAfter = /^([^.]+)\.$/,
+          dotBefore = /^\.([^.]+)$/,
+          isInfinityOrNaN = /^-?(Infinity|NaN)$/,
+          whitespaceOrPlus = /^\s*\+(?=[\w.])|^\s+|\s+$/g;
+        return function (x, str, isNum, b) {
+          var base,
+            s = isNum ? str : str.replace(whitespaceOrPlus, '');
+
+          // No exception on ±Infinity or NaN.
+          if (isInfinityOrNaN.test(s)) {
+            x.s = isNaN(s) ? null : s < 0 ? -1 : 1;
+          } else {
+            if (!isNum) {
+              // basePrefix = /^(-?)0([xbo])(?=\w[\w.]*$)/i
+              s = s.replace(basePrefix, function (m, p1, p2) {
+                base = (p2 = p2.toLowerCase()) == 'x' ? 16 : p2 == 'b' ? 2 : 8;
+                return !b || b == base ? p1 : m;
+              });
+              if (b) {
+                base = b;
+
+                // E.g. '1.' to '1', '.1' to '0.1'
+                s = s.replace(dotAfter, '$1').replace(dotBefore, '0.$1');
+              }
+              if (str != s) return new BigNumber(s, base);
+            }
+
+            // '[BigNumber Error] Not a number: {n}'
+            // '[BigNumber Error] Not a base {b} number: {n}'
+            if (BigNumber.DEBUG) {
+              throw Error(bignumberError + 'Not a' + (b ? ' base ' + b : '') + ' number: ' + str);
+            }
+
+            // NaN
+            x.s = null;
+          }
+          x.c = x.e = null;
+        };
+      }();
+
+      /*
+       * Round x to sd significant digits using rounding mode rm. Check for over/under-flow.
+       * If r is truthy, it is known that there are more digits after the rounding digit.
+       */
+      function round(x, sd, rm, r) {
+        var d,
+          i,
+          j,
+          k,
+          n,
+          ni,
+          rd,
+          xc = x.c,
+          pows10 = POWS_TEN;
+
+        // if x is not Infinity or NaN...
+        if (xc) {
+          // rd is the rounding digit, i.e. the digit after the digit that may be rounded up.
+          // n is a base 1e14 number, the value of the element of array x.c containing rd.
+          // ni is the index of n within x.c.
+          // d is the number of digits of n.
+          // i is the index of rd within n including leading zeros.
+          // j is the actual index of rd within n (if < 0, rd is a leading zero).
+          out: {
+            // Get the number of digits of the first element of xc.
+            for (d = 1, k = xc[0]; k >= 10; k /= 10, d++);
+            i = sd - d;
+
+            // If the rounding digit is in the first element of xc...
+            if (i < 0) {
+              i += LOG_BASE;
+              j = sd;
+              n = xc[ni = 0];
+
+              // Get the rounding digit at index j of n.
+              rd = mathfloor(n / pows10[d - j - 1] % 10);
+            } else {
+              ni = mathceil((i + 1) / LOG_BASE);
+              if (ni >= xc.length) {
+                if (r) {
+                  // Needed by sqrt.
+                  for (; xc.length <= ni; xc.push(0));
+                  n = rd = 0;
+                  d = 1;
+                  i %= LOG_BASE;
+                  j = i - LOG_BASE + 1;
+                } else {
+                  break out;
+                }
+              } else {
+                n = k = xc[ni];
+
+                // Get the number of digits of n.
+                for (d = 1; k >= 10; k /= 10, d++);
+
+                // Get the index of rd within n.
+                i %= LOG_BASE;
+
+                // Get the index of rd within n, adjusted for leading zeros.
+                // The number of leading zeros of n is given by LOG_BASE - d.
+                j = i - LOG_BASE + d;
+
+                // Get the rounding digit at index j of n.
+                rd = j < 0 ? 0 : mathfloor(n / pows10[d - j - 1] % 10);
+              }
+            }
+            r = r || sd < 0 ||
+            // Are there any non-zero digits after the rounding digit?
+            // The expression  n % pows10[d - j - 1]  returns all digits of n to the right
+            // of the digit at j, e.g. if n is 908714 and j is 2, the expression gives 714.
+            xc[ni + 1] != null || (j < 0 ? n : n % pows10[d - j - 1]);
+            r = rm < 4 ? (rd || r) && (rm == 0 || rm == (x.s < 0 ? 3 : 2)) : rd > 5 || rd == 5 && (rm == 4 || r || rm == 6 &&
+            // Check whether the digit to the left of the rounding digit is odd.
+            (i > 0 ? j > 0 ? n / pows10[d - j] : 0 : xc[ni - 1]) % 10 & 1 || rm == (x.s < 0 ? 8 : 7));
+            if (sd < 1 || !xc[0]) {
+              xc.length = 0;
+              if (r) {
+                // Convert sd to decimal places.
+                sd -= x.e + 1;
+
+                // 1, 0.1, 0.01, 0.001, 0.0001 etc.
+                xc[0] = pows10[(LOG_BASE - sd % LOG_BASE) % LOG_BASE];
+                x.e = -sd || 0;
+              } else {
+                // Zero.
+                xc[0] = x.e = 0;
+              }
+              return x;
+            }
+
+            // Remove excess digits.
+            if (i == 0) {
+              xc.length = ni;
+              k = 1;
+              ni--;
+            } else {
+              xc.length = ni + 1;
+              k = pows10[LOG_BASE - i];
+
+              // E.g. 56700 becomes 56000 if 7 is the rounding digit.
+              // j > 0 means i > number of leading zeros of n.
+              xc[ni] = j > 0 ? mathfloor(n / pows10[d - j] % pows10[j]) * k : 0;
+            }
+
+            // Round up?
+            if (r) {
+              for (;;) {
+                // If the digit to be rounded up is in the first element of xc...
+                if (ni == 0) {
+                  // i will be the length of xc[0] before k is added.
+                  for (i = 1, j = xc[0]; j >= 10; j /= 10, i++);
+                  j = xc[0] += k;
+                  for (k = 1; j >= 10; j /= 10, k++);
+
+                  // if i != k the length has increased.
+                  if (i != k) {
+                    x.e++;
+                    if (xc[0] == BASE) xc[0] = 1;
+                  }
+                  break;
+                } else {
+                  xc[ni] += k;
+                  if (xc[ni] != BASE) break;
+                  xc[ni--] = 0;
+                  k = 1;
+                }
+              }
+            }
+
+            // Remove trailing zeros.
+            for (i = xc.length; xc[--i] === 0; xc.pop());
+          }
+
+          // Overflow? Infinity.
+          if (x.e > MAX_EXP) {
+            x.c = x.e = null;
+
+            // Underflow? Zero.
+          } else if (x.e < MIN_EXP) {
+            x.c = [x.e = 0];
+          }
+        }
+        return x;
+      }
+      function valueOf(n) {
+        var str,
+          e = n.e;
+        if (e === null) return n.toString();
+        str = coeffToString(n.c);
+        str = e <= TO_EXP_NEG || e >= TO_EXP_POS ? toExponential(str, e) : toFixedPoint(str, e, '0');
+        return n.s < 0 ? '-' + str : str;
+      }
+
+      // PROTOTYPE/INSTANCE METHODS
+
+      /*
+       * Return a new BigNumber whose value is the absolute value of this BigNumber.
+       */
+      P.absoluteValue = P.abs = function () {
+        var x = new BigNumber(this);
+        if (x.s < 0) x.s = 1;
+        return x;
+      };
+
+      /*
+       * Return
+       *   1 if the value of this BigNumber is greater than the value of BigNumber(y, b),
+       *   -1 if the value of this BigNumber is less than the value of BigNumber(y, b),
+       *   0 if they have the same value,
+       *   or null if the value of either is NaN.
+       */
+      P.comparedTo = function (y, b) {
+        return compare(this, new BigNumber(y, b));
+      };
+
+      /*
+       * If dp is undefined or null or true or false, return the number of decimal places of the
+       * value of this BigNumber, or null if the value of this BigNumber is ±Infinity or NaN.
+       *
+       * Otherwise, if dp is a number, return a new BigNumber whose value is the value of this
+       * BigNumber rounded to a maximum of dp decimal places using rounding mode rm, or
+       * ROUNDING_MODE if rm is omitted.
+       *
+       * [dp] {number} Decimal places: integer, 0 to MAX inclusive.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {dp|rm}'
+       */
+      P.decimalPlaces = P.dp = function (dp, rm) {
+        var c,
+          n,
+          v,
+          x = this;
+        if (dp != null) {
+          intCheck(dp, 0, MAX);
+          if (rm == null) rm = ROUNDING_MODE;else intCheck(rm, 0, 8);
+          return round(new BigNumber(x), dp + x.e + 1, rm);
+        }
+        if (!(c = x.c)) return null;
+        n = ((v = c.length - 1) - bitFloor(this.e / LOG_BASE)) * LOG_BASE;
+
+        // Subtract the number of trailing zeros of the last number.
+        if (v = c[v]) for (; v % 10 == 0; v /= 10, n--);
+        if (n < 0) n = 0;
+        return n;
+      };
+
+      /*
+       *  n / 0 = I
+       *  n / N = N
+       *  n / I = 0
+       *  0 / n = 0
+       *  0 / 0 = N
+       *  0 / N = N
+       *  0 / I = 0
+       *  N / n = N
+       *  N / 0 = N
+       *  N / N = N
+       *  N / I = N
+       *  I / n = I
+       *  I / 0 = I
+       *  I / N = N
+       *  I / I = N
+       *
+       * Return a new BigNumber whose value is the value of this BigNumber divided by the value of
+       * BigNumber(y, b), rounded according to DECIMAL_PLACES and ROUNDING_MODE.
+       */
+      P.dividedBy = P.div = function (y, b) {
+        return div(this, new BigNumber(y, b), DECIMAL_PLACES, ROUNDING_MODE);
+      };
+
+      /*
+       * Return a new BigNumber whose value is the integer part of dividing the value of this
+       * BigNumber by the value of BigNumber(y, b).
+       */
+      P.dividedToIntegerBy = P.idiv = function (y, b) {
+        return div(this, new BigNumber(y, b), 0, 1);
+      };
+
+      /*
+       * Return a BigNumber whose value is the value of this BigNumber exponentiated by n.
+       *
+       * If m is present, return the result modulo m.
+       * If n is negative round according to DECIMAL_PLACES and ROUNDING_MODE.
+       * If POW_PRECISION is non-zero and m is not present, round to POW_PRECISION using ROUNDING_MODE.
+       *
+       * The modular power operation works efficiently when x, n, and m are integers, otherwise it
+       * is equivalent to calculating x.exponentiatedBy(n).modulo(m) with a POW_PRECISION of 0.
+       *
+       * n {number|string|BigNumber} The exponent. An integer.
+       * [m] {number|string|BigNumber} The modulus.
+       *
+       * '[BigNumber Error] Exponent not an integer: {n}'
+       */
+      P.exponentiatedBy = P.pow = function (n, m) {
+        var half,
+          isModExp,
+          i,
+          k,
+          more,
+          nIsBig,
+          nIsNeg,
+          nIsOdd,
+          y,
+          x = this;
+        n = new BigNumber(n);
+
+        // Allow NaN and ±Infinity, but not other non-integers.
+        if (n.c && !n.isInteger()) {
+          throw Error(bignumberError + 'Exponent not an integer: ' + valueOf(n));
+        }
+        if (m != null) m = new BigNumber(m);
+
+        // Exponent of MAX_SAFE_INTEGER is 15.
+        nIsBig = n.e > 14;
+
+        // If x is NaN, ±Infinity, ±0 or ±1, or n is ±Infinity, NaN or ±0.
+        if (!x.c || !x.c[0] || x.c[0] == 1 && !x.e && x.c.length == 1 || !n.c || !n.c[0]) {
+          // The sign of the result of pow when x is negative depends on the evenness of n.
+          // If +n overflows to ±Infinity, the evenness of n would be not be known.
+          y = new BigNumber(Math.pow(+valueOf(x), nIsBig ? n.s * (2 - isOdd(n)) : +valueOf(n)));
+          return m ? y.mod(m) : y;
+        }
+        nIsNeg = n.s < 0;
+        if (m) {
+          // x % m returns NaN if abs(m) is zero, or m is NaN.
+          if (m.c ? !m.c[0] : !m.s) return new BigNumber(NaN);
+          isModExp = !nIsNeg && x.isInteger() && m.isInteger();
+          if (isModExp) x = x.mod(m);
+
+          // Overflow to ±Infinity: >=2**1e10 or >=1.0000024**1e15.
+          // Underflow to ±0: <=0.79**1e10 or <=0.9999975**1e15.
+        } else if (n.e > 9 && (x.e > 0 || x.e < -1 || (x.e == 0
+        // [1, 240000000]
+        ? x.c[0] > 1 || nIsBig && x.c[1] >= 24e7
+        // [80000000000000]  [99999750000000]
+        : x.c[0] < 8e13 || nIsBig && x.c[0] <= 9999975e7))) {
+          // If x is negative and n is odd, k = -0, else k = 0.
+          k = x.s < 0 && isOdd(n) ? -0 : 0;
+
+          // If x >= 1, k = ±Infinity.
+          if (x.e > -1) k = 1 / k;
+
+          // If n is negative return ±0, else return ±Infinity.
+          return new BigNumber(nIsNeg ? 1 / k : k);
+        } else if (POW_PRECISION) {
+          // Truncating each coefficient array to a length of k after each multiplication
+          // equates to truncating significant digits to POW_PRECISION + [28, 41],
+          // i.e. there will be a minimum of 28 guard digits retained.
+          k = mathceil(POW_PRECISION / LOG_BASE + 2);
+        }
+        if (nIsBig) {
+          half = new BigNumber(0.5);
+          if (nIsNeg) n.s = 1;
+          nIsOdd = isOdd(n);
+        } else {
+          i = Math.abs(+valueOf(n));
+          nIsOdd = i % 2;
+        }
+        y = new BigNumber(ONE);
+
+        // Performs 54 loop iterations for n of 9007199254740991.
+        for (;;) {
+          if (nIsOdd) {
+            y = y.times(x);
+            if (!y.c) break;
+            if (k) {
+              if (y.c.length > k) y.c.length = k;
+            } else if (isModExp) {
+              y = y.mod(m); //y = y.minus(div(y, m, 0, MODULO_MODE).times(m));
+            }
+          }
+          if (i) {
+            i = mathfloor(i / 2);
+            if (i === 0) break;
+            nIsOdd = i % 2;
+          } else {
+            n = n.times(half);
+            round(n, n.e + 1, 1);
+            if (n.e > 14) {
+              nIsOdd = isOdd(n);
+            } else {
+              i = +valueOf(n);
+              if (i === 0) break;
+              nIsOdd = i % 2;
+            }
+          }
+          x = x.times(x);
+          if (k) {
+            if (x.c && x.c.length > k) x.c.length = k;
+          } else if (isModExp) {
+            x = x.mod(m); //x = x.minus(div(x, m, 0, MODULO_MODE).times(m));
+          }
+        }
+        if (isModExp) return y;
+        if (nIsNeg) y = ONE.div(y);
+        return m ? y.mod(m) : k ? round(y, POW_PRECISION, ROUNDING_MODE, more) : y;
+      };
+
+      /*
+       * Return a new BigNumber whose value is the value of this BigNumber rounded to an integer
+       * using rounding mode rm, or ROUNDING_MODE if rm is omitted.
+       *
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {rm}'
+       */
+      P.integerValue = function (rm) {
+        var n = new BigNumber(this);
+        if (rm == null) rm = ROUNDING_MODE;else intCheck(rm, 0, 8);
+        return round(n, n.e + 1, rm);
+      };
+
+      /*
+       * Return true if the value of this BigNumber is equal to the value of BigNumber(y, b),
+       * otherwise return false.
+       */
+      P.isEqualTo = P.eq = function (y, b) {
+        return compare(this, new BigNumber(y, b)) === 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is a finite number, otherwise return false.
+       */
+      P.isFinite = function () {
+        return !!this.c;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is greater than the value of BigNumber(y, b),
+       * otherwise return false.
+       */
+      P.isGreaterThan = P.gt = function (y, b) {
+        return compare(this, new BigNumber(y, b)) > 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is greater than or equal to the value of
+       * BigNumber(y, b), otherwise return false.
+       */
+      P.isGreaterThanOrEqualTo = P.gte = function (y, b) {
+        return (b = compare(this, new BigNumber(y, b))) === 1 || b === 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is an integer, otherwise return false.
+       */
+      P.isInteger = function () {
+        return !!this.c && bitFloor(this.e / LOG_BASE) > this.c.length - 2;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is less than the value of BigNumber(y, b),
+       * otherwise return false.
+       */
+      P.isLessThan = P.lt = function (y, b) {
+        return compare(this, new BigNumber(y, b)) < 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is less than or equal to the value of
+       * BigNumber(y, b), otherwise return false.
+       */
+      P.isLessThanOrEqualTo = P.lte = function (y, b) {
+        return (b = compare(this, new BigNumber(y, b))) === -1 || b === 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is NaN, otherwise return false.
+       */
+      P.isNaN = function () {
+        return !this.s;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is negative, otherwise return false.
+       */
+      P.isNegative = function () {
+        return this.s < 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is positive, otherwise return false.
+       */
+      P.isPositive = function () {
+        return this.s > 0;
+      };
+
+      /*
+       * Return true if the value of this BigNumber is 0 or -0, otherwise return false.
+       */
+      P.isZero = function () {
+        return !!this.c && this.c[0] == 0;
+      };
+
+      /*
+       *  n - 0 = n
+       *  n - N = N
+       *  n - I = -I
+       *  0 - n = -n
+       *  0 - 0 = 0
+       *  0 - N = N
+       *  0 - I = -I
+       *  N - n = N
+       *  N - 0 = N
+       *  N - N = N
+       *  N - I = N
+       *  I - n = I
+       *  I - 0 = I
+       *  I - N = N
+       *  I - I = N
+       *
+       * Return a new BigNumber whose value is the value of this BigNumber minus the value of
+       * BigNumber(y, b).
+       */
+      P.minus = function (y, b) {
+        var i,
+          j,
+          t,
+          xLTy,
+          x = this,
+          a = x.s;
+        y = new BigNumber(y, b);
+        b = y.s;
+
+        // Either NaN?
+        if (!a || !b) return new BigNumber(NaN);
+
+        // Signs differ?
+        if (a != b) {
+          y.s = -b;
+          return x.plus(y);
+        }
+        var xe = x.e / LOG_BASE,
+          ye = y.e / LOG_BASE,
+          xc = x.c,
+          yc = y.c;
+        if (!xe || !ye) {
+          // Either Infinity?
+          if (!xc || !yc) return xc ? (y.s = -b, y) : new BigNumber(yc ? x : NaN);
+
+          // Either zero?
+          if (!xc[0] || !yc[0]) {
+            // Return y if y is non-zero, x if x is non-zero, or zero if both are zero.
+            return yc[0] ? (y.s = -b, y) : new BigNumber(xc[0] ? x :
+            // IEEE 754 (2008) 6.3: n - n = -0 when rounding to -Infinity
+            ROUNDING_MODE == 3 ? -0 : 0);
+          }
+        }
+        xe = bitFloor(xe);
+        ye = bitFloor(ye);
+        xc = xc.slice();
+
+        // Determine which is the bigger number.
+        if (a = xe - ye) {
+          if (xLTy = a < 0) {
+            a = -a;
+            t = xc;
+          } else {
+            ye = xe;
+            t = yc;
+          }
+          t.reverse();
+
+          // Prepend zeros to equalise exponents.
+          for (b = a; b--; t.push(0));
+          t.reverse();
+        } else {
+          // Exponents equal. Check digit by digit.
+          j = (xLTy = (a = xc.length) < (b = yc.length)) ? a : b;
+          for (a = b = 0; b < j; b++) {
+            if (xc[b] != yc[b]) {
+              xLTy = xc[b] < yc[b];
+              break;
+            }
+          }
+        }
+
+        // x < y? Point xc to the array of the bigger number.
+        if (xLTy) {
+          t = xc;
+          xc = yc;
+          yc = t;
+          y.s = -y.s;
+        }
+        b = (j = yc.length) - (i = xc.length);
+
+        // Append zeros to xc if shorter.
+        // No need to add zeros to yc if shorter as subtract only needs to start at yc.length.
+        if (b > 0) for (; b--; xc[i++] = 0);
+        b = BASE - 1;
+
+        // Subtract yc from xc.
+        for (; j > a;) {
+          if (xc[--j] < yc[j]) {
+            for (i = j; i && !xc[--i]; xc[i] = b);
+            --xc[i];
+            xc[j] += BASE;
+          }
+          xc[j] -= yc[j];
+        }
+
+        // Remove leading zeros and adjust exponent accordingly.
+        for (; xc[0] == 0; xc.splice(0, 1), --ye);
+
+        // Zero?
+        if (!xc[0]) {
+          // Following IEEE 754 (2008) 6.3,
+          // n - n = +0  but  n - n = -0  when rounding towards -Infinity.
+          y.s = ROUNDING_MODE == 3 ? -1 : 1;
+          y.c = [y.e = 0];
+          return y;
+        }
+
+        // No need to check for Infinity as +x - +y != Infinity && -x - -y != Infinity
+        // for finite x and y.
+        return normalise(y, xc, ye);
+      };
+
+      /*
+       *   n % 0 =  N
+       *   n % N =  N
+       *   n % I =  n
+       *   0 % n =  0
+       *  -0 % n = -0
+       *   0 % 0 =  N
+       *   0 % N =  N
+       *   0 % I =  0
+       *   N % n =  N
+       *   N % 0 =  N
+       *   N % N =  N
+       *   N % I =  N
+       *   I % n =  N
+       *   I % 0 =  N
+       *   I % N =  N
+       *   I % I =  N
+       *
+       * Return a new BigNumber whose value is the value of this BigNumber modulo the value of
+       * BigNumber(y, b). The result depends on the value of MODULO_MODE.
+       */
+      P.modulo = P.mod = function (y, b) {
+        var q,
+          s,
+          x = this;
+        y = new BigNumber(y, b);
+
+        // Return NaN if x is Infinity or NaN, or y is NaN or zero.
+        if (!x.c || !y.s || y.c && !y.c[0]) {
+          return new BigNumber(NaN);
+
+          // Return x if y is Infinity or x is zero.
+        } else if (!y.c || x.c && !x.c[0]) {
+          return new BigNumber(x);
+        }
+        if (MODULO_MODE == 9) {
+          // Euclidian division: q = sign(y) * floor(x / abs(y))
+          // r = x - qy    where  0 <= r < abs(y)
+          s = y.s;
+          y.s = 1;
+          q = div(x, y, 0, 3);
+          y.s = s;
+          q.s *= s;
+        } else {
+          q = div(x, y, 0, MODULO_MODE);
+        }
+        y = x.minus(q.times(y));
+
+        // To match JavaScript %, ensure sign of zero is sign of dividend.
+        if (!y.c[0] && MODULO_MODE == 1) y.s = x.s;
+        return y;
+      };
+
+      /*
+       *  n * 0 = 0
+       *  n * N = N
+       *  n * I = I
+       *  0 * n = 0
+       *  0 * 0 = 0
+       *  0 * N = N
+       *  0 * I = N
+       *  N * n = N
+       *  N * 0 = N
+       *  N * N = N
+       *  N * I = N
+       *  I * n = I
+       *  I * 0 = N
+       *  I * N = N
+       *  I * I = I
+       *
+       * Return a new BigNumber whose value is the value of this BigNumber multiplied by the value
+       * of BigNumber(y, b).
+       */
+      P.multipliedBy = P.times = function (y, b) {
+        var c,
+          e,
+          i,
+          j,
+          k,
+          m,
+          xcL,
+          xlo,
+          xhi,
+          ycL,
+          ylo,
+          yhi,
+          zc,
+          base,
+          sqrtBase,
+          x = this,
+          xc = x.c,
+          yc = (y = new BigNumber(y, b)).c;
+
+        // Either NaN, ±Infinity or ±0?
+        if (!xc || !yc || !xc[0] || !yc[0]) {
+          // Return NaN if either is NaN, or one is 0 and the other is Infinity.
+          if (!x.s || !y.s || xc && !xc[0] && !yc || yc && !yc[0] && !xc) {
+            y.c = y.e = y.s = null;
+          } else {
+            y.s *= x.s;
+
+            // Return ±Infinity if either is ±Infinity.
+            if (!xc || !yc) {
+              y.c = y.e = null;
+
+              // Return ±0 if either is ±0.
+            } else {
+              y.c = [0];
+              y.e = 0;
+            }
+          }
+          return y;
+        }
+        e = bitFloor(x.e / LOG_BASE) + bitFloor(y.e / LOG_BASE);
+        y.s *= x.s;
+        xcL = xc.length;
+        ycL = yc.length;
+
+        // Ensure xc points to longer array and xcL to its length.
+        if (xcL < ycL) {
+          zc = xc;
+          xc = yc;
+          yc = zc;
+          i = xcL;
+          xcL = ycL;
+          ycL = i;
+        }
+
+        // Initialise the result array with zeros.
+        for (i = xcL + ycL, zc = []; i--; zc.push(0));
+        base = BASE;
+        sqrtBase = SQRT_BASE;
+        for (i = ycL; --i >= 0;) {
+          c = 0;
+          ylo = yc[i] % sqrtBase;
+          yhi = yc[i] / sqrtBase | 0;
+          for (k = xcL, j = i + k; j > i;) {
+            xlo = xc[--k] % sqrtBase;
+            xhi = xc[k] / sqrtBase | 0;
+            m = yhi * xlo + xhi * ylo;
+            xlo = ylo * xlo + m % sqrtBase * sqrtBase + zc[j] + c;
+            c = (xlo / base | 0) + (m / sqrtBase | 0) + yhi * xhi;
+            zc[j--] = xlo % base;
+          }
+          zc[j] = c;
+        }
+        if (c) {
+          ++e;
+        } else {
+          zc.splice(0, 1);
+        }
+        return normalise(y, zc, e);
+      };
+
+      /*
+       * Return a new BigNumber whose value is the value of this BigNumber negated,
+       * i.e. multiplied by -1.
+       */
+      P.negated = function () {
+        var x = new BigNumber(this);
+        x.s = -x.s || null;
+        return x;
+      };
+
+      /*
+       *  n + 0 = n
+       *  n + N = N
+       *  n + I = I
+       *  0 + n = n
+       *  0 + 0 = 0
+       *  0 + N = N
+       *  0 + I = I
+       *  N + n = N
+       *  N + 0 = N
+       *  N + N = N
+       *  N + I = N
+       *  I + n = I
+       *  I + 0 = I
+       *  I + N = N
+       *  I + I = I
+       *
+       * Return a new BigNumber whose value is the value of this BigNumber plus the value of
+       * BigNumber(y, b).
+       */
+      P.plus = function (y, b) {
+        var t,
+          x = this,
+          a = x.s;
+        y = new BigNumber(y, b);
+        b = y.s;
+
+        // Either NaN?
+        if (!a || !b) return new BigNumber(NaN);
+
+        // Signs differ?
+        if (a != b) {
+          y.s = -b;
+          return x.minus(y);
+        }
+        var xe = x.e / LOG_BASE,
+          ye = y.e / LOG_BASE,
+          xc = x.c,
+          yc = y.c;
+        if (!xe || !ye) {
+          // Return ±Infinity if either ±Infinity.
+          if (!xc || !yc) return new BigNumber(a / 0);
+
+          // Either zero?
+          // Return y if y is non-zero, x if x is non-zero, or zero if both are zero.
+          if (!xc[0] || !yc[0]) return yc[0] ? y : new BigNumber(xc[0] ? x : a * 0);
+        }
+        xe = bitFloor(xe);
+        ye = bitFloor(ye);
+        xc = xc.slice();
+
+        // Prepend zeros to equalise exponents. Faster to use reverse then do unshifts.
+        if (a = xe - ye) {
+          if (a > 0) {
+            ye = xe;
+            t = yc;
+          } else {
+            a = -a;
+            t = xc;
+          }
+          t.reverse();
+          for (; a--; t.push(0));
+          t.reverse();
+        }
+        a = xc.length;
+        b = yc.length;
+
+        // Point xc to the longer array, and b to the shorter length.
+        if (a - b < 0) {
+          t = yc;
+          yc = xc;
+          xc = t;
+          b = a;
+        }
+
+        // Only start adding at yc.length - 1 as the further digits of xc can be ignored.
+        for (a = 0; b;) {
+          a = (xc[--b] = xc[b] + yc[b] + a) / BASE | 0;
+          xc[b] = BASE === xc[b] ? 0 : xc[b] % BASE;
+        }
+        if (a) {
+          xc = [a].concat(xc);
+          ++ye;
+        }
+
+        // No need to check for zero, as +x + +y != 0 && -x + -y != 0
+        // ye = MAX_EXP + 1 possible
+        return normalise(y, xc, ye);
+      };
+
+      /*
+       * If sd is undefined or null or true or false, return the number of significant digits of
+       * the value of this BigNumber, or null if the value of this BigNumber is ±Infinity or NaN.
+       * If sd is true include integer-part trailing zeros in the count.
+       *
+       * Otherwise, if sd is a number, return a new BigNumber whose value is the value of this
+       * BigNumber rounded to a maximum of sd significant digits using rounding mode rm, or
+       * ROUNDING_MODE if rm is omitted.
+       *
+       * sd {number|boolean} number: significant digits: integer, 1 to MAX inclusive.
+       *                     boolean: whether to count integer-part trailing zeros: true or false.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {sd|rm}'
+       */
+      P.precision = P.sd = function (sd, rm) {
+        var c,
+          n,
+          v,
+          x = this;
+        if (sd != null && sd !== !!sd) {
+          intCheck(sd, 1, MAX);
+          if (rm == null) rm = ROUNDING_MODE;else intCheck(rm, 0, 8);
+          return round(new BigNumber(x), sd, rm);
+        }
+        if (!(c = x.c)) return null;
+        v = c.length - 1;
+        n = v * LOG_BASE + 1;
+        if (v = c[v]) {
+          // Subtract the number of trailing zeros of the last element.
+          for (; v % 10 == 0; v /= 10, n--);
+
+          // Add the number of digits of the first element.
+          for (v = c[0]; v >= 10; v /= 10, n++);
+        }
+        if (sd && x.e + 1 > n) n = x.e + 1;
+        return n;
+      };
+
+      /*
+       * Return a new BigNumber whose value is the value of this BigNumber shifted by k places
+       * (powers of 10). Shift to the right if n > 0, and to the left if n < 0.
+       *
+       * k {number} Integer, -MAX_SAFE_INTEGER to MAX_SAFE_INTEGER inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {k}'
+       */
+      P.shiftedBy = function (k) {
+        intCheck(k, -MAX_SAFE_INTEGER, MAX_SAFE_INTEGER);
+        return this.times('1e' + k);
+      };
+
+      /*
+       *  sqrt(-n) =  N
+       *  sqrt(N) =  N
+       *  sqrt(-I) =  N
+       *  sqrt(I) =  I
+       *  sqrt(0) =  0
+       *  sqrt(-0) = -0
+       *
+       * Return a new BigNumber whose value is the square root of the value of this BigNumber,
+       * rounded according to DECIMAL_PLACES and ROUNDING_MODE.
+       */
+      P.squareRoot = P.sqrt = function () {
+        var m,
+          n,
+          r,
+          rep,
+          t,
+          x = this,
+          c = x.c,
+          s = x.s,
+          e = x.e,
+          dp = DECIMAL_PLACES + 4,
+          half = new BigNumber('0.5');
+
+        // Negative/NaN/Infinity/zero?
+        if (s !== 1 || !c || !c[0]) {
+          return new BigNumber(!s || s < 0 && (!c || c[0]) ? NaN : c ? x : 1 / 0);
+        }
+
+        // Initial estimate.
+        s = Math.sqrt(+valueOf(x));
+
+        // Math.sqrt underflow/overflow?
+        // Pass x to Math.sqrt as integer, then adjust the exponent of the result.
+        if (s == 0 || s == 1 / 0) {
+          n = coeffToString(c);
+          if ((n.length + e) % 2 == 0) n += '0';
+          s = Math.sqrt(+n);
+          e = bitFloor((e + 1) / 2) - (e < 0 || e % 2);
+          if (s == 1 / 0) {
+            n = '5e' + e;
+          } else {
+            n = s.toExponential();
+            n = n.slice(0, n.indexOf('e') + 1) + e;
+          }
+          r = new BigNumber(n);
+        } else {
+          r = new BigNumber(s + '');
+        }
+
+        // Check for zero.
+        // r could be zero if MIN_EXP is changed after the this value was created.
+        // This would cause a division by zero (x/t) and hence Infinity below, which would cause
+        // coeffToString to throw.
+        if (r.c[0]) {
+          e = r.e;
+          s = e + dp;
+          if (s < 3) s = 0;
+
+          // Newton-Raphson iteration.
+          for (;;) {
+            t = r;
+            r = half.times(t.plus(div(x, t, dp, 1)));
+            if (coeffToString(t.c).slice(0, s) === (n = coeffToString(r.c)).slice(0, s)) {
+              // The exponent of r may here be one less than the final result exponent,
+              // e.g 0.0009999 (e-4) --> 0.001 (e-3), so adjust s so the rounding digits
+              // are indexed correctly.
+              if (r.e < e) --s;
+              n = n.slice(s - 3, s + 1);
+
+              // The 4th rounding digit may be in error by -1 so if the 4 rounding digits
+              // are 9999 or 4999 (i.e. approaching a rounding boundary) continue the
+              // iteration.
+              if (n == '9999' || !rep && n == '4999') {
+                // On the first iteration only, check to see if rounding up gives the
+                // exact result as the nines may infinitely repeat.
+                if (!rep) {
+                  round(t, t.e + DECIMAL_PLACES + 2, 0);
+                  if (t.times(t).eq(x)) {
+                    r = t;
+                    break;
+                  }
+                }
+                dp += 4;
+                s += 4;
+                rep = 1;
+              } else {
+                // If rounding digits are null, 0{0,4} or 50{0,3}, check for exact
+                // result. If not, then there are further digits and m will be truthy.
+                if (!+n || !+n.slice(1) && n.charAt(0) == '5') {
+                  // Truncate to the first rounding digit.
+                  round(r, r.e + DECIMAL_PLACES + 2, 1);
+                  m = !r.times(r).eq(x);
+                }
+                break;
+              }
+            }
+          }
+        }
+        return round(r, r.e + DECIMAL_PLACES + 1, ROUNDING_MODE, m);
+      };
+
+      /*
+       * Return a string representing the value of this BigNumber in exponential notation and
+       * rounded using ROUNDING_MODE to dp fixed decimal places.
+       *
+       * [dp] {number} Decimal places. Integer, 0 to MAX inclusive.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {dp|rm}'
+       */
+      P.toExponential = function (dp, rm) {
+        if (dp != null) {
+          intCheck(dp, 0, MAX);
+          dp++;
+        }
+        return format(this, dp, rm, 1);
+      };
+
+      /*
+       * Return a string representing the value of this BigNumber in fixed-point notation rounding
+       * to dp fixed decimal places using rounding mode rm, or ROUNDING_MODE if rm is omitted.
+       *
+       * Note: as with JavaScript's number type, (-0).toFixed(0) is '0',
+       * but e.g. (-0.00001).toFixed(0) is '-0'.
+       *
+       * [dp] {number} Decimal places. Integer, 0 to MAX inclusive.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {dp|rm}'
+       */
+      P.toFixed = function (dp, rm) {
+        if (dp != null) {
+          intCheck(dp, 0, MAX);
+          dp = dp + this.e + 1;
+        }
+        return format(this, dp, rm);
+      };
+
+      /*
+       * Return a string representing the value of this BigNumber in fixed-point notation rounded
+       * using rm or ROUNDING_MODE to dp decimal places, and formatted according to the properties
+       * of the format or FORMAT object (see BigNumber.set).
+       *
+       * The formatting object may contain some or all of the properties shown below.
+       *
+       * FORMAT = {
+       *   prefix: '',
+       *   groupSize: 3,
+       *   secondaryGroupSize: 0,
+       *   groupSeparator: ',',
+       *   decimalSeparator: '.',
+       *   fractionGroupSize: 0,
+       *   fractionGroupSeparator: '\xA0',      // non-breaking space
+       *   suffix: ''
+       * };
+       *
+       * [dp] {number} Decimal places. Integer, 0 to MAX inclusive.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       * [format] {object} Formatting options. See FORMAT pbject above.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {dp|rm}'
+       * '[BigNumber Error] Argument not an object: {format}'
+       */
+      P.toFormat = function (dp, rm, format) {
+        var str,
+          x = this;
+        if (format == null) {
+          if (dp != null && rm && typeof rm == 'object') {
+            format = rm;
+            rm = null;
+          } else if (dp && typeof dp == 'object') {
+            format = dp;
+            dp = rm = null;
+          } else {
+            format = FORMAT;
+          }
+        } else if (typeof format != 'object') {
+          throw Error(bignumberError + 'Argument not an object: ' + format);
+        }
+        str = x.toFixed(dp, rm);
+        if (x.c) {
+          var i,
+            arr = str.split('.'),
+            g1 = +format.groupSize,
+            g2 = +format.secondaryGroupSize,
+            groupSeparator = format.groupSeparator || '',
+            intPart = arr[0],
+            fractionPart = arr[1],
+            isNeg = x.s < 0,
+            intDigits = isNeg ? intPart.slice(1) : intPart,
+            len = intDigits.length;
+          if (g2) {
+            i = g1;
+            g1 = g2;
+            g2 = i;
+            len -= i;
+          }
+          if (g1 > 0 && len > 0) {
+            i = len % g1 || g1;
+            intPart = intDigits.substr(0, i);
+            for (; i < len; i += g1) intPart += groupSeparator + intDigits.substr(i, g1);
+            if (g2 > 0) intPart += groupSeparator + intDigits.slice(i);
+            if (isNeg) intPart = '-' + intPart;
+          }
+          str = fractionPart ? intPart + (format.decimalSeparator || '') + ((g2 = +format.fractionGroupSize) ? fractionPart.replace(new RegExp('\\d{' + g2 + '}\\B', 'g'), '$&' + (format.fractionGroupSeparator || '')) : fractionPart) : intPart;
+        }
+        return (format.prefix || '') + str + (format.suffix || '');
+      };
+
+      /*
+       * Return an array of two BigNumbers representing the value of this BigNumber as a simple
+       * fraction with an integer numerator and an integer denominator.
+       * The denominator will be a positive non-zero value less than or equal to the specified
+       * maximum denominator. If a maximum denominator is not specified, the denominator will be
+       * the lowest value necessary to represent the number exactly.
+       *
+       * [md] {number|string|BigNumber} Integer >= 1, or Infinity. The maximum denominator.
+       *
+       * '[BigNumber Error] Argument {not an integer|out of range} : {md}'
+       */
+      P.toFraction = function (md) {
+        var d,
+          d0,
+          d1,
+          d2,
+          e,
+          exp,
+          n,
+          n0,
+          n1,
+          q,
+          r,
+          s,
+          x = this,
+          xc = x.c;
+        if (md != null) {
+          n = new BigNumber(md);
+
+          // Throw if md is less than one or is not an integer, unless it is Infinity.
+          if (!n.isInteger() && (n.c || n.s !== 1) || n.lt(ONE)) {
+            throw Error(bignumberError + 'Argument ' + (n.isInteger() ? 'out of range: ' : 'not an integer: ') + valueOf(n));
+          }
+        }
+        if (!xc) return new BigNumber(x);
+        d = new BigNumber(ONE);
+        n1 = d0 = new BigNumber(ONE);
+        d1 = n0 = new BigNumber(ONE);
+        s = coeffToString(xc);
+
+        // Determine initial denominator.
+        // d is a power of 10 and the minimum max denominator that specifies the value exactly.
+        e = d.e = s.length - x.e - 1;
+        d.c[0] = POWS_TEN[(exp = e % LOG_BASE) < 0 ? LOG_BASE + exp : exp];
+        md = !md || n.comparedTo(d) > 0 ? e > 0 ? d : n1 : n;
+        exp = MAX_EXP;
+        MAX_EXP = 1 / 0;
+        n = new BigNumber(s);
+
+        // n0 = d1 = 0
+        n0.c[0] = 0;
+        for (;;) {
+          q = div(n, d, 0, 1);
+          d2 = d0.plus(q.times(d1));
+          if (d2.comparedTo(md) == 1) break;
+          d0 = d1;
+          d1 = d2;
+          n1 = n0.plus(q.times(d2 = n1));
+          n0 = d2;
+          d = n.minus(q.times(d2 = d));
+          n = d2;
+        }
+        d2 = div(md.minus(d0), d1, 0, 1);
+        n0 = n0.plus(d2.times(n1));
+        d0 = d0.plus(d2.times(d1));
+        n0.s = n1.s = x.s;
+        e = e * 2;
+
+        // Determine which fraction is closer to x, n0/d0 or n1/d1
+        r = div(n1, d1, e, ROUNDING_MODE).minus(x).abs().comparedTo(div(n0, d0, e, ROUNDING_MODE).minus(x).abs()) < 1 ? [n1, d1] : [n0, d0];
+        MAX_EXP = exp;
+        return r;
+      };
+
+      /*
+       * Return the value of this BigNumber converted to a number primitive.
+       */
+      P.toNumber = function () {
+        return +valueOf(this);
+      };
+
+      /*
+       * Return a string representing the value of this BigNumber rounded to sd significant digits
+       * using rounding mode rm or ROUNDING_MODE. If sd is less than the number of digits
+       * necessary to represent the integer part of the value in fixed-point notation, then use
+       * exponential notation.
+       *
+       * [sd] {number} Significant digits. Integer, 1 to MAX inclusive.
+       * [rm] {number} Rounding mode. Integer, 0 to 8 inclusive.
+       *
+       * '[BigNumber Error] Argument {not a primitive number|not an integer|out of range}: {sd|rm}'
+       */
+      P.toPrecision = function (sd, rm) {
+        if (sd != null) intCheck(sd, 1, MAX);
+        return format(this, sd, rm, 2);
+      };
+
+      /*
+       * Return a string representing the value of this BigNumber in base b, or base 10 if b is
+       * omitted. If a base is specified, including base 10, round according to DECIMAL_PLACES and
+       * ROUNDING_MODE. If a base is not specified, and this BigNumber has a positive exponent
+       * that is equal to or greater than TO_EXP_POS, or a negative exponent equal to or less than
+       * TO_EXP_NEG, return exponential notation.
+       *
+       * [b] {number} Integer, 2 to ALPHABET.length inclusive.
+       *
+       * '[BigNumber Error] Base {not a primitive number|not an integer|out of range}: {b}'
+       */
+      P.toString = function (b) {
+        var str,
+          n = this,
+          s = n.s,
+          e = n.e;
+
+        // Infinity or NaN?
+        if (e === null) {
+          if (s) {
+            str = 'Infinity';
+            if (s < 0) str = '-' + str;
+          } else {
+            str = 'NaN';
+          }
+        } else {
+          if (b == null) {
+            str = e <= TO_EXP_NEG || e >= TO_EXP_POS ? toExponential(coeffToString(n.c), e) : toFixedPoint(coeffToString(n.c), e, '0');
+          } else if (b === 10 && alphabetHasNormalDecimalDigits) {
+            n = round(new BigNumber(n), DECIMAL_PLACES + e + 1, ROUNDING_MODE);
+            str = toFixedPoint(coeffToString(n.c), n.e, '0');
+          } else {
+            intCheck(b, 2, ALPHABET.length, 'Base');
+            str = convertBase(toFixedPoint(coeffToString(n.c), e, '0'), 10, b, s, true);
+          }
+          if (s < 0 && n.c[0]) str = '-' + str;
+        }
+        return str;
+      };
+
+      /*
+       * Return as toString, but do not accept a base argument, and include the minus sign for
+       * negative zero.
+       */
+      P.valueOf = P.toJSON = function () {
+        return valueOf(this);
+      };
+      P._isBigNumber = true;
+      if (configObject != null) BigNumber.set(configObject);
+      return BigNumber;
+    }
+
+    // PRIVATE HELPER FUNCTIONS
+
+    // These functions don't need access to variables,
+    // e.g. DECIMAL_PLACES, in the scope of the `clone` function above.
+
+    function bitFloor(n) {
+      var i = n | 0;
+      return n > 0 || n === i ? i : i - 1;
+    }
+
+    // Return a coefficient array as a string of base 10 digits.
+    function coeffToString(a) {
+      var s,
+        z,
+        i = 1,
+        j = a.length,
+        r = a[0] + '';
+      for (; i < j;) {
+        s = a[i++] + '';
+        z = LOG_BASE - s.length;
+        for (; z--; s = '0' + s);
+        r += s;
+      }
+
+      // Determine trailing zeros.
+      for (j = r.length; r.charCodeAt(--j) === 48;);
+      return r.slice(0, j + 1 || 1);
+    }
+
+    // Compare the value of BigNumbers x and y.
+    function compare(x, y) {
+      var a,
+        b,
+        xc = x.c,
+        yc = y.c,
+        i = x.s,
+        j = y.s,
+        k = x.e,
+        l = y.e;
+
+      // Either NaN?
+      if (!i || !j) return null;
+      a = xc && !xc[0];
+      b = yc && !yc[0];
+
+      // Either zero?
+      if (a || b) return a ? b ? 0 : -j : i;
+
+      // Signs differ?
+      if (i != j) return i;
+      a = i < 0;
+      b = k == l;
+
+      // Either Infinity?
+      if (!xc || !yc) return b ? 0 : !xc ^ a ? 1 : -1;
+
+      // Compare exponents.
+      if (!b) return k > l ^ a ? 1 : -1;
+      j = (k = xc.length) < (l = yc.length) ? k : l;
+
+      // Compare digit by digit.
+      for (i = 0; i < j; i++) if (xc[i] != yc[i]) return xc[i] > yc[i] ^ a ? 1 : -1;
+
+      // Compare lengths.
+      return k == l ? 0 : k > l ^ a ? 1 : -1;
+    }
+
+    /*
+     * Check that n is a primitive number, an integer, and in range, otherwise throw.
+     */
+    function intCheck(n, min, max, name) {
+      if (n < min || n > max || n !== mathfloor(n)) {
+        throw Error(bignumberError + (name || 'Argument') + (typeof n == 'number' ? n < min || n > max ? ' out of range: ' : ' not an integer: ' : ' not a primitive number: ') + String(n));
+      }
+    }
+
+    // Assumes finite n.
+    function isOdd(n) {
+      var k = n.c.length - 1;
+      return bitFloor(n.e / LOG_BASE) == k && n.c[k] % 2 != 0;
+    }
+    function toExponential(str, e) {
+      return (str.length > 1 ? str.charAt(0) + '.' + str.slice(1) : str) + (e < 0 ? 'e' : 'e+') + e;
+    }
+    function toFixedPoint(str, e, z) {
+      var len, zs;
+
+      // Negative exponent?
+      if (e < 0) {
+        // Prepend zeros.
+        for (zs = z + '.'; ++e; zs += z);
+        str = zs + str;
+
+        // Positive exponent
+      } else {
+        len = str.length;
+
+        // Append zeros.
+        if (++e > len) {
+          for (zs = z, e -= len; --e; zs += z);
+          str += zs;
+        } else if (e < len) {
+          str = str.slice(0, e) + '.' + str.slice(e);
+        }
+      }
+      return str;
+    }
+
+    // EXPORT
+
+    BigNumber = clone();
+    BigNumber['default'] = BigNumber.BigNumber = BigNumber;
+
+    // AMD.
+    if (typeof define == 'function' && define.amd) {
+      define(function () {
+        return BigNumber;
+      });
+
+      // Node.js and other environments that support module.exports.
+    } else if (typeof module != 'undefined' && module.exports) {
+      module.exports = BigNumber;
+
+      // Browser.
+    } else {
+      if (!globalObject) {
+        globalObject = typeof self != 'undefined' && self ? self : window;
+      }
+      globalObject.BigNumber = BigNumber;
+    }
+  })(this);
+},555,[],"node_modules\\bignumber.js\\bignumber.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  /*
+      json2.js
+      2013-05-26
+  
+      Public Domain.
+  
+      NO WARRANTY EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
+  
+      See http://www.JSON.org/js.html
+  
+  
+      This code should be minified before deployment.
+      See http://javascript.crockford.com/jsmin.html
+  
+      USE YOUR OWN COPY. IT IS EXTREMELY UNWISE TO LOAD CODE FROM SERVERS YOU DO
+      NOT CONTROL.
+  
+  
+      This file creates a global JSON object containing two methods: stringify
+      and parse.
+  
+          JSON.stringify(value, replacer, space)
+              value       any JavaScript value, usually an object or array.
+  
+              replacer    an optional parameter that determines how object
+                          values are stringified for objects. It can be a
+                          function or an array of strings.
+  
+              space       an optional parameter that specifies the indentation
+                          of nested structures. If it is omitted, the text will
+                          be packed without extra whitespace. If it is a number,
+                          it will specify the number of spaces to indent at each
+                          level. If it is a string (such as '\t' or '&nbsp;'),
+                          it contains the characters used to indent at each level.
+  
+              This method produces a JSON text from a JavaScript value.
+  
+              When an object value is found, if the object contains a toJSON
+              method, its toJSON method will be called and the result will be
+              stringified. A toJSON method does not serialize: it returns the
+              value represented by the name/value pair that should be serialized,
+              or undefined if nothing should be serialized. The toJSON method
+              will be passed the key associated with the value, and this will be
+              bound to the value
+  
+              For example, this would serialize Dates as ISO strings.
+  
+                  Date.prototype.toJSON = function (key) {
+                      function f(n) {
+                          // Format integers to have at least two digits.
+                          return n < 10 ? '0' + n : n;
+                      }
+  
+                      return this.getUTCFullYear()   + '-' +
+                           f(this.getUTCMonth() + 1) + '-' +
+                           f(this.getUTCDate())      + 'T' +
+                           f(this.getUTCHours())     + ':' +
+                           f(this.getUTCMinutes())   + ':' +
+                           f(this.getUTCSeconds())   + 'Z';
+                  };
+  
+              You can provide an optional replacer method. It will be passed the
+              key and value of each member, with this bound to the containing
+              object. The value that is returned from your method will be
+              serialized. If your method returns undefined, then the member will
+              be excluded from the serialization.
+  
+              If the replacer parameter is an array of strings, then it will be
+              used to select the members to be serialized. It filters the results
+              such that only members with keys listed in the replacer array are
+              stringified.
+  
+              Values that do not have JSON representations, such as undefined or
+              functions, will not be serialized. Such values in objects will be
+              dropped; in arrays they will be replaced with null. You can use
+              a replacer function to replace those with JSON values.
+              JSON.stringify(undefined) returns undefined.
+  
+              The optional space parameter produces a stringification of the
+              value that is filled with line breaks and indentation to make it
+              easier to read.
+  
+              If the space parameter is a non-empty string, then that string will
+              be used for indentation. If the space parameter is a number, then
+              the indentation will be that many spaces.
+  
+              Example:
+  
+              text = JSON.stringify(['e', {pluribus: 'unum'}]);
+              // text is '["e",{"pluribus":"unum"}]'
+  
+  
+              text = JSON.stringify(['e', {pluribus: 'unum'}], null, '\t');
+              // text is '[\n\t"e",\n\t{\n\t\t"pluribus": "unum"\n\t}\n]'
+  
+              text = JSON.stringify([new Date()], function (key, value) {
+                  return this[key] instanceof Date ?
+                      'Date(' + this[key] + ')' : value;
+              });
+              // text is '["Date(---current time---)"]'
+  
+  
+          JSON.parse(text, reviver)
+              This method parses a JSON text to produce an object or array.
+              It can throw a SyntaxError exception.
+  
+              The optional reviver parameter is a function that can filter and
+              transform the results. It receives each of the keys and values,
+              and its return value is used instead of the original value.
+              If it returns what it received, then the structure is not modified.
+              If it returns undefined then the member is deleted.
+  
+              Example:
+  
+              // Parse the text. Values that look like ISO date strings will
+              // be converted to Date objects.
+  
+              myData = JSON.parse(text, function (key, value) {
+                  var a;
+                  if (typeof value === 'string') {
+                      a =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2}(?:\.\d*)?)Z$/.exec(value);
+                      if (a) {
+                          return new Date(Date.UTC(+a[1], +a[2] - 1, +a[3], +a[4],
+                              +a[5], +a[6]));
+                      }
+                  }
+                  return value;
+              });
+  
+              myData = JSON.parse('["Date(09/09/2001)"]', function (key, value) {
+                  var d;
+                  if (typeof value === 'string' &&
+                          value.slice(0, 5) === 'Date(' &&
+                          value.slice(-1) === ')') {
+                      d = new Date(value.slice(5, -1));
+                      if (d) {
+                          return d;
+                      }
+                  }
+                  return value;
+              });
+  
+  
+      This is a reference implementation. You are free to copy, modify, or
+      redistribute.
+  */
+
+  /*jslint evil: true, regexp: true */
+
+  /*members "", "\b", "\t", "\n", "\f", "\r", "\"", JSON, "\\", apply,
+      call, charCodeAt, getUTCDate, getUTCFullYear, getUTCHours,
+      getUTCMinutes, getUTCMonth, getUTCSeconds, hasOwnProperty, join,
+      lastIndex, length, parse, prototype, push, replace, slice, stringify,
+      test, toJSON, toString, valueOf
+  */
+
+  // Create a JSON object only if one does not already exist. We create the
+  // methods in a closure to avoid creating global variables.
+
+  var JSON = module.exports;
+  (function () {
+    'use strict';
+
+    function f(n) {
+      // Format integers to have at least two digits.
+      return n < 10 ? '0' + n : n;
+    }
+    var cx = /[\u0000\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/g,
+      escapable = /[\\\"\x00-\x1f\x7f-\x9f\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/g,
+      gap,
+      indent,
+      meta = {
+        // table of character substitutions
+        '\b': '\\b',
+        '\t': '\\t',
+        '\n': '\\n',
+        '\f': '\\f',
+        '\r': '\\r',
+        '"': '\\"',
+        '\\': '\\\\'
+      },
+      rep;
+    function quote(string) {
+      // If the string contains no control characters, no quote characters, and no
+      // backslash characters, then we can safely slap some quotes around it.
+      // Otherwise we must also replace the offending characters with safe escape
+      // sequences.
+
+      escapable.lastIndex = 0;
+      return escapable.test(string) ? '"' + string.replace(escapable, function (a) {
+        var c = meta[a];
+        return typeof c === 'string' ? c : "\\u" + ('0000' + a.charCodeAt(0).toString(16)).slice(-4);
+      }) + '"' : '"' + string + '"';
+    }
+    function str(key, holder) {
+      // Produce a string from holder[key].
+
+      var i,
+        // The loop counter.
+        k,
+        // The member key.
+        v,
+        // The member value.
+        length,
+        mind = gap,
+        partial,
+        value = holder[key],
+        isBigNumber = value != null && (value instanceof _$$_REQUIRE(_dependencyMap[0], "bignumber.js") || _$$_REQUIRE(_dependencyMap[0], "bignumber.js").isBigNumber(value));
+
+      // If the value has a toJSON method, call it to obtain a replacement value.
+
+      if (value && typeof value === 'object' && typeof value.toJSON === 'function') {
+        value = value.toJSON(key);
+      }
+
+      // If we were called with a replacer function, then call the replacer to
+      // obtain a replacement value.
+
+      if (typeof rep === 'function') {
+        value = rep.call(holder, key, value);
+      }
+
+      // What happens next depends on the value's type.
+
+      switch (typeof value) {
+        case 'string':
+          if (isBigNumber) {
+            return value;
+          } else {
+            return quote(value);
+          }
+        case 'number':
+          // JSON numbers must be finite. Encode non-finite numbers as null.
+
+          return isFinite(value) ? String(value) : 'null';
+        case 'boolean':
+        case 'null':
+        case 'bigint':
+          // If the value is a boolean or null, convert it to a string. Note:
+          // typeof null does not produce 'null'. The case is included here in
+          // the remote chance that this gets fixed someday.
+
+          return String(value);
+
+        // If the type is 'object', we might be dealing with an object or an array or
+        // null.
+
+        case 'object':
+          // Due to a specification blunder in ECMAScript, typeof null is 'object',
+          // so watch out for that case.
+
+          if (!value) {
+            return 'null';
+          }
+
+          // Make an array to hold the partial results of stringifying this object value.
+
+          gap += indent;
+          partial = [];
+
+          // Is the value an array?
+
+          if (Object.prototype.toString.apply(value) === '[object Array]') {
+            // The value is an array. Stringify every element. Use null as a placeholder
+            // for non-JSON values.
+
+            length = value.length;
+            for (i = 0; i < length; i += 1) {
+              partial[i] = str(i, value) || 'null';
+            }
+
+            // Join all of the elements together, separated with commas, and wrap them in
+            // brackets.
+
+            v = partial.length === 0 ? '[]' : gap ? '[\n' + gap + partial.join(',\n' + gap) + '\n' + mind + ']' : '[' + partial.join(',') + ']';
+            gap = mind;
+            return v;
+          }
+
+          // If the replacer is an array, use it to select the members to be stringified.
+
+          if (rep && typeof rep === 'object') {
+            length = rep.length;
+            for (i = 0; i < length; i += 1) {
+              if (typeof rep[i] === 'string') {
+                k = rep[i];
+                v = str(k, value);
+                if (v) {
+                  partial.push(quote(k) + (gap ? ': ' : ':') + v);
+                }
+              }
+            }
+          } else {
+            // Otherwise, iterate through all of the keys in the object.
+
+            Object.keys(value).forEach(function (k) {
+              var v = str(k, value);
+              if (v) {
+                partial.push(quote(k) + (gap ? ': ' : ':') + v);
+              }
+            });
+          }
+
+          // Join all of the member texts together, separated with commas,
+          // and wrap them in braces.
+
+          v = partial.length === 0 ? '{}' : gap ? '{\n' + gap + partial.join(',\n' + gap) + '\n' + mind + '}' : '{' + partial.join(',') + '}';
+          gap = mind;
+          return v;
+      }
+    }
+
+    // If the JSON object does not yet have a stringify method, give it one.
+
+    if (typeof JSON.stringify !== 'function') {
+      JSON.stringify = function (value, replacer, space) {
+        // The stringify method takes a value and an optional replacer, and an optional
+        // space parameter, and returns a JSON text. The replacer can be a function
+        // that can replace values, or an array of strings that will select the keys.
+        // A default replacer method can be provided. Use of the space parameter can
+        // produce text that is more easily readable.
+
+        var i;
+        gap = '';
+        indent = '';
+
+        // If the space parameter is a number, make an indent string containing that
+        // many spaces.
+
+        if (typeof space === 'number') {
+          for (i = 0; i < space; i += 1) {
+            indent += ' ';
+          }
+
+          // If the space parameter is a string, it will be used as the indent string.
+        } else if (typeof space === 'string') {
+          indent = space;
+        }
+
+        // If there is a replacer, it must be a function or an array.
+        // Otherwise, throw an error.
+
+        rep = replacer;
+        if (replacer && typeof replacer !== 'function' && (typeof replacer !== 'object' || typeof replacer.length !== 'number')) {
+          throw new Error('JSON.stringify');
+        }
+
+        // Make a fake root object containing our value under the key of ''.
+        // Return the result of stringifying the value.
+
+        return str('', {
+          '': value
+        });
+      };
+    }
+  })();
+},556,[555],"node_modules\\json-bigint\\lib\\stringify.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.fetchTrendingMovies = exports.fetchMovies = exports.fetchMovieDetails = exports.TMDB_CONFIG = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var TMDB_CONFIG = exports.TMDB_CONFIG = {
+    BASE_URL: "https://api.themoviedb.org/3",
+    API_KEY: _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.MOVIE_API_KEY
+  };
+  var fetchMovies = exports.fetchMovies = /*#__PURE__*/function () {
+    var _ref2 = (0, _asyncToGenerator2.default)(function* (_ref) {
+      var query = _ref.query;
+      // 使用 api_key 参数代替 Bearer Token 增加兼容性
+      var endpoint = query ? `${TMDB_CONFIG.BASE_URL}/search/movie?api_key=${TMDB_CONFIG.API_KEY}&query=${encodeURIComponent(query)}` : `${TMDB_CONFIG.BASE_URL}/discover/movie?api_key=${TMDB_CONFIG.API_KEY}&sort_by=popularity.desc`;
+      console.log('Fetching TMDB from:', endpoint.split('api_key=')[0] + 'api_key=***');
+      var response = yield fetch(endpoint, {
+        method: "GET",
+        headers: {
+          accept: "application/json"
+        }
+      });
+      if (!response.ok) {
+        var errorBody = yield response.text();
+        console.error('TMDB Error Body:', errorBody);
+        throw new Error(`TMDB Failed: ${response.status} ${response.statusText}`);
+      }
+      var data = yield response.json();
+      return data.results;
+    });
+    return function fetchMovies(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var fetchTrendingMovies = exports.fetchTrendingMovies = /*#__PURE__*/function () {
+    var _ref3 = (0, _asyncToGenerator2.default)(function* () {
+      var endpoint = `${TMDB_CONFIG.BASE_URL}/trending/movie/day?api_key=${TMDB_CONFIG.API_KEY}`;
+      var response = yield fetch(endpoint, {
+        method: "GET",
+        headers: {
+          accept: "application/json"
+        }
+      });
+      if (!response.ok) {
+        throw new Error(`TMDB Trending Failed: ${response.statusText}`);
+      }
+      var data = yield response.json();
+      return data.results;
+    });
+    return function fetchTrendingMovies() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var fetchMovieDetails = exports.fetchMovieDetails = /*#__PURE__*/function () {
+    var _ref4 = (0, _asyncToGenerator2.default)(function* (movieId) {
+      try {
+        var response = yield fetch(`${TMDB_CONFIG.BASE_URL}/movie/${movieId}?api_key=${TMDB_CONFIG.API_KEY}`, {
+          method: "GET",
+          headers: {
+            accept: "application/json"
+          }
+        });
+        if (!response.ok) {
+          throw new Error(`Failed to fetch movie details: ${response.statusText}`);
+        }
+        var data = yield response.json();
+        return data;
+      } catch (error) {
+        console.error("Error fetching movie details:", error);
+        throw error;
+      }
+    });
+    return function fetchMovieDetails(_x2) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+},557,[4,84,551],"app\\services\\api.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.images = void 0;
+  var images = exports.images = {
+    bg: _$$_REQUIRE(_dependencyMap[0], "../assets/images/bg.png"),
+    highlight: _$$_REQUIRE(_dependencyMap[1], "../assets/images/highlight.png"),
+    rankingGradient: _$$_REQUIRE(_dependencyMap[2], "../assets/images/rankingGradient.png")
+  };
+},558,[559,560,561],"app\\constants\\images.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/images",
+    "width": 393,
+    "height": 363,
+    "scales": [1],
+    "hash": "0039a53c146304b5c4f544889dfee511",
+    "name": "bg",
+    "type": "png"
+  });
+},559,[443],"app\\assets\\images\\bg.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/images",
+    "width": 125,
+    "height": 48,
+    "scales": [1],
+    "hash": "dc4f3a05bb6475a977ed39f0d9f77814",
+    "name": "highlight",
+    "type": "png"
+  });
+},560,[443],"app\\assets\\images\\highlight.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/app/assets/images",
+    "width": 200,
+    "height": 200,
+    "scales": [1],
+    "hash": "4fe4938ff3f2218a31c8f29b287a6bb6",
+    "name": "rankingGradient",
+    "type": "png"
+  });
+},561,[443],"app\\assets\\images\\rankingGradient.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[3], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _MovieCard = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[5], "../components/MovieCard"));
+  var _SearchBar = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[6], "../components/SearchBar"));
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\SearchScreen.tsx";
+  function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(e) { return e ? t : r; })(e); }
+  function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+  var SearchScreen = function SearchScreen(_ref) {
+    var onMoviePress = _ref.onMoviePress;
+    var _useState = (0, _react.useState)(''),
+      _useState2 = (0, _slicedToArray2.default)(_useState, 2),
+      searchTerm = _useState2[0],
+      setSearchTerm = _useState2[1];
+    var _useState3 = (0, _react.useState)([]),
+      _useState4 = (0, _slicedToArray2.default)(_useState3, 2),
+      movies = _useState4[0],
+      setMovies = _useState4[1];
+    var _useState5 = (0, _react.useState)(false),
+      _useState6 = (0, _slicedToArray2.default)(_useState5, 2),
+      loading = _useState6[0],
+      setLoading = _useState6[1];
+    (0, _react.useEffect)(function () {
+      var delayDebounceFn = setTimeout(function () {
+        if (searchTerm.trim().length > 0) handleSearch(searchTerm);else setMovies([]);
+      }, 500);
+      return function () {
+        return clearTimeout(delayDebounceFn);
+      };
+    }, [searchTerm]);
+    var handleSearch = /*#__PURE__*/function () {
+      var _ref2 = (0, _asyncToGenerator2.default)(function* (query) {
+        setLoading(true);
+        try {
+          var results = yield (0, _$$_REQUIRE(_dependencyMap[7], "../services/api").fetchMovies)({
+            query: query
+          });
+          setMovies(results);
+          if (results.length > 0) (0, _$$_REQUIRE(_dependencyMap[8], "../services/appwrite").updateSearchCount)(query, results[0]).catch(function () {});
+        } catch (e) {
+          console.error(e);
+        } finally {
+          setLoading(false);
+        }
+      });
+      return function handleSearch(_x) {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_reactNative.Image, {
+        source: _$$_REQUIRE(_dependencyMap[10], "../constants/images").images.bg,
+        style: styles.background,
+        resizeMode: "cover"
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.header,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.title,
+          children: "Search"
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_SearchBar.default, {
+          placeholder: "Search movies...",
+          value: searchTerm,
+          onChangeText: setSearchTerm
+        })]
+      }), loading ? /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_reactNative.ActivityIndicator, {
+        color: "#FFD700",
+        style: {
+          marginTop: 50
+        }
+      }) : /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_reactNative.FlatList, {
+        data: movies,
+        keyExtractor: function keyExtractor(item) {
+          return item.id.toString();
+        },
+        numColumns: 3,
+        columnWrapperStyle: styles.columnWrapper,
+        contentContainerStyle: styles.listContent,
+        renderItem: function renderItem(_ref3) {
+          var item = _ref3.item;
+          return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime").jsx)(_MovieCard.default, Object.assign({}, item, {
+            onPress: onMoviePress
+          }));
+        },
+        showsVerticalScrollIndicator: false
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#09090E'
+    },
+    background: {
+      position: 'absolute',
+      width: '100%',
+      height: 300,
+      zIndex: 0
+    },
+    header: {
+      marginTop: 60,
+      paddingHorizontal: 20,
+      marginBottom: 10
+    },
+    title: {
+      color: '#FFFFFF',
+      fontSize: 28,
+      fontWeight: 'bold',
+      marginBottom: 15
+    },
+    listContent: {
+      paddingHorizontal: 20,
+      paddingBottom: 100
+    },
+    columnWrapper: {
+      justifyContent: 'space-between'
+    }
+  });
+  var _default = exports.default = SearchScreen;
+},562,[4,84,25,42,2,548,538,557,550,91,558],"app\\screens\\SearchScreen.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[3], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _MovieCard = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[5], "../components/MovieCard"));
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\SaveScreen.tsx";
+  function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(e) { return e ? t : r; })(e); }
+  function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+  var SaveScreen = function SaveScreen(_ref) {
+    var onMoviePress = _ref.onMoviePress,
+      isVisible = _ref.isVisible;
+    var _useState = (0, _react.useState)([]),
+      _useState2 = (0, _slicedToArray2.default)(_useState, 2),
+      savedMovies = _useState2[0],
+      setSavedMovies = _useState2[1];
+    var loadSaved = /*#__PURE__*/function () {
+      var _ref2 = (0, _asyncToGenerator2.default)(function* () {
+        var movies = yield (0, _$$_REQUIRE(_dependencyMap[6], "../services/storage").getSavedMovies)();
+        setSavedMovies(movies);
+      });
+      return function loadSaved() {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    (0, _react.useEffect)(function () {
+      if (isVisible) {
+        loadSaved();
+      }
+    }, [isVisible]);
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.Image, {
+        source: _$$_REQUIRE(_dependencyMap[8], "../constants/images").images.bg,
+        style: styles.background,
+        resizeMode: "cover"
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.View, {
+        style: styles.header,
+        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.title,
+          children: "Saved Movies"
+        })
+      }), savedMovies.length === 0 ? /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.emptyContainer,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.Image, {
+          source: _$$_REQUIRE(_dependencyMap[9], "../constants/icons").icons.save,
+          style: styles.emptyIcon,
+          tintColor: "#1A1A1A"
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.emptyText,
+          children: "You haven't saved any movies yet."
+        })]
+      }) : /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_reactNative.FlatList, {
+        data: savedMovies,
+        keyExtractor: function keyExtractor(item) {
+          return item.id.toString();
+        },
+        numColumns: 3,
+        columnWrapperStyle: styles.columnWrapper,
+        contentContainerStyle: styles.listContent,
+        renderItem: function renderItem(_ref3) {
+          var item = _ref3.item;
+          return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[7], "react/jsx-runtime").jsx)(_MovieCard.default, Object.assign({}, item, {
+            onPress: onMoviePress
+          }));
+        },
+        showsVerticalScrollIndicator: false
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#09090E'
+    },
+    background: {
+      position: 'absolute',
+      width: '100%',
+      height: 300,
+      zIndex: 0
+    },
+    header: {
+      marginTop: 60,
+      paddingHorizontal: 20,
+      marginBottom: 20
+    },
+    title: {
+      color: '#FFFFFF',
+      fontSize: 28,
+      fontWeight: 'bold'
+    },
+    listContent: {
+      paddingHorizontal: 20,
+      paddingBottom: 100
+    },
+    columnWrapper: {
+      justifyContent: 'space-between'
+    },
+    emptyContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingBottom: 100
+    },
+    emptyIcon: {
+      width: 80,
+      height: 80,
+      marginBottom: 20
+    },
+    emptyText: {
+      color: '#9CA3AF',
+      fontSize: 16
+    }
+  });
+  var _default = exports.default = SaveScreen;
+},563,[4,84,25,42,2,548,564,91,558,539],"app\\screens\\SaveScreen.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.saveMovie = exports.removeMovie = exports.isMovieSaved = exports.getSavedMovies = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var DATABASE_ID = _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_DATABASE_ID;
+  var COLLECTION_ID = "favs_new";
+  var client = new (_$$_REQUIRE(_dependencyMap[3], "appwrite").Client)().setEndpoint(_$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_ENDPOINT).setProject(_$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_PROJECT_ID);
+  client.headers['X-Appwrite-Key'] = _$$_REQUIRE(_dependencyMap[2], "../config").CONFIG.APPWRITE_API_KEY;
+  var database = new (_$$_REQUIRE(_dependencyMap[3], "appwrite").Databases)(client);
+  var saveMovie = exports.saveMovie = /*#__PURE__*/function () {
+    var _ref = (0, _asyncToGenerator2.default)(function* (movie) {
+      try {
+        yield database.createDocument(DATABASE_ID, COLLECTION_ID, _$$_REQUIRE(_dependencyMap[3], "appwrite").ID.unique(), {
+          movieid: movie.id,
+          title: movie.title,
+          poster: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
+          rating: movie.vote_average,
+          date: movie.release_date
+        });
+        return true;
+      } catch (e) {
+        console.error('Save to Appwrite failed:', e);
+        return false;
+      }
+    });
+    return function saveMovie(_x) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var removeMovie = exports.removeMovie = /*#__PURE__*/function () {
+    var _ref2 = (0, _asyncToGenerator2.default)(function* (movieId) {
+      try {
+        var result = yield database.listDocuments(DATABASE_ID, COLLECTION_ID, [_$$_REQUIRE(_dependencyMap[3], "appwrite").Query.equal("movieid", movieId)]);
+        if (result.documents.length > 0) {
+          yield database.deleteDocument(DATABASE_ID, COLLECTION_ID, result.documents[0].$id);
+        }
+        return true;
+      } catch (e) {
+        console.error('Remove from Appwrite failed:', e);
+        return false;
+      }
+    });
+    return function removeMovie(_x2) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var getSavedMovies = exports.getSavedMovies = /*#__PURE__*/function () {
+    var _ref3 = (0, _asyncToGenerator2.default)(function* () {
+      try {
+        // 关键修复：增加 Query.orderDesc("$createdAt") 确保最新收藏在最前
+        var result = yield database.listDocuments(DATABASE_ID, COLLECTION_ID, [_$$_REQUIRE(_dependencyMap[3], "appwrite").Query.orderDesc("$createdAt")]);
+        return result.documents.map(function (doc) {
+          return {
+            id: doc.movieid,
+            title: doc.title,
+            poster_path: doc.poster.replace('https://image.tmdb.org/t/p/w500', ''),
+            vote_average: doc.rating,
+            release_date: doc.date,
+            adult: false,
+            backdrop_path: '',
+            genre_ids: [],
+            original_language: '',
+            original_title: '',
+            overview: '',
+            popularity: 0,
+            video: false,
+            vote_count: 0
+          };
+        });
+      } catch (e) {
+        console.error('Get from Appwrite failed:', e);
+        return [];
+      }
+    });
+    return function getSavedMovies() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var isMovieSaved = exports.isMovieSaved = /*#__PURE__*/function () {
+    var _ref4 = (0, _asyncToGenerator2.default)(function* (movieId) {
+      try {
+        var result = yield database.listDocuments(DATABASE_ID, COLLECTION_ID, [_$$_REQUIRE(_dependencyMap[3], "appwrite").Query.equal("movieid", movieId)]);
+        return result.documents.length > 0;
+      } catch (e) {
+        return false;
+      }
+    });
+    return function isMovieSaved(_x3) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+},564,[4,84,551,552],"app\\services\\storage.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\ProfileScreen.tsx";
+  var ProfileScreen = function ProfileScreen() {
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Image, {
+        source: _$$_REQUIRE(_dependencyMap[4], "../constants/images").images.bg,
+        style: styles.background,
+        resizeMode: "cover"
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.View, {
+        style: styles.header,
+        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.title,
+          children: "Profile"
+        })
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.profileCard,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.View, {
+          style: styles.avatarContainer,
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.avatarText,
+            children: "JD"
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.name,
+          children: "John Doe"
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.email,
+          children: "john.doe@harmony.os"
+        })]
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsxs)(_reactNative.View, {
+        style: styles.menu,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+          style: styles.menuItem,
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.menuText,
+            children: "Account Settings"
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+          style: styles.menuItem,
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.menuText,
+            children: "Notification Preferences"
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+          style: styles.menuItem,
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.menuText,
+            children: "Help & Support"
+          })
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+          style: [styles.menuItem, {
+            borderBottomWidth: 0
+          }],
+          children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: [styles.menuText, {
+              color: '#FF4444'
+            }],
+            children: "Sign Out"
+          })
+        })]
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[3], "react/jsx-runtime").jsx)(_reactNative.Text, {
+        style: styles.version,
+        children: "App Version 1.0.0 (HarmonyOS)"
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#09090E'
+    },
+    background: {
+      position: 'absolute',
+      width: '100%',
+      height: 300,
+      zIndex: 0
+    },
+    header: {
+      marginTop: 60,
+      paddingHorizontal: 20,
+      marginBottom: 30
+    },
+    title: {
+      color: '#FFFFFF',
+      fontSize: 28,
+      fontWeight: 'bold'
+    },
+    profileCard: {
+      alignItems: 'center',
+      marginBottom: 40
+    },
+    avatarContainer: {
+      width: 100,
+      height: 100,
+      borderRadius: 50,
+      backgroundColor: '#FFD700',
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: 15
+    },
+    avatarText: {
+      color: '#000000',
+      fontSize: 32,
+      fontWeight: 'bold'
+    },
+    name: {
+      color: '#FFFFFF',
+      fontSize: 22,
+      fontWeight: 'bold'
+    },
+    email: {
+      color: '#9CA3AF',
+      fontSize: 14,
+      marginTop: 5
+    },
+    menu: {
+      backgroundColor: '#0F0F14',
+      marginHorizontal: 20,
+      borderRadius: 16,
+      paddingVertical: 5
+    },
+    menuItem: {
+      padding: 20,
+      borderBottomWidth: 1,
+      borderBottomColor: '#1A1A1A'
+    },
+    menuText: {
+      color: '#FFFFFF',
+      fontSize: 16
+    },
+    version: {
+      color: '#4B5563',
+      fontSize: 12,
+      textAlign: 'center',
+      marginTop: 40
+    }
+  });
+  var _default = exports.default = ProfileScreen;
+},565,[4,42,2,91,558],"app\\screens\\ProfileScreen.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault")(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[3], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _this = this,
+    _jsxFileName = "C:\\Users\\chens\\App-RnMovieDemo\\rnoh-app\\app\\screens\\MovieDetailsScreen.tsx";
+  function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(e) { return e ? t : r; })(e); }
+  function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+  var MovieInfo = function MovieInfo(_ref) {
+    var label = _ref.label,
+      value = _ref.value;
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.infoBox,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Text, {
+        style: styles.infoLabel,
+        children: label
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Text, {
+        style: styles.infoValue,
+        children: value || "N/A"
+      })]
+    });
+  };
+  var MovieDetailsScreen = function MovieDetailsScreen(_ref2) {
+    var _movie$release_date, _movie$vote_average, _movie$genres, _movie$budget, _movie$revenue, _movie$production_com;
+    var movieId = _ref2.movieId,
+      onBack = _ref2.onBack;
+    var _useState = (0, _react.useState)(null),
+      _useState2 = (0, _slicedToArray2.default)(_useState, 2),
+      movie = _useState2[0],
+      setMovie = _useState2[1];
+    var _useState3 = (0, _react.useState)(true),
+      _useState4 = (0, _slicedToArray2.default)(_useState3, 2),
+      loading = _useState4[0],
+      setLoading = _useState4[1];
+    var _useState5 = (0, _react.useState)(false),
+      _useState6 = (0, _slicedToArray2.default)(_useState5, 2),
+      isSaved = _useState6[0],
+      setIsSaved = _useState6[1];
+    (0, _react.useEffect)(function () {
+      var load = /*#__PURE__*/function () {
+        var _ref3 = (0, _asyncToGenerator2.default)(function* () {
+          setLoading(true);
+          try {
+            var _yield$Promise$all = yield Promise.all([(0, _$$_REQUIRE(_dependencyMap[6], "../services/api").fetchMovieDetails)(movieId.toString()), (0, _$$_REQUIRE(_dependencyMap[7], "../services/storage").isMovieSaved)(movieId)]),
+              _yield$Promise$all2 = (0, _slicedToArray2.default)(_yield$Promise$all, 2),
+              data = _yield$Promise$all2[0],
+              savedStatus = _yield$Promise$all2[1];
+            setMovie(data);
+            setIsSaved(savedStatus);
+          } catch (e) {
+            console.error(e);
+          } finally {
+            setLoading(false);
+          }
+        });
+        return function load() {
+          return _ref3.apply(this, arguments);
+        };
+      }();
+      load();
+    }, [movieId]);
+    var handleToggleSave = /*#__PURE__*/function () {
+      var _ref4 = (0, _asyncToGenerator2.default)(function* () {
+        if (!movie) return;
+        if (isSaved) {
+          yield (0, _$$_REQUIRE(_dependencyMap[7], "../services/storage").removeMovie)(movie.id);
+          setIsSaved(false);
+        } else {
+          // Convert MovieDetails to Movie interface for storage
+          var movieData = {
+            id: movie.id,
+            title: movie.title,
+            poster_path: movie.poster_path || '',
+            vote_average: movie.vote_average,
+            release_date: movie.release_date,
+            // Fill other required fields with defaults
+            adult: movie.adult,
+            backdrop_path: movie.backdrop_path || '',
+            genre_ids: movie.genres.map(function (g) {
+              return g.id;
+            }),
+            original_language: movie.original_language,
+            original_title: movie.original_title,
+            overview: movie.overview || '',
+            popularity: movie.popularity,
+            video: movie.video,
+            vote_count: movie.vote_count
+          };
+          yield (0, _$$_REQUIRE(_dependencyMap[7], "../services/storage").saveMovie)(movieData);
+          setIsSaved(true);
+        }
+      });
+      return function handleToggleSave() {
+        return _ref4.apply(this, arguments);
+      };
+    }();
+    if (loading) {
+      return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.View, {
+        style: [styles.container, styles.center],
+        children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.ActivityIndicator, {
+          size: "large",
+          color: "#FFD700"
+        })
+      });
+    }
+    return /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.ScrollView, {
+        contentContainerStyle: {
+          paddingBottom: 100
+        },
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+          children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Image, {
+            source: {
+              uri: `https://image.tmdb.org/t/p/w500${movie == null ? void 0 : movie.poster_path}`
+            },
+            style: styles.mainPoster,
+            resizeMode: "stretch"
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+            style: styles.playBtn,
+            children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Image, {
+              source: _$$_REQUIRE(_dependencyMap[8], "../constants/icons").icons.play,
+              style: styles.playIcon,
+              resizeMode: "stretch"
+            })
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.TouchableOpacity, {
+            style: styles.saveBtn,
+            onPress: handleToggleSave,
+            children: /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Image, {
+              source: _$$_REQUIRE(_dependencyMap[8], "../constants/icons").icons.save,
+              style: [styles.saveIcon, {
+                tintColor: isSaved ? '#FFD700' : '#FFF'
+              }]
+            })
+          })]
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+          style: styles.detailsContent,
+          children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Text, {
+            style: styles.title,
+            children: movie == null ? void 0 : movie.title
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+            style: styles.metaRow,
+            children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.Text, {
+              style: styles.metaText,
+              children: [movie == null ? void 0 : (_movie$release_date = movie.release_date) == null ? void 0 : _movie$release_date.split("-")[0], " \u2022 "]
+            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.Text, {
+              style: styles.metaText,
+              children: [movie == null ? void 0 : movie.runtime, "m"]
+            })]
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+            style: styles.ratingBar,
+            children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Image, {
+              source: _$$_REQUIRE(_dependencyMap[8], "../constants/icons").icons.star,
+              style: styles.starIcon
+            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.Text, {
+              style: styles.ratingText,
+              children: [Math.round((_movie$vote_average = movie == null ? void 0 : movie.vote_average) != null ? _movie$vote_average : 0), "/10"]
+            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.Text, {
+              style: styles.voteCount,
+              children: ["(", movie == null ? void 0 : movie.vote_count, " votes)"]
+            })]
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(MovieInfo, {
+            label: "Overview",
+            value: movie == null ? void 0 : movie.overview
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(MovieInfo, {
+            label: "Genres",
+            value: movie == null ? void 0 : (_movie$genres = movie.genres) == null ? void 0 : _movie$genres.map(function (g) {
+              return g.name;
+            }).join(" • ")
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.View, {
+            style: styles.statsGrid,
+            children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(MovieInfo, {
+              label: "Budget",
+              value: `$${((_movie$budget = movie == null ? void 0 : movie.budget) != null ? _movie$budget : 0) / 1000000} million`
+            }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(MovieInfo, {
+              label: "Revenue",
+              value: `$${Math.round(((_movie$revenue = movie == null ? void 0 : movie.revenue) != null ? _movie$revenue : 0) / 1000000)} million`
+            })]
+          }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(MovieInfo, {
+            label: "Production Companies",
+            value: movie == null ? void 0 : (_movie$production_com = movie.production_companies) == null ? void 0 : _movie$production_com.map(function (c) {
+              return c.name;
+            }).join(" • ")
+          })]
+        })]
+      }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsxs)(_reactNative.TouchableOpacity, {
+        style: styles.fixedBackBtn,
+        onPress: onBack,
+        activeOpacity: 0.8,
+        children: [/*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Image, {
+          source: _$$_REQUIRE(_dependencyMap[8], "../constants/icons").icons.arrow,
+          style: styles.backArrow,
+          tintColor: "#FFF"
+        }), /*#__PURE__*/(0, _$$_REQUIRE(_dependencyMap[5], "react/jsx-runtime").jsx)(_reactNative.Text, {
+          style: styles.backBtnText,
+          children: "Go Back"
+        })]
+      })]
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#09090E'
+    },
+    center: {
+      justifyContent: 'center',
+      alignItems: 'center'
+    },
+    mainPoster: {
+      width: '100%',
+      height: 550
+    },
+    playBtn: {
+      position: 'absolute',
+      bottom: 20,
+      right: 20,
+      width: 56,
+      height: 56,
+      borderRadius: 28,
+      backgroundColor: '#FFFFFF',
+      justifyContent: 'center',
+      alignItems: 'center'
+    },
+    playIcon: {
+      width: 24,
+      height: 28,
+      marginLeft: 4
+    },
+    saveBtn: {
+      position: 'absolute',
+      top: 50,
+      right: 20,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: 'rgba(0,0,0,0.5)',
+      justifyContent: 'center',
+      alignItems: 'center'
+    },
+    saveIcon: {
+      width: 24,
+      height: 24
+    },
+    detailsContent: {
+      paddingHorizontal: 20,
+      marginTop: 20
+    },
+    title: {
+      color: '#FFFFFF',
+      fontSize: 24,
+      fontWeight: 'bold'
+    },
+    metaRow: {
+      flexDirection: 'row',
+      marginTop: 8
+    },
+    metaText: {
+      color: '#9CA3AF',
+      fontSize: 14
+    },
+    ratingBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: '#1A1A1A',
+      paddingHorizontal: 10,
+      paddingVertical: 6,
+      borderRadius: 8,
+      marginTop: 12,
+      alignSelf: 'flex-start'
+    },
+    starIcon: {
+      width: 16,
+      height: 16,
+      marginRight: 6
+    },
+    ratingText: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: 'bold'
+    },
+    voteCount: {
+      color: '#9CA3AF',
+      fontSize: 14,
+      marginLeft: 6
+    },
+    infoBox: {
+      marginTop: 20
+    },
+    infoLabel: {
+      color: '#9CA3AF',
+      fontSize: 14
+    },
+    infoValue: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: 'bold',
+      marginTop: 8
+    },
+    statsGrid: {
+      flexDirection: 'row',
+      justifyContent: 'space-between'
+    },
+    fixedBackBtn: {
+      position: 'absolute',
+      bottom: 30,
+      left: 20,
+      right: 20,
+      height: 56,
+      backgroundColor: '#AB8B00',
+      borderRadius: 12,
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 100
+    },
+    backArrow: {
+      width: 20,
+      height: 20,
+      marginRight: 8,
+      transform: [{
+        rotate: '180deg'
+      }]
+    },
+    backBtnText: {
+      color: '#FFFFFF',
+      fontSize: 16,
+      fontWeight: 'bold'
+    }
+  });
+  var _default = exports.default = MovieDetailsScreen;
+},566,[4,84,25,42,2,91,557,564,539],"app\\screens\\MovieDetailsScreen.tsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "AwesomeProject",
   "displayName": "AwesomeProject"
 }
 ;
-},550,[],"app.json");
+},567,[],"app.json");
 __r(46);
 __r(0);
