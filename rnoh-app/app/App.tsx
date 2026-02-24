@@ -56,7 +56,7 @@ function App(): JSX.Element {
           <SearchScreen onMoviePress={navigateToMovie} />
         </View>
         <View style={{ flex: 1, display: currentTab === 'Save' ? 'flex' : 'none' }}>
-          <SaveScreen />
+          <SaveScreen onMoviePress={navigateToMovie} isVisible={currentTab === 'Save' && !showDetails} />
         </View>
         <View style={{ flex: 1, display: currentTab === 'Profile' ? 'flex' : 'none' }}>
           <ProfileScreen />

@@ -10,8 +10,9 @@ import {
   Dimensions,
 } from 'react-native';
 import { fetchMovieDetails } from '../services/api';
-import { MovieDetails } from '../interfaces';
+import { Movie, MovieDetails } from '../interfaces';
 import { icons } from '../constants/icons';
+import { saveMovie, removeMovie, isMovieSaved } from '../services/storage';
 
 interface Props {
   movieId: number;
@@ -28,13 +29,18 @@ const MovieInfo = ({ label, value }: { label: string; value?: string | number | 
 const MovieDetailsScreen = ({ movieId, onBack }: Props) => {
   const [movie, setMovie] = useState<MovieDetails | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isSaved, setIsSaved] = useState(false);
 
   useEffect(() => {
     const load = async () => {
       setLoading(true);
       try {
-        const data = await fetchMovieDetails(movieId.toString());
+        const [data, savedStatus] = await Promise.all([
+          fetchMovieDetails(movieId.toString()),
+          isMovieSaved(movieId)
+        ]);
         setMovie(data);
+        setIsSaved(savedStatus);
       } catch (e) {
         console.error(e);
       } finally {
@@ -43,6 +49,35 @@ const MovieDetailsScreen = ({ movieId, onBack }: Props) => {
     };
     load();
   }, [movieId]);
+
+  const handleToggleSave = async () => {
+    if (!movie) return;
+    if (isSaved) {
+      await removeMovie(movie.id);
+      setIsSaved(false);
+    } else {
+      // Convert MovieDetails to Movie interface for storage
+      const movieData: Movie = {
+        id: movie.id,
+        title: movie.title,
+        poster_path: movie.poster_path || '',
+        vote_average: movie.vote_average,
+        release_date: movie.release_date,
+        // Fill other required fields with defaults
+        adult: movie.adult,
+        backdrop_path: movie.backdrop_path || '',
+        genre_ids: movie.genres.map(g => g.id),
+        original_language: movie.original_language,
+        original_title: movie.original_title,
+        overview: movie.overview || '',
+        popularity: movie.popularity,
+        video: movie.video,
+        vote_count: movie.vote_count
+      };
+      await saveMovie(movieData);
+      setIsSaved(true);
+    }
+  };
 
   if (loading) {
     return (
@@ -65,6 +100,14 @@ const MovieDetailsScreen = ({ movieId, onBack }: Props) => {
           {/* 播放按钮 */}
           <TouchableOpacity style={styles.playBtn}>
             <Image source={icons.play} style={styles.playIcon} resizeMode="stretch" />
+          </TouchableOpacity>
+
+          {/* 收藏按钮 */}
+          <TouchableOpacity style={styles.saveBtn} onPress={handleToggleSave}>
+            <Image 
+              source={icons.save} 
+              style={[styles.saveIcon, { tintColor: isSaved ? '#FFD700' : '#FFF' }]} 
+            />
           </TouchableOpacity>
         </View>
 
@@ -128,6 +171,8 @@ const styles = StyleSheet.create({
   mainPoster: { width: '100%', height: 550 },
   playBtn: { position: 'absolute', bottom: 20, right: 20, width: 56, height: 56, borderRadius: 28, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center' },
   playIcon: { width: 24, height: 28, marginLeft: 4 },
+  saveBtn: { position: 'absolute', top: 50, right: 20, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' },
+  saveIcon: { width: 24, height: 24 },
   detailsContent: { paddingHorizontal: 20, marginTop: 20 },
   title: { color: '#FFFFFF', fontSize: 24, fontWeight: 'bold' },
   metaRow: { flexDirection: 'row', marginTop: 8 },
